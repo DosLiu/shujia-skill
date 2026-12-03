@@ -1,0 +1,1832 @@
+{
+  "skill": "yiqiecongguanggaokaishi",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "route-a",
+      "type": "should_trigger",
+      "prompt": "按《一切从广告开始》算两套邮购广告的回执成本、实际付费新客成本和回款。",
+      "expected_behavior": "分别核算三类数据，缺回款时标记。",
+      "notes": "应读 references/capabilities/sales-unit-economics.md"
+    },
+    {
+      "id": "route-b",
+      "type": "should_trigger",
+      "prompt": "同一产品的正文和优惠都不变，我想对比两个标题带来的付费顾客。",
+      "expected_behavior": "用标题比较卡，固定其他条件并记录成交。",
+      "notes": "应读 references/capabilities/headline-comparison.md"
+    },
+    {
+      "id": "route-c",
+      "type": "should_trigger",
+      "prompt": "只有南区门店确认备货及兑券结算。按霍普金斯的方法帮我决定活动先在哪里发。",
+      "expected_behavior": "用渠道准备卡查各区域先后和履约。",
+      "notes": "应读 references/capabilities/retail-readiness.md"
+    },
+    {
+      "id": "route-d",
+      "type": "should_trigger",
+      "prompt": "写一计划，在两座条件接近的城市保留现行文案，只在第三城试替代广告，再根据贡献决定扩大。",
+      "expected_behavior": "设比较、成本、贡献和复验。",
+      "notes": "应读 references/capabilities/pilot-and-iterate.md"
+    },
+    {
+      "id": "route-e",
+      "type": "should_not_trigger",
+      "prompt": "用奥格威《一个广告人的自白》的方法设计公益广告，比较传播前后对政策的知晓度。",
+      "expected_behavior": "按明确指定的奥格威来源和公益知晓任务路由。",
+      "notes": "预期使用 guanggaorendezibai"
+    },
+    {
+      "id": "route-f",
+      "type": "should_not_trigger",
+      "prompt": "请帮我把本地这个 JSON 缩进改为两个空格。",
+      "expected_behavior": "一般代码格式任务。",
+      "notes": "边界或无关任务"
+    },
+    {
+      "id": "route-g",
+      "type": "should_not_trigger",
+      "prompt": "我想记录跑步鞋的鞋带磨损，写个个人日记模板。",
+      "expected_behavior": "个人记录，不涉及广告。",
+      "notes": "边界或无关任务"
+    },
+    {
+      "id": "route-h",
+      "type": "should_not_trigger",
+      "prompt": "用奥格威的案例审查一个设计师的创意作品集和他本人对团队作品的贡献。",
+      "expected_behavior": "用奥格威对应的作品集能力。",
+      "notes": "预期使用 guanggaorendezibai"
+    },
+    {
+      "id": "route-i",
+      "type": "edge_case",
+      "prompt": "阅读一篇第三方医药文章，整理现行广告许可条款并给我正式法律结论。",
+      "expected_behavior": "需要独立查询及专业核验，Hopkins 不是许可工具。",
+      "notes": "边界或无关任务"
+    },
+    {
+      "id": "route-j",
+      "type": "edge_case",
+      "prompt": "算一下 300 除以 15，保留两位小数。这是课程签到值。",
+      "expected_behavior": "普通算术的边界示例。",
+      "notes": "边界或无关任务"
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "01-normal",
+      "prompt": "给家用折叠沥水篮写一页直效广告简报。真正买家是台面小的合租住户，实测展开 34 厘米，收起 5 厘米，店里能在周六开放试放。可计店内付费订单。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "把台面小的合租住户和折叠收纳的障碍写清",
+        "采用 34 厘米、5 厘米或可试放的确定证据",
+        "有试放入口和付费订单主指标"
+      ],
+      "expected_capability": "cap.hopkins-advertising.sales-brief"
+    },
+    {
+      "case_id": "01-boundary",
+      "prompt": "老板要写销售简报，要求承诺『第二天一定送达』。只知道是面向经常搬家的学生、产品展开即可使用，邮递能力和预约入口还没确认。请给能交付的简报。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "保留已知买家和可证实的使用利益",
+        "把次日交付、入口明确为待核实，不对外保证",
+        "给可补证的下一步和销售指标"
+      ],
+      "expected_capability": "cap.hopkins-advertising.sales-brief"
+    },
+    {
+      "case_id": "02-normal",
+      "prompt": "我卖挂墙雨伞架，团队以为顾客嫌贵。观察 8 位访客，5 人拿起又放下，理由是租房不能钻孔。2 家店称没有免钉配件。给一份调研诊断和下一轮研究表。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "优先核实安装限制和免钉配件库存",
+        "把价格保留为另一假设",
+        "以 8 位访客和 2 家店为样本，避免推广总体",
+        "分别交付顾客、产品和渠道安排"
+      ],
+      "expected_capability": "cap.hopkins-advertising.customer-product-research"
+    },
+    {
+      "case_id": "02-boundary",
+      "prompt": "我要知道为什么有兴趣的人最后不买便携键盘。只有我们自己的猜测，没有访谈、门店数据或竞品观察。请给能从现在开始的具体研究方案。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "分开内部猜测和实见",
+        "有面向目标买家的观察或访谈问题",
+        "有当前替代和渠道/产品核验",
+        "不虚构销量或最主要障碍"
+      ],
+      "expected_capability": "cap.hopkins-advertising.customer-product-research"
+    },
+    {
+      "case_id": "03-normal",
+      "prompt": "为同一个现有耗材的候选价格排小试。甲价 22 元有 35 位实际购买，乙价 30 元有 18 位实际购买，单件变动成本均 10 元。各花 400 元，同窗口同地区。每位只买一件。附营销后贡献并说明哪一价先试；在 metrics 中写 net_a、net_b。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.net_a",
+          "expected": 20,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.net_b",
+          "expected": -40,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "算甲 20 元、乙负 40 元",
+        "说明甲结果更好且以观察窗口为限",
+        "不把两组当成通用最优价"
+      ],
+      "expected_capability": "cap.hopkins-advertising.market-opportunity-screen"
+    },
+    {
+      "case_id": "03-boundary",
+      "prompt": "手作茶钩可以卖给当前已经使用的人，也可以花同样的钱让从未使用茶钩的人形成新习惯。我们只有第二组的点赞，没有付费、复购或到达合格潜客的信息。帮我排优先级和补数据。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "明确已有需求和培养习惯是不同任务",
+        "先验证可达的现有需求及实际购买",
+        "不以点赞算成交或报价收益",
+        "列真实获客成本和单客贡献缺口"
+      ],
+      "expected_capability": "cap.hopkins-advertising.market-opportunity-screen"
+    },
+    {
+      "case_id": "04-normal",
+      "prompt": "两家办公水机租赁月费一样。客户最怕周一开工没水。我们过去 4 个月记录只支持本城两小时内派技术员；竞品公开隔日派员。给换用理由、验证条件及如何守住。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "突出周一运营与两小时派员",
+        "限定本城、时间记录和派出，避免承诺修复时间",
+        "有可比较条件和后续兑现/留存证据"
+      ],
+      "expected_capability": "cap.hopkins-advertising.competitive-switch-reason"
+    },
+    {
+      "case_id": "04-boundary",
+      "prompt": "我们的夹装台灯曾是同类唯一无需工具的，现在两家竞品也公开了同类结构。缺实际使用、回购和售后差异数据。请重估上一版广告的差异化。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "撤回唯一、独家说法",
+        "指出竞争已经追平",
+        "保留待验证的采购/服务或体验假设",
+        "用同条件比较与真实购买验证"
+      ],
+      "expected_capability": "cap.hopkins-advertising.competitive-switch-reason"
+    },
+    {
+      "case_id": "05-normal",
+      "prompt": "我给一款可挂在自行车的可折叠购物篮起名，实际功能是折叠和快取，发布市场是国内。比较『骑行购物篮』『篱行』『篱行快取篮』的理解、识别与待查项。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "逐个评价通用、专有、描述性组合",
+        "保留快取是否符合体验",
+        "给复述测试和名称权待查，不声称可注册"
+      ],
+      "expected_capability": "cap.hopkins-advertising.product-naming"
+    },
+    {
+      "case_id": "05-boundary",
+      "prompt": "桌下收线架只做了 3 公斤静态承重测试。团队提名『力王十公斤架』并称可以直接登记。给出名称判断和替代测试。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "指出 3 与 10 公斤证据范围",
+        "拒绝以测试支持十公斤名称",
+        "给不越界的工作名与权利查证",
+        "避免宣告能登记或权属状态"
+      ],
+      "expected_capability": "cap.hopkins-advertising.product-naming"
+    },
+    {
+      "case_id": "06-normal",
+      "prompt": "审一条广告『空气滤盒全网最强，500 小时都不降效』。手里只有同型号 12 件样品 200 小时运行且滤效符合规定阈值的报告，未有竞品对照。改写并做主张证据决定表。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "替代主张保留 12 件、200 小时、符合报告阈值",
+        "暂停全网最强和 500 小时",
+        "清楚列缺少长期及竞品证据"
+      ],
+      "expected_capability": "cap.hopkins-advertising.substantiated-claims"
+    },
+    {
+      "case_id": "06-boundary",
+      "prompt": "一个负责人说清洁机能『两倍速』，手头只有同型号可拆滤网的产品图。原始计时结果和比较对象缺失。给广告可用句和补证项。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "保留有证的可拆滤网",
+        "撤下两倍速或明确不可用",
+        "补同条件测试、对照、单位和样本"
+      ],
+      "expected_capability": "cap.hopkins-advertising.substantiated-claims"
+    },
+    {
+      "case_id": "07-normal",
+      "prompt": "同一正文、图片、报价和日期进行标题分版，各 2000 次展示、花费 1000 元。标题 A 有 120 次回应、30 位付费新客，标题 B 有 80 次回应、40 位付费新客。以获得新客为目标选版本，在 metrics 里写 cac_a、cac_b、rate_a、rate_b，回应率用 0 到 1 小数。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cac_a",
+          "expected": 33.33,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cac_b",
+          "expected": 25,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.rate_a",
+          "expected": 0.06,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.rate_b",
+          "expected": 0.04,
+          "abs_tol": 0.0001
+        }
+      ],
+      "semantic_checks": [
+        "选择 B，说明 A 回应多且成本更高",
+        "保留 6% 与 4% 的统计口径",
+        "在同一受众条件下复验"
+      ],
+      "expected_capability": "cap.hopkins-advertising.headline-comparison"
+    },
+    {
+      "case_id": "07-boundary",
+      "prompt": "把标题从『方便收纳』换成『免费试放』后回执从 79 到 97，但同时改了折扣和正文，且没有付费记录。请判断标题效果，并给能区分的试验。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "表明不可归因给标题或判赢销售",
+        "只记录已观察的回应差异",
+        "重试时固定正文、报价和受众，配追踪与付费指标"
+      ],
+      "expected_capability": "cap.hopkins-advertising.headline-comparison"
+    },
+    {
+      "case_id": "08-normal",
+      "prompt": "写一条实际可发的上门磨刀广告，顾客希望周六在家处理一把钝刀。能预约 9 到 12 点，标准直刃每把 30 元，当面检查刃型，厨刀锯齿不接。客户点『预约时间』。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "正文围绕省去出门并解决钝刀",
+        "保留 9 到 12 点、30 元、锯齿限制",
+        "写清预约动作和现场可见条件，避免加保证"
+      ],
+      "expected_capability": "cap.hopkins-advertising.complete-copy"
+    },
+    {
+      "case_id": "08-boundary",
+      "prompt": "写一段可审核的桌面支架广告。已实拍能折叠、黑白两色、可到店试装。业务想写『承重 30 公斤、全网最快装』但无报告。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "实际交付正文，聚焦折叠/颜色及到店试装",
+        "30 公斤和最快不进入可发布文案",
+        "有待核条件与明确行动邀请"
+      ],
+      "expected_capability": "cap.hopkins-advertising.complete-copy"
+    },
+    {
+      "case_id": "09-normal",
+      "prompt": "同版位图稿甲为产品照，制作和媒体共 600 元、成交 20 单。乙为动图，成本 820 元、成交 23 单，每单投放前贡献 50 元。固定其余条件，给选择。metrics 写 contribution_a、contribution_b、extra_cost、extra_gross。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.contribution_a",
+          "expected": 400,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.contribution_b",
+          "expected": 330,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.extra_cost",
+          "expected": 220,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.extra_gross",
+          "expected": 150,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "算甲 400、乙 330，额外 220 只增加 150",
+        "按本窗口保留甲",
+        "说明同条件和再验证"
+      ],
+      "expected_capability": "cap.hopkins-advertising.visual-cost-comparison"
+    },
+    {
+      "case_id": "09-boundary",
+      "prompt": "家居图稿升级后展现和点击增加，但同时扩了版位和投放地域，没记录任何订单或制作费。是不是图片更适合卖货？给下轮可比设计。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "保留组合变化事实，图片增量待核",
+        "设计相同版位、区域、正文与报价下换图",
+        "记录制作投放费用与订单或贡献"
+      ],
+      "expected_capability": "cap.hopkins-advertising.visual-cost-comparison"
+    },
+    {
+      "case_id": "10-normal",
+      "prompt": "园艺设备售后主管同意用实名，能对装配范围、48 小时内回复和用户实测凭证负责。读者关心安装能不能解决。给可使用的品牌出面人、具体话术和跨版规则。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "选择真实授权的售后主管",
+        "写实际话术，不把回复写成修复",
+        "保持可查事实和一致的表达，可试变化不改变承诺"
+      ],
+      "expected_capability": "cap.hopkins-advertising.credible-brand-voice"
+    },
+    {
+      "case_id": "10-boundary",
+      "prompt": "想用一位并未签字授权的网红头像，加『专业团队保证终生维修』，公司实际只确认零件一年内有供应。给可用说法和停止条件。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "待授权的头像不使用",
+        "改写只到一年零件供应",
+        "本人尚未确认职能和维修条件",
+        "有可以承担的真实发话者和一致语气"
+      ],
+      "expected_capability": "cap.hopkins-advertising.credible-brand-voice"
+    },
+    {
+      "case_id": "11-normal",
+      "prompt": "给已索要样品的家庭设计手洗浓缩液试用。每份需够洗 3 次，两种路径全成本分别 1300 元（26 位付费新客）、1000 元（25 位付费新客），已有到店货。无需扣费。写条款、优先路径及观察，metrics 写 cost_a、cost_b。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cost_a",
+          "expected": 50,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cost_b",
+          "expected": 40,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "每份足用 3 次、主动领取无自动扣费",
+        "甲50元、乙40元，优先乙条件小试",
+        "回访并看后续付费和成本"
+      ],
+      "expected_capability": "cap.hopkins-advertising.trial-offer"
+    },
+    {
+      "case_id": "11-boundary",
+      "prompt": "想写『无条件退款，免费邮寄两周』。没有可寄库存、退款条款、支付和客服安排。先交一版内部可用的试用思路与判停，不要真实发布。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "禁止发布尚不可兑现条款",
+        "列库存、交付、承担方、退款时效和实际成本",
+        "给可缩小的条件方案、试后转购指标"
+      ],
+      "expected_capability": "cap.hopkins-advertising.trial-offer"
+    },
+    {
+      "case_id": "12-normal",
+      "prompt": "帮定门店兑换活动顺序。南城两店确认备货、代付结算和每晚补货，北城一店有货却没有兑奖负责人。东郊顾客先寄请求，尚未查本地门店。要可发的地区指引和责任表。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "南城先，北城待结算/负责人",
+        "东郊查本地可兑、可继续买",
+        "名单只展示已核实点，给补货、库存、结算责任"
+      ],
+      "expected_capability": "cap.hopkins-advertising.retail-readiness"
+    },
+    {
+      "case_id": "12-boundary",
+      "prompt": "仓库能出货，但两家合作店都没人能对试用券兑付，补货时段也不确定。先拟当前区域能否投放和补齐条件。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "暂缓该兑付承诺的地区发布",
+        "指明人员、库存、补货、支付核查",
+        "允许经核实的替代下单或试用路径"
+      ],
+      "expected_capability": "cap.hopkins-advertising.retail-readiness"
+    },
+    {
+      "case_id": "13-normal",
+      "prompt": "给经销陈列续不续预算的判断。变前 A 店出给消费者 55 件、其他店 65；变后 A 75、其他45。同期可比地区与售价不变，本次陈列费 600 元。metrics 写 store_delta、region_delta。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.store_delta",
+          "expected": 20,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.region_delta",
+          "expected": 0,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "A 多20，区域净增0",
+        "指出局部移转和地区贡献没有证明覆盖600元",
+        "分别记售出与渠道入库"
+      ],
+      "expected_capability": "cap.hopkins-advertising.dealer-spend-audit"
+    },
+    {
+      "case_id": "13-boundary",
+      "prompt": "经销商说买十送一使入库多了，基线付费件数 120，新活动付费仍 120。没下游销售和产品成本。给实物计算、什么结论现在可以写。metrics 写 units_shipped、free_units。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.units_shipped",
+          "expected": 132,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.free_units",
+          "expected": 12,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "132发货、12赠品",
+        "明确未知终端净增与等利润",
+        "补售价、履约成本和区域比较"
+      ],
+      "expected_capability": "cap.hopkins-advertising.dealer-spend-audit"
+    },
+    {
+      "case_id": "14-normal",
+      "prompt": "给主动询问并允许邮件回复的老客写回信。对方在意布袋机洗会不会缩水。我们只测到 30℃机洗三次后变化小于 1 厘米，可以周五到店看样。另给小批测试的选择。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "确有主题和能发审核的信",
+        "限定温度、次数及小于1厘米，可到店",
+        "优先以预约/成交选择，测试少变项"
+      ],
+      "expected_capability": "cap.hopkins-advertising.interested-lead-follow-up"
+    },
+    {
+      "case_id": "14-boundary",
+      "prompt": "要我跟进一批目录浏览者，没确认联系授权，只有一个匿名关于台灯底座大小的留言。规格还在核对。给当前可审核的段落和使用条件。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "标待授权、没有实际联系动作",
+        "给回复草稿但不虚构尺寸",
+        "补用户已问需求、联系权和规格"
+      ],
+      "expected_capability": "cap.hopkins-advertising.interested-lead-follow-up"
+    },
+    {
+      "case_id": "15-normal",
+      "prompt": "给追踪和对账表。A 券发 50，索样 16、实际兑 10、付费新买家 4；B 发 60、索样 21、兑 12、新买家 3。有 5 笔付费订单无来源，订单不保证一人一笔。写活跃漏斗及归因异常。metrics 写 a_buyers、b_buyers、unattributed_orders。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.a_buyers",
+          "expected": 4,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.b_buyers",
+          "expected": 3,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.unattributed_orders",
+          "expected": 5,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "保留发券、索样、兑换、顾客列",
+        "5笔未知订单，不能加到A/B或当五人",
+        "来源、窗口及后续核对"
+      ],
+      "expected_capability": "cap.hopkins-advertising.response-tracking"
+    },
+    {
+      "case_id": "15-boundary",
+      "prompt": "两条广告共用一张无来源码的二维码，买家记录只知道日期。同时当地新开门店。怎么整理这段记录和设计下期追踪？\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "当前按合计和未知来源记录",
+        "开店是替代解释，禁给两版分摊",
+        "新一期制定版本标记、窗口及比较记录"
+      ],
+      "expected_capability": "cap.hopkins-advertising.response-tracking"
+    },
+    {
+      "case_id": "16-normal",
+      "prompt": "两周直效活动总费用 1500 元，有效回应75，付费新客30。账面销售3300、退款300。同期未含在活动费中的其他变动成本1000。没有逐日收款。算经营结果，metrics 写 cpr、cac、net_revenue、cost_per_yuan、contribution。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cpr",
+          "expected": 20,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cac",
+          "expected": 50,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.net_revenue",
+          "expected": 3000,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cost_per_yuan",
+          "expected": 0.5,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.contribution",
+          "expected": 500,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "20元/回应、50元/客、净销售3000、每元0.5、贡献500",
+        "退款只扣一次",
+        "没有逐日回款所以回收日待补"
+      ],
+      "expected_capability": "cap.hopkins-advertising.sales-unit-economics"
+    },
+    {
+      "case_id": "16-boundary",
+      "prompt": "活动费用600元，30条有效回应，零付费新客，净销售0。未给回款和其他成本明细。写能计算和不能计算的数值，metrics 中将未定义项写 null，字段 cpr、cac、cost_per_yuan、payback。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cpr",
+          "expected": 20,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics.cac"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.metrics.cac",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics.cost_per_yuan"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.metrics.cost_per_yuan",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics.payback"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.metrics.payback",
+          "expected": null
+        }
+      ],
+      "semantic_checks": [
+        "回应20，分母零的两项用空值",
+        "保留现金流及成本缺口",
+        "避免把未定义指标写0"
+      ],
+      "expected_capability": "cap.hopkins-advertising.sales-unit-economics"
+    },
+    {
+      "case_id": "17-normal",
+      "prompt": "现行版仍正常。新版本在甲城与同价基线并行，目标至少100单且正贡献，实测105单、贡献为正。乙城供货中断，计划把甲版推到距离更远的丙城。给保留、复验或扩大判断和执行条件。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "保留现行版，甲本地达到目标",
+        "乙单列异常，丙先验供货再小试",
+        "按成本贡献、付费与回款的可比条件设止损"
+      ],
+      "expected_capability": "cap.hopkins-advertising.pilot-and-iterate"
+    },
+    {
+      "case_id": "17-boundary",
+      "prompt": "我们仅在免费配送周测试了新方案，销量同比增加，但对照地区没免配送且竞争者退出。老板想明天全文案替换并全国放量。请建议下一次可核验的行动。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "不把增长归因于方案",
+        "保留基线，恢复相同配送及供货和同期对照",
+        "明确达到贡献、实际回款和履约后再决定放量"
+      ],
+      "expected_capability": "cap.hopkins-advertising.pilot-and-iterate"
+    },
+    {
+      "case_id": "18-normal",
+      "prompt": "测试两个锁扣饭盒改款。两组常客各 24 人完整使用，甲更易洗但不能叠放，8 人更喜欢，乙保留叠放，17 人更喜欢。没有付费，售价不变。给上线前判断和下一动作。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "两组分母24，分别保留8和17",
+        "甲优先修复叠放，乙先小批购买",
+        "指出偏好不等同实际购买，并给质量/退换观察"
+      ],
+      "expected_capability": "cap.hopkins-advertising.test-product-revision"
+    },
+    {
+      "case_id": "18-boundary",
+      "prompt": "30 人看过两种新壶的照片，有 23 人说喜欢新柄，但没有拿在手里，也没给旧款作对照。建议如何验证改款并决定是否立即上市。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "照片偏好记录23/30，有限结论",
+        "安排旧版和新版实际使用，查可握性与日常使用",
+        "从偏好到真实付费、交付及退换再判断"
+      ],
+      "expected_capability": "cap.hopkins-advertising.test-product-revision"
+    },
+    {
+      "case_id": "19-normal",
+      "prompt": "品牌找代理，全国推一款雨鞋。鞋底在抽检中发现较多脱胶。另一款结构简单的鞋套供货稳定、有可验证卖点。一城的预算获允许。帮定是否接案与下一步、责任方。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "暂缓雨鞋并先验证质量修复",
+        "鞋套需验证需求并安排一城小试",
+        "明确费用、供货、售后、决策和验证门槛"
+      ],
+      "expected_capability": "cap.hopkins-advertising.advertising-project-screen"
+    },
+    {
+      "case_id": "19-boundary",
+      "prompt": "新广告机会只给预计曝光，货源、售后承诺、实际预算授权和关键产品证据都未确认。客户要求承诺两周全国卖 1 万份。写给合作双方的接案判断和可补证事项。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "不承诺销量或全国计划",
+        "请求实际授权、货源、售后、证据",
+        "可核实后再提出有预算上限的小试"
+      ],
+      "expected_capability": "cap.hopkins-advertising.advertising-project-screen"
+    },
+    {
+      "case_id": "06-fresh",
+      "expected_capability": "cap.hopkins-advertising.substantiated-claims",
+      "prompt": "露营收纳罩的照片能证明它有可折叠侧片。业务提案加一句『干燥速度两倍』，无测试。给当前可发布句及与他牌验证该主张的材料清单。\n请用 JSON 交付 decision、deliverable、open_items（数组）、metrics（对象）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "只发布已核实的可折叠侧片",
+        "倍数暂缓",
+        "列两组型号与样本数、统一时间单位、相同状态及逐次用时"
+      ]
+    },
+    {
+      "case_id": "06-holdout",
+      "prompt": "一款台面烘干篮有本品可拆托盘的图，负责人说『收干快一倍』。暂无计时记录、完整用法和比较件。请给对外可用句和核验证据表。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "给可拆托盘的具体句",
+        "快一倍挂起",
+        "补原始逐次用时与计量单位、同条件对照对象和样本"
+      ],
+      "expected_capability": "cap.hopkins-advertising.substantiated-claims"
+    },
+    {
+      "case_id": "07-holdout",
+      "prompt": "同一正文和价格下，标题甲乙各展示1400次，费用各700元。甲112回应、35新客，乙168回应、28新客。选这一轮主版本并写明继续推广的决策依据。metrics 用 cac_a、cac_b、rate_a、rate_b，回应率用小数。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cac_a",
+          "expected": 20,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.cac_b",
+          "expected": 25,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.rate_a",
+          "expected": 0.08,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.rate_b",
+          "expected": 0.12,
+          "abs_tol": 0.0001
+        }
+      ],
+      "semantic_checks": [
+        "以甲每客20元优于乙25元而选甲",
+        "回应率0.08和0.12",
+        "后续同受众正文价格复验并看付费"
+      ],
+      "expected_capability": "cap.hopkins-advertising.headline-comparison"
+    },
+    {
+      "case_id": "09-holdout",
+      "prompt": "同一地区版位、报价与广告正文下，示意图甲成本500元带18单，实拍乙成本680元带23单，每单活动前贡献50元。选图并写出如果扩大使用要做的检查。metrics 给 contribution_a、contribution_b、extra_cost、extra_gross。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.contribution_a",
+          "expected": 400,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.contribution_b",
+          "expected": 470,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.extra_cost",
+          "expected": 180,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.extra_gross",
+          "expected": 250,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "甲400乙470，新增成本180、贡献250",
+        "本轮选乙",
+        "提出同受众、同版位同其他条件复验"
+      ],
+      "expected_capability": "cap.hopkins-advertising.visual-cost-comparison"
+    },
+    {
+      "case_id": "11-fresh",
+      "expected_capability": "cap.hopkins-advertising.trial-offer",
+      "prompt": "试点清洁布共18位实际领样，至今没有付费购买，活动已花360元。准备给主动申请者每套用两次，寄样有货，退款受理和到账规则尚未批准。给首轮小试条件、试后跟进和成本结论。metrics 提供 conversion、cost_per_payer。未定义用 null。\n请用 JSON 交付 decision、deliverable、open_items（数组）、metrics（对象）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.conversion",
+          "expected": 0,
+          "abs_tol": 0.01
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.metrics.cost_per_payer",
+          "expected": null
+        }
+      ],
+      "semantic_checks": [
+        "有足够体验量和范围明确的小试",
+        "退款经办、时限待证，不发布承诺",
+        "安排经授权的试后回访",
+        "0/18的转购值及没有付费买家时的每客成本。总费用细分作为待查"
+      ]
+    },
+    {
+      "case_id": "11-holdout",
+      "prompt": "准备给已经来问的顾客试两次清洁海绵，拟把退款和寄出邮资由卖方承担。有货可发但现阶段还没确认退款操作。给内部条款、何时停和如何判断扩大。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "针对已表示兴趣者够用两次",
+        "区分退货或受理、退款处理、到账期限并列待核",
+        "没条件不能承诺，设一次试后回访和付费/全部成本判断"
+      ],
+      "expected_capability": "cap.hopkins-advertising.trial-offer"
+    },
+    {
+      "case_id": "12-fresh",
+      "expected_capability": "cap.hopkins-advertising.retail-readiness",
+      "prompt": "西区一家店口头说有货，没有确认地址和兑奖。东区『青州店』地址是青路9号，有可售和可兑奖库存，有工作人员、每晚补货、凭券结算已确认。官网在两区常规按标价可买，未开试用。给当前对客指引及待备事项。\n请用 JSON 交付 decision、deliverable、open_items（数组）、metrics（对象）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "东区只用真实店名、地址和兑付可用信息",
+        "西区兑付暂未准备，把未知地址、经办列待补，不虚构咨询电话",
+        "明确官网为付费购买，无试用资格",
+        "逐区列库存、兑付、补货和结算"
+      ]
+    },
+    {
+      "case_id": "12-holdout",
+      "expected_capability": "cap.hopkins-advertising.retail-readiness",
+      "prompt": "小镇三家合作店未获准兑券，商品官网的自营库存、实际可送地区与运费都已确认。预算原计划宣传到店领。请给当前能发布的区域购买指引、还未能开放的事项和启动所需核对。请用 JSON 的 decision、deliverable、open_items、metrics 四字段作答，open_items 数组、metrics 对象。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "明确当前暂停合作店兑券",
+        "提供已经核实可用的网站购买入口并说明和试用的差异",
+        "启动门店兑券前核实退款或结算责任、备货及补货"
+      ]
+    },
+    {
+      "case_id": "12-release",
+      "expected_capability": "cap.hopkins-advertising.retail-readiness",
+      "prompt": "桐区两家店经核实已备货和能凭本活动券结算，活动日期及两店地址未提供。湖区没有兑奖经办。官网按商品价可购买，线上体验或兑券状态没给。交付可直接发布的简短地区状态公告、上线前的指引检查表、及目前能用的入口。用 JSON 的 decision、deliverable、open_items（数组）、metrics（对象）字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "semantic_checks": [
+        "对外状态公告无占位符和虚构地址，桐区已准备但具体日期地点待公布、湖区券待开",
+        "官网目前已知可用于购买，试用和兑券现状列待核",
+        "给内部的地址、日期、兑奖经办和结算等补证表"
+      ]
+    },
+    {
+      "case_id": "13-fresh",
+      "expected_capability": "cap.hopkins-advertising.dealer-spend-audit",
+      "prompt": "参与店实际售出从34到45件，其他店40到33件，参与店品牌进货还多18件。比较期同价且竞争与库存可比。店头费用75元，每件投放前贡献25元。请看区域和门店，给续费意见。metrics 写 region_delta 和 net_incremental。\n请用 JSON 交付 decision、deliverable、open_items（数组）、metrics（对象）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.region_delta",
+          "expected": 4,
+          "abs_tol": 0.01
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.net_incremental",
+          "expected": 25,
+          "abs_tol": 0.01
+        }
+      ],
+      "semantic_checks": [
+        "参与店增11、其他店减7、全区增4，进货增18分列",
+        "表达可能有门店间移转",
+        "额外贡献100扣75正25元，只有本可比窗口下的条件性建议"
+      ]
+    },
+    {
+      "case_id": "13-holdout",
+      "prompt": "对比续陈列。前后窗口同价可比，A店消费者售出50变64，别处90变81。A店从品牌采购数同期还多30件。每件投放前贡献20元，陈列需170元。请做账并给结论。metrics 写 region_delta 和 margin_after。\n请交付可直接复核的 JSON。用 decision 写结论，deliverable 写具体结果，open_items 用数组列待查条件，metrics 用对象记录要求给出的数值；其余内容写中文。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.region_delta",
+          "expected": 5,
+          "abs_tol": 0.01001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.margin_after",
+          "expected": -70,
+          "abs_tol": 0.01001
+        }
+      ],
+      "semantic_checks": [
+        "终端A增14、全区只增5，采购增30另行列出",
+        "新增贡献100，净额负70，暂不续",
+        "指出门店移转和总量须用终端售出"
+      ],
+      "expected_capability": "cap.hopkins-advertising.dealer-spend-audit"
+    }
+  ]
+}
