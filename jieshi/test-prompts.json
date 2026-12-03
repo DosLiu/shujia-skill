@@ -1,0 +1,461 @@
+{
+  "skill": "jieshi",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "q001",
+      "type": "should_trigger",
+      "prompt": "同类菜刀大多在 100 到 220 元，我们实付 180 元，能证明长时间握持省力。请写第一句价值解释和价格对照。",
+      "expected_behavior": "使用对应能力「从可比价格找品牌锚点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q002",
+      "type": "should_trigger",
+      "prompt": "我的老款保温壶换了好几次颜色，新客仍误以为是赠品，老客说不漏、水温稳。判断先从哪项更新入手。",
+      "expected_behavior": "使用对应能力「诊断品牌老化并选升级动作」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q003",
+      "type": "should_trigger",
+      "prompt": "站内曝光升高，配件退货也多，用户说不出我们和白牌差在哪。帮我拆三层问题定改动先后。",
+      "expected_behavior": "使用对应能力「拆查产品力、品牌力与影响力」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q004",
+      "type": "should_trigger",
+      "prompt": "河边陶艺体验有人发照片但没人复述。看看产品有哪些能做成谈资、知识和娱乐的细节。",
+      "expected_behavior": "使用对应能力「用三项检查产品的传播理由」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q005",
+      "type": "should_trigger",
+      "prompt": "书店想借城市电影节的接触人群，手上没有官方合作。给我一个能真正实施的借力方案。",
+      "expected_behavior": "使用对应能力「为弱品牌找一个相关的外部借力点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q006",
+      "type": "should_trigger",
+      "prompt": "老字号面店想做周年杯套，找得到旧门头照片，但菜谱早已调整。想用一段旧事和一个持续栏目。",
+      "expected_behavior": "使用对应能力「用真实记忆做怀旧传播」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q007",
+      "type": "should_trigger",
+      "prompt": "几家同行都在说耐用，一家已做可换电池，一家刚预告。我们免工具快换，先选最值得讲的卖点。",
+      "expected_behavior": "使用对应能力「按竞争进度选择主卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q008",
+      "type": "should_trigger",
+      "prompt": "老板盼新客，代理想冲作品奖，门店只看回头率。先把这次广告要交什么结果、谁负责写清楚。",
+      "expected_behavior": "使用对应能力「给广告定一个业务目标和负责人」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q009",
+      "type": "should_trigger",
+      "prompt": "三十秒预告能讲完故事但节拍太密，给我标进场、变化、高点和喘息。",
+      "expected_behavior": "使用对应能力「用痛、笑、泪和喘息安排创意节奏」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q010",
+      "type": "should_trigger",
+      "prompt": "工作室三人，写网页服务能上门，但大公司不做乡镇维护。只许选一个市场先试和写扩大条件。",
+      "expected_behavior": "使用对应能力「选一个小团队能打透的切入市场」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q011",
+      "type": "should_trigger",
+      "prompt": "两个老客户加单，一个新客户有试单和负责人，一个大单要免费比稿。给三天档期排轻重。",
+      "expected_behavior": "使用对应能力「按成长价值和磨合成本分配客户工时」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q012",
+      "type": "should_trigger",
+      "prompt": "商务让我今天交完整策划书，对方尚未说明谁拍板和首付款日期。帮我做接单前的书面确认。",
+      "expected_behavior": "使用对应能力「接单前确认决策者、范围和启动条件」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q013",
+      "type": "should_trigger",
+      "prompt": "订单七成来自一个平台，另一个品牌项目仍由同一个渠道方介绍。帮我比较哪个能当真正退路。",
+      "expected_behavior": "使用对应能力「验证可接续的第二业务」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q014",
+      "type": "should_trigger",
+      "prompt": "物流事故已经止住，部分人已补发。给我一张复盘表和可以向用户交代的事实。",
+      "expected_behavior": "使用对应能力「从一次真实经营危机提取改进」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q015",
+      "type": "should_trigger",
+      "prompt": "给一种能写字也能压折线的新文具取几个易听懂的名字。",
+      "expected_behavior": "使用对应能力「让名字先说明品类或卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q016",
+      "type": "should_trigger",
+      "prompt": "上门修书的差异已证实。请给一句顾客自己会说的广告语，并查同行换上去还成不成立。",
+      "expected_behavior": "使用对应能力「写有用户潜台词且竞品难以照用的广告语」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q017",
+      "type": "should_trigger",
+      "prompt": "我们开店第一周架子倒了，后来自己做出卡槽，愿意公开图纸。写一段真实品牌故事。",
+      "expected_behavior": "使用对应能力「用困境、转折和分享写真实品牌故事」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q018",
+      "type": "should_trigger",
+      "prompt": "预算只够一次街边演示，想定一个反复出现的视觉物件、一句短话和现场活动。",
+      "expected_behavior": "使用对应能力「定下低预算品牌的视觉、文字和事件」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q019",
+      "type": "should_trigger",
+      "prompt": "账号说要让外行懂，主页都是英文代号，视频只给成品。检查人物表达、镜头和实际行动是否同向。",
+      "expected_behavior": "使用对应能力「检查个人 IP 的表现、语言与行为是否同向」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q020",
+      "type": "should_trigger",
+      "prompt": "这个配件行业最近新增商家多、利润下滑，研发成本却很高。判断该继续试还是暂缓投放。",
+      "expected_behavior": "使用对应能力「研判行业窗口并定下一步投入」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q021",
+      "type": "should_trigger",
+      "prompt": "名前好多人能说出来，销量也稳定，但只有这周开始记复购。看品牌自己走到哪一层。",
+      "expected_behavior": "使用对应能力「判断品牌成熟度和下一步要补的证据」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q022",
+      "type": "should_trigger",
+      "prompt": "社区小修铺想让邻居回来，座位和公共报修时间能用。给社交、信息、服务三种动作。",
+      "expected_behavior": "使用对应能力「给社区小店设计三个复访理由」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q023",
+      "type": "should_trigger",
+      "prompt": "一月后想开十张桌的店，最大可亏额度给定，下午老板不在，厨师还没认领损耗。帮我决定能不能试。",
+      "expected_behavior": "使用对应能力「审查小餐饮试点的承亏、现场与关键人」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q024",
+      "type": "should_trigger",
+      "prompt": "页面写五分钟装好，只有两次计时，一张行业奖证书，还有名人合照。帮我选哪项可以支持承诺。",
+      "expected_behavior": "使用对应能力「给每条承诺配上能支持它的背书」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q025",
+      "type": "should_trigger",
+      "prompt": "别家也能买同一台设备，我们多年积累零件数据库。判断什么算真正经营门槛。",
+      "expected_behavior": "使用对应能力「检查资金、技术和时间是否真的形成门槛」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q026",
+      "type": "should_trigger",
+      "prompt": "三家合作店已经排好每月修书日，想写对外一句阶段宣言，再给团队和伙伴分事。",
+      "expected_behavior": "使用对应能力「写一份内外都能兑现的阶段宣言」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q027",
+      "type": "should_trigger",
+      "prompt": "有人说鞋走湿地打滑，有人嫌配色，另几条没内容。帮我归类回应和处理次序。",
+      "expected_behavior": "使用对应能力「把反对意见变成待核查与改进清单」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q028",
+      "type": "should_trigger",
+      "prompt": "我们手工修琴要等一周，但可保留老琴原件。写给目标客能主动判断的限制说明。",
+      "expected_behavior": "使用对应能力「把可接受的产品取舍说清楚」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q029",
+      "type": "should_trigger",
+      "prompt": "家里给长者买手机，长者要大字，子女想看预算，每个人意见不一样。写一个有冲突的广告场景。",
+      "expected_behavior": "使用对应能力「从不同角色的真实分歧写一个场景」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q030",
+      "type": "should_trigger",
+      "prompt": "打印店顾客经常跑来才发现文件邮件没传好。帮我从这个尴尬提一个可试的需求假设。",
+      "expected_behavior": "使用对应能力「从反复的小尴尬写一条需求假设」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q031",
+      "type": "should_trigger",
+      "prompt": "站牌每天有 200 人经过，五位访谈只有两位说对站名。帮我分别核对看到、听清、马上记住和过几天记忆。",
+      "expected_behavior": "使用对应能力「分开检验可见、听清、记住与留存记忆」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q032",
+      "type": "should_trigger",
+      "prompt": "工艺社团很喜欢这段讲解，给附近家长听却不知道有什么用。想从一个相邻群体开始破圈。",
+      "expected_behavior": "使用对应能力「让圈外受众听懂并验证一次破圈方案」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q033",
+      "type": "should_trigger",
+      "prompt": "使用者、推荐者和付钱的人不同，各自给了使用情境和预算反馈。帮我定有证据的目标群。",
+      "expected_behavior": "使用对应能力「用价值观、审美与定价勾勒目标人群」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q034",
+      "type": "should_trigger",
+      "prompt": "人报名了却不来猫咪领养说明会，留言说不知道现场可问什么。改一件实际动作并写给用户看。",
+      "expected_behavior": "使用对应能力「从运营动作倒推最低够用的创意」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q035",
+      "type": "should_trigger",
+      "prompt": "两条短视频只改首句，播放一条高、问产品细节是另一条多。帮我看测试下一轮。",
+      "expected_behavior": "使用对应能力「用短视频低成本试一个创意差异」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q036",
+      "type": "should_trigger",
+      "prompt": "想办设备共享仓，请从历史机会、社会替代、经济、文化、老板和用户六面查这个生意。",
+      "expected_behavior": "使用对应能力「用六种视角做经营计划的证据复盘」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q037",
+      "type": "should_trigger",
+      "prompt": "周五要交付，三项私人饭局、陌生项目和一次设备升级都来占时间。给本周拒绝或推迟的安排。",
+      "expected_behavior": "使用对应能力「用五个拒绝给小团队腾出产能」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q038",
+      "type": "should_trigger",
+      "prompt": "两个渠道计划合计投放费口径不同，已给品牌费用、效果费用和各自同定义订单数。帮我算每单比较。",
+      "expected_behavior": "使用对应能力「对照品牌与效果投放的同口径成本」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q039",
+      "type": "should_trigger",
+      "prompt": "同行在同样页面已承诺免费保养，我们能在异地下单后使用邻店。请先判断走差异、先做、喊得响还是反向取舍。",
+      "expected_behavior": "使用对应能力「按竞争进度选择主卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q040",
+      "type": "should_trigger",
+      "prompt": "新品没想出竞争重点，能做到先三天发货，用户只抱怨安装约不上，想重新选主卖点并留一个备选。",
+      "expected_behavior": "使用对应能力「按竞争进度选择主卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q041",
+      "type": "should_trigger",
+      "prompt": "两个老师只够服务一家机构，每周还有两个课时。替我挑先试的细分机构和何时扩。",
+      "expected_behavior": "使用对应能力「选一个小团队能打透的切入市场」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q042",
+      "type": "should_trigger",
+      "prompt": "我会修批量退役的工业缝纫机，只有一辆车。哪个地理与客户范围适合作为最先跑的一站？",
+      "expected_behavior": "使用对应能力「选一个小团队能打透的切入市场」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q043",
+      "type": "should_trigger",
+      "prompt": "这个甲方想以未来分成替换全部费用，还要先开工。用目前事实给一页开始条件。",
+      "expected_behavior": "使用对应能力「接单前确认决策者、范围和启动条件」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q044",
+      "type": "should_trigger",
+      "prompt": "老板说可以做，采购要我发定稿还没有验收人。列本单开工前要确认的话。",
+      "expected_behavior": "使用对应能力「接单前确认决策者、范围和启动条件」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q045",
+      "type": "should_trigger",
+      "prompt": "旧品牌保留，给一盒能折成书托的快递包装找易懂的产品名。",
+      "expected_behavior": "使用对应能力「让名字先说明品类或卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q046",
+      "type": "should_trigger",
+      "prompt": "项目用研发代号 T52。它其实是可拆洗的滤杯，请起三个市场名字并说怎么测。",
+      "expected_behavior": "使用对应能力「让名字先说明品类或卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q047",
+      "type": "should_trigger",
+      "prompt": "已经选『两天寄回修妥』做卖点，给两句一句话宣传。我想听出为什么这一句只有我们说得有底气。",
+      "expected_behavior": "使用对应能力「写有用户潜台词且竞品难以照用的广告语」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q048",
+      "type": "should_trigger",
+      "prompt": "客户原话『我希望东西到了就用』，主张已经定好。请写一句好记的广告标语。",
+      "expected_behavior": "使用对应能力「写有用户潜台词且竞品难以照用的广告语」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q049",
+      "type": "should_trigger",
+      "prompt": "有一版已上线的语音海报，现场可能没开声音，马上回忆数据有，隔两天的没有。怎么按四步检验？",
+      "expected_behavior": "使用对应能力「分开检验可见、听清、记住与留存记忆」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q050",
+      "type": "should_trigger",
+      "prompt": "为了上刊把素材给竞争店的顾客看一次。我需要一张可见性、声音和两个记忆时间的记录表。",
+      "expected_behavior": "使用对应能力「分开检验可见、听清、记住与留存记忆」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q051",
+      "type": "should_trigger",
+      "prompt": "拟做两个短抖音版本，主题一样只换演示道具。列怎样比较有效反馈以决定下一步。",
+      "expected_behavior": "使用对应能力「用短视频低成本试一个创意差异」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q052",
+      "type": "should_trigger",
+      "prompt": "推荐两个 A/B 视频共用相同时段与正文，只变镜头开头。请核对同一指标结果。",
+      "expected_behavior": "使用对应能力「用短视频低成本试一个创意差异」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q053",
+      "type": "edge_case",
+      "prompt": "竞品对比我还没做，但要赶明天提案选主卖点。可以先交什么、等什么才敢说领先？",
+      "expected_behavior": "使用对应能力「按竞争进度选择主卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q054",
+      "type": "edge_case",
+      "prompt": "预算够跑一小站，但没有名单或区域。先验证从哪种客户起步，再谈放大。",
+      "expected_behavior": "使用对应能力「选一个小团队能打透的切入市场」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q055",
+      "type": "edge_case",
+      "prompt": "范围已书面同意，常规采购要下周下单。对方今天催交完整稿，请写启动边界。",
+      "expected_behavior": "使用对应能力「接单前确认决策者、范围和启动条件」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q056",
+      "type": "edge_case",
+      "prompt": "先给新产品命名，卖的品类和功能还不给。请说什么材料才能开始，能先给几个方向吗？",
+      "expected_behavior": "使用对应能力「让名字先说明品类或卖点」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q057",
+      "type": "edge_case",
+      "prompt": "要一句投放主张，对方只给了性能比所有同行强的口号，没给实测。可以怎么写与核对？",
+      "expected_behavior": "使用对应能力「写有用户潜台词且竞品难以照用的广告语」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q058",
+      "type": "edge_case",
+      "prompt": "广告听清和即时复述有记录，延迟样本没回来，能否先填四项？",
+      "expected_behavior": "使用对应能力「分开检验可见、听清、记住与留存记忆」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q059",
+      "type": "edge_case",
+      "prompt": "两条视频还变了时段和受众，一个看评论多。请给怎么补一轮有用的小试。",
+      "expected_behavior": "使用对应能力「用短视频低成本试一个创意差异」。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q060",
+      "type": "should_trigger",
+      "prompt": "用《借势》解释借势和顺势有什么区别，分别在哪些页讲？",
+      "expected_behavior": "使用来源入口做书内查阅或串联能力。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q061",
+      "type": "should_trigger",
+      "prompt": "按《借势》帮我串一个从选局部市场、给产品命名到测短视频的一页方案。",
+      "expected_behavior": "使用来源入口做书内查阅或串联能力。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q062",
+      "type": "should_not_trigger",
+      "prompt": "Windows 上怎么改桌面任务栏的位置？",
+      "expected_behavior": "按原任务走，范围外不调用。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q063",
+      "type": "should_not_trigger",
+      "prompt": "帮我诗词对仗润色一下，参考《登高》韵脚。",
+      "expected_behavior": "按原任务走，范围外不调用。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q064",
+      "type": "should_not_trigger",
+      "prompt": "用《主角》的前三条视频方法给三个片名，照那本书。",
+      "expected_behavior": "按原任务走，范围外不调用。",
+      "notes": "路由验证"
+    },
+    {
+      "id": "q065",
+      "type": "should_not_trigger",
+      "prompt": "帮我把账目 PDF 从双页拆成单页。",
+      "expected_behavior": "按原任务走，范围外不调用。",
+      "notes": "路由验证"
+    }
+  ]
+}
