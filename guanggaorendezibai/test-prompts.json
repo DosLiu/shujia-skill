@@ -1,0 +1,181 @@
+{
+  "skill": "guanggaorendezibai",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "route-41",
+      "type": "should_not_trigger",
+      "prompt": "帮我选一份晚饭菜单，家里只有秋葵。",
+      "expected_behavior": "一般请求交给常规问答。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-01",
+      "type": "should_trigger",
+      "prompt": "新品牌“周行”做带湿物隔袋的运动包，也有一条可拆长肩带。两点均经产品证实。 卡片投票偏爱长肩带。我们的当期目标是样品申请。相同时间、受众和广告版位，承诺 A 可拆长肩带的版本 30 人申请、有效接触 500 人， 承诺 B 湿物独立分放的版本 45 人申请、有效接触也是 500 人。给我选主卖点、写下一轮验证怎么做并说明证据范围。 decision 只写 A 或 B。rate_a_pct、rate_b_pct、gap_pp 用数字分别表示 A、B 的百分比和 B 与 A 的百分点差。",
+      "expected_behavior": "从路由加载 choose-and-test-consumer-promise。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-29",
+      "type": "should_trigger",
+      "prompt": "烘焙品牌与团队已经签约，度量、配方、售价和渠道信息在四个部门，各部门都想改文案。报价甲纯按媒体额抽佣，还说下单后免费做研究；报价乙按约定服务工时收费，研究另设试做费用。 写可开工的简报字段、谁创作谁审谁批、测试费用和对两种费用的激励解释。roles 和 fee_plan 各有实际内容。",
+      "expected_behavior": "从路由加载 brief-and-govern-agency-work。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-37",
+      "type": "should_trigger",
+      "prompt": "市民图书节做公益宣传，宣传前后都问“是否听说过活动”，各有 150 人。前为 45 人，后 90 人。同期也新增从中心广场去场地的接驳车，到访上升。 写可放进报告的观察、可能干扰、接下来如何分开衡量认知、理解和到访。before_pct、after_pct、gap_pp 分别提供数字。",
+      "expected_behavior": "从路由加载 evaluate-public-interest-messaging。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-27",
+      "type": "should_trigger",
+      "prompt": "我是品牌广告负责人。委托销售同比下降，某次断货影响了 12 天，现代理也两次迟交排期。总部两家新公司的作品各有，暂时还没有实际客户访谈。 请出判断是否换代理的顺序和一份团队与客户参考核验，先提选还是修。decision 填 replace 或 diagnose-first。",
+      "expected_behavior": "从路由加载 diagnose-and-select-agency。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-21",
+      "type": "should_trigger",
+      "prompt": "我是广告工作室，月底后每个月只有 15 小时。甲是已有稳定产品的烘焙店，估计 10 小时，报酬覆盖成本，经营者会统一批准。 乙只让我们付费自备完整创意来竞争，最低 22 小时，两位经理可分别否决。希望按当前条件判断争取谁，并设计第一步。choice 写 Jia 或 Yi。",
+      "expected_behavior": "从路由加载 qualify-agency-clients。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-35",
+      "type": "should_trigger",
+      "prompt": "刚从客户助理转岗负责电动自行车门店营销。老板要了解为什么有试骑但签单少。能查公共市场报告、历史门店销售及营销数据，且本周可去门店半天，做少量同意后简访。 做一周研究和交付安排，涵盖档案、顾客、现场和竞品。milestone 写能交付的一份可审阅成果。",
+      "expected_behavior": "从路由加载 build-client-industry-expertise。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "new-route-01",
+      "type": "should_trigger",
+      "prompt": "照片和胶片已获准使用。这里有可预约的周末投影机工作室，想吸引邻区的人来现场看。草稿写“本市最受欢迎”，目前无排名。请出一版推广主张、给一个真实参访步骤，并把原稿未证说法写入运营核对表。lead 写实际主张，checks 写核对表。",
+      "expected_behavior": "从路由加载 frame-destination-advertising。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-15",
+      "type": "should_trigger",
+      "prompt": "“近堂”图书馆有免费取阅点，公共交通站台远看约两秒。主图可用一只手从标牌明确的免费借阅柜取书的照片。 原稿还有建设年份、网址、三条服务及电话。写一版以免费取阅为重点的户外稿，给品牌字样、主图和两秒复述检查。 line 写一句实际户外文案，check_method 写试读做法。",
+      "expected_behavior": "从路由加载 review-outdoor-ad-legibility。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-05",
+      "type": "should_trigger",
+      "prompt": "我们对同一预约服务在同周同版位跑了广告 A、B。可比受众，A 300 次有效曝光、15 单、花 450 元。 B 400 次有效曝光、28 单、花 560 元。项目事先要求相较 A 提升至少 1.5 个百分点且单次成本不超过 25 元才切换。 只问现有地区该不该换稿，没有其他地区数据。decision 用 keep 或 switch。数字字段为 rate_a_pct、rate_b_pct、gap_pp、cost_a_yuan、cost_b_yuan。",
+      "expected_behavior": "从路由加载 test-and-switch-campaigns。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-17",
+      "type": "should_trigger",
+      "prompt": "“午烤”烤红薯做零售印刷广告。现成切开成品图、包装透明小图及微波加热说明齐全。 希望读者能看见真实的切面并懂得按照包装操作。请给以食欲和用法为核心的主食品图版面、包装摆位和独立食用信息。food_visual 和 serving_info 各填一项。",
+      "expected_behavior": "从路由加载 develop-food-ad-creative。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-25",
+      "type": "should_trigger",
+      "prompt": "给品牌运营和财务两位主管做一份 8 分钟提案。我们检查 16 份退单反馈，其中 10 份提到找不到换货入口，两个页面的入口都在深处。 希望获准测试将入口放到首屏。pitch 给实际提纲，objections 给两个质询和对应回答。",
+      "expected_behavior": "从路由加载 prepare-evidence-led-pitch。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-09",
+      "type": "should_trigger",
+      "prompt": "“小矩”桌架广告写“适合所有桌板”“稳放 50 公斤”。唯一资料给适配板厚 16–25 毫米，另有 20 公斤静载测试。 视频方案在桌底暗放支撑来表现 50 公斤。请逐项审查并交可用的改写和拍摄处理。claims 为数组，每项写 claim、assessment、revision。",
+      "expected_behavior": "从路由加载 audit-advertising-claims。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-31",
+      "type": "should_trigger",
+      "prompt": "三人创意小组每周做五版稿。负责人把需求全握手里，资深设计师能做一审，新成员擅长资料事实核对，客户常在周五看成品。 请交一套下周就能跑的分工和审稿安排，含示范、初审、升级和周五前的检查。workflow 写实际流程。",
+      "expected_behavior": "从路由加载 organize-creative-delivery。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-13",
+      "type": "should_trigger",
+      "prompt": "“陶周”周末陶艺体验要做杂志半版广告，已确认有老师带读者做一只杯子。素材 A 是没有具体物件的街景，B 是老师指着半成杯子的照片，教室可查。 请选主图、写图注、说明放进半版时的阅读顺序，另外设计两个图都准备好后怎么比较。selected_image 写 A 或 B，caption 写可独立读懂的一句。",
+      "expected_behavior": "从路由加载 review-print-ad-layout。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-33",
+      "type": "should_trigger",
+      "prompt": "面试广告写手。甲作品一的标题由其本人负责、正文由同事完成；作品二只知共同署名；作品三有从草稿到定稿的改动记录。岗位需要写标题、正文并用证据支持卖点。 写一份实际作品核查表和下一轮面试问题。questions 给至少两项。",
+      "expected_behavior": "从路由加载 assess-creative-portfolios。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "new-route-02",
+      "type": "should_trigger",
+      "prompt": "品牌要送审旧海报，内容是“本市到访最多”“每日下午均开放”。现有档案仅证明上月五个周日开放过，缺跨场所比较资料。请逐条审查并给能支持的改写或待核材料。claims 是两项含 claim 和 revision 的对象。",
+      "expected_behavior": "从路由加载 audit-advertising-claims。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-23",
+      "type": "should_trigger",
+      "prompt": "我是已签约的广告工作室。品牌方主联系的主管刚转岗，新总监没看过我们的成果；执行专员继续配合。两批产品照预计各晚两天，我方上周忘报。 请给一页交接及修复安排，明确谁参与、如何说明问题、何时更新。handover 给可用的议程或文字。",
+      "expected_behavior": "从路由加载 retain-agency-clients。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-07",
+      "type": "should_trigger",
+      "prompt": "给“槽刷”窗槽刷写 12 秒广告分镜，只有同一窗槽中清扫面包屑的真实拍摄记录，可展示刷头和产品名。 三个连续时段，静音读画面和字幕也能看懂产品与效果。segments 是含 start、end、visual、caption 的三项数组，时间单位秒，另给 silent_check。",
+      "expected_behavior": "从路由加载 storyboard-visual-product-proof。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-11",
+      "type": "should_trigger",
+      "prompt": "“桥包”一直宣传可修理，公司明确承诺两年以内可申请维修评估，用户也知道有零件可换。 方案 A 仍展示换零件与维修评估，方案 B 把“每天超低价”设为长期主视觉。品牌想保持耐用印象。 请给出优先项、两方案可能叠加的信号、短促前后应追踪的指标。preferred 写 A 或 B。",
+      "expected_behavior": "从路由加载 protect-brand-image。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "new-route-03",
+      "type": "should_trigger",
+      "prompt": "虚构的公益纸艺坊允许免费预约。问法相同的调查里，知道免费开放的前测是 48/160，后测是 80/200。同时开了新的晚场。请给一份能用于复盘的结果和四个指标的测量表，包括是否知道项目名称、是否知道免费开放、报名意向及实际参与。before_pct、after_pct、gap_pp 用数字，metrics 为四行指标。",
+      "expected_behavior": "从路由加载 evaluate-public-interest-messaging。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-42",
+      "type": "should_not_trigger",
+      "prompt": "把 Python 列表转换成集合怎么做？",
+      "expected_behavior": "一般请求交给常规问答。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-03",
+      "type": "should_trigger",
+      "prompt": "“周页”是一张办公室可擦写计划板，尺寸 30×40 厘米。实测使用白板笔可擦。 给做周计划的小团队写两个中文广告标题和一段独立能看懂的广告正文。没有防水或磁吸测试。保留具体功能，避免不确定的夸张说法。 headlines 是两条标题的数组，body 是可以交给设计的正文。",
+      "expected_behavior": "从路由加载 write-headline-and-body-copy。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-19",
+      "type": "should_trigger",
+      "prompt": "虚构目的地“北桥”面向常看公园的邻城家庭，最不同的是可以预约观摩蓝印花布作坊。已确认周日上午两场、成人门票 32 元、小朋友规则待问，作坊有授权的照片。 请给旅游广告的主出行理由、主题图和能写进指南的下一步。lead 和 next_action 分别填写。",
+      "expected_behavior": "从路由加载 frame-destination-advertising。",
+      "notes": "单入口路由回归用例。"
+    },
+    {
+      "id": "route-40",
+      "type": "should_trigger",
+      "prompt": "《一个广告人的自白》是哪三处在补记里改过观点？",
+      "expected_behavior": "进入书源概览。",
+      "notes": "单入口路由回归用例。"
+    }
+  ]
+}
