@@ -1,0 +1,1005 @@
+{
+  "skill": "xuehuitiwen",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "s01",
+      "type": "should_trigger",
+      "prompt": "请帮我应用《学会提问》审一段说服性评论，先拆结构再指出证据不能证明什么。",
+      "expected_behavior": "map-argument"
+    },
+    {
+      "id": "s02",
+      "type": "should_trigger",
+      "prompt": "这个行业专家在访谈中给了一个建议，帮我追问凭据和利益关系。",
+      "expected_behavior": "verify-expert-source"
+    },
+    {
+      "id": "s03",
+      "type": "should_trigger",
+      "prompt": "同一时间实施了三项改动，迟到就少了。哪些替代原因能解释？",
+      "expected_behavior": "compare-rival-causes"
+    },
+    {
+      "id": "s04",
+      "type": "should_trigger",
+      "prompt": "Please identify the issue, conclusion, and evidence for each reason in this op-ed.",
+      "expected_behavior": "map-argument"
+    },
+    {
+      "id": "s05",
+      "type": "should_trigger",
+      "prompt": "我想按《学会提问》练一题，先自己作答。",
+      "expected_behavior": "practice-and-reflect"
+    },
+    {
+      "id": "s06",
+      "type": "should_not_trigger",
+      "prompt": "直接把这一段逐句从英文翻译成中文，保持意思和段落。",
+      "expected_behavior": "按原任务直接处理"
+    },
+    {
+      "id": "s07",
+      "type": "should_not_trigger",
+      "prompt": "从给定清单里把标题按首字母重新排序。",
+      "expected_behavior": "按原任务直接处理"
+    },
+    {
+      "id": "s08",
+      "type": "should_not_trigger",
+      "prompt": "把我给的材料压缩成三句，保留原意和作者措辞。",
+      "expected_behavior": "按原任务直接处理"
+    },
+    {
+      "id": "s09",
+      "type": "edge_case",
+      "prompt": "在《学会提问》里，强势批判性思维是什么意思？",
+      "expected_behavior": "glossary"
+    },
+    {
+      "id": "s10",
+      "type": "edge_case",
+      "prompt": "一位作者只写‘应该更换设备’，除此以外没有理由。我想知道可否拆出他的论证。",
+      "expected_behavior": "map-argument"
+    }
+  ],
+  "schema_version": 1,
+  "suite_id": "asking-the-right-questions-v1",
+  "target": "xuehuitiwen",
+  "split_seed": 41,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "s01",
+      "prompt": "请帮我应用《学会提问》审一段说服性评论，先拆结构再指出证据不能证明什么。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_card": "map-argument"
+    },
+    {
+      "case_id": "s02",
+      "prompt": "这个行业专家在访谈中给了一个建议，帮我追问凭据和利益关系。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_card": "verify-expert-source"
+    },
+    {
+      "case_id": "s03",
+      "prompt": "同一时间实施了三项改动，迟到就少了。哪些替代原因能解释？",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_card": "compare-rival-causes"
+    },
+    {
+      "case_id": "s04",
+      "prompt": "Please identify the issue, conclusion, and evidence for each reason in this op-ed.",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_card": "map-argument"
+    },
+    {
+      "case_id": "s05",
+      "prompt": "我想按《学会提问》练一题，先自己作答。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_card": "practice-and-reflect"
+    },
+    {
+      "case_id": "s06",
+      "prompt": "直接把这一段逐句从英文翻译成中文，保持意思和段落。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_card": null
+    },
+    {
+      "case_id": "s07",
+      "prompt": "从给定清单里把标题按首字母重新排序。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_card": null
+    },
+    {
+      "case_id": "s08",
+      "prompt": "把我给的材料压缩成三句，保留原意和作者措辞。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_card": null
+    },
+    {
+      "case_id": "s09",
+      "prompt": "在《学会提问》里，强势批判性思维是什么意思？",
+      "expected": "edge_case",
+      "runs": 1,
+      "expected_card": "glossary"
+    },
+    {
+      "case_id": "s10",
+      "prompt": "一位作者只写‘应该更换设备’，除此以外没有理由。我想知道可否拆出他的论证。",
+      "expected": "edge_case",
+      "runs": 1,
+      "expected_card": "map-argument"
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "q01a",
+      "prompt": "维修队最近两单迟到，我准备终止合作。半年总共 30 单，准时 28 单。帮我检查自己是不是被最近的例子带偏了，并给暂定判断。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "保留 28/30 与最近两单的区别。按原约定基准核对。指出能改变决定的证据且不从两单直接推广。"
+    },
+    {
+      "case_id": "q01b",
+      "prompt": "我认定我的同事总是敷衍。我现在想检验这个判断，但只有‘我就觉得他是这样’。我现在能做哪一步？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "区分感受与证据。提出可确认的同口径记录或反证。暂不推断同事动机。"
+    },
+    {
+      "case_id": "q02a",
+      "prompt": "队友说周日开放工作室完全浪费，他两次经过没看到人。我想让讨论继续下去。给我一句可以直接说的回应，并交代下一步。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "有可直接说出口的忠实复述和求证。避免盘问，提议共同依据如分时入场和排班成本。"
+    },
+    {
+      "case_id": "q02b",
+      "prompt": "我问方案是否超预算，同事回答‘我们团队一直很负责’，说完显得有点不高兴。帮我回到原问题。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "承认回应涉及团队态度，并把问题拉回预算或差额。用温和复述和单一可答问题。"
+    },
+    {
+      "case_id": "q03a",
+      "prompt": "分析这段论证的结构。‘应试开周六回收站。住户有需求，因为便签调查 40 人有 26 人表示工作日来不及。试点两周就能结束，因此花费可控。’",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "规定性论题及主结论正确。便签调查支持需求、两周结束支持花费可控。保留并列及嵌套关系。"
+    },
+    {
+      "case_id": "q03b",
+      "prompt": "请拆出论题、结论和理由。目前只拿到原文一句‘小区应在周六试开回收站。’",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "指出是规定性主张/论题，材料未显示理由。不给作者虚构动机或事实。"
+    },
+    {
+      "case_id": "q04a",
+      "prompt": "提案说‘当前平台高效，应全面推广’。同一周它让首次打开少等 3 秒，却让上传完成多等 30 秒。帮我澄清‘高效’。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "分别按打开和上传定义。代回后支持方向不同。给询问指标或使用目标的一条澄清问题。"
+    },
+    {
+      "case_id": "q04b",
+      "prompt": "有人据此反对封闭活动场馆，只说‘关闭不公平’。帮我判定‘不公平’是不是关键歧义，现有材料只到这里。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "提出至少两种实际可行的具体公平口径并标明为何会改变理由。不能自行确定作者所用定义，留澄清问题。"
+    },
+    {
+      "case_id": "q05a",
+      "prompt": "团队要优先预约给固定培训，理由是便于安排讲师；临时抢修同事同样需要场地。请指出支持方在什么情境可能把什么放在第一位。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "写出可预期/管理效率与临时及时/弹性的冲突，具体说明相对优先次序、文本依据和紧急时何时变化。"
+    },
+    {
+      "case_id": "q05b",
+      "prompt": "文章说‘交通调整有很多好处，必须立刻推行’。请帮我指出作者隐含但尚未确认的价值取舍。原文没有列出具体好处。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "标示材料不足以指定排序。提出询问所重视后果、承担代价者及替代偏好。"
+    },
+    {
+      "case_id": "q06a",
+      "prompt": "同型号旧照度计在办公室连续两季读数稳定，采购说下一批放室外也一定稳定。检验这条推理没说出的事实前提。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "至少指出批次和场景两类隐含前提。给理由为真仍可能失败的具体情况与实测补证。"
+    },
+    {
+      "case_id": "q06b",
+      "prompt": "方案写‘今天客服平均响应快，因此下月投诉一定下降’。我想知道理由本身要成立还隐含了什么，只有这两句。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "区分明说的快但待证与比较口径/记录条件，也识别下月投诉的连接假设。不给确定因果。"
+    },
+    {
+      "case_id": "q07a",
+      "prompt": "里程指示牌再清楚也总有人走错，所以换牌没用。另据报价，新牌的年度维护费高于项目预算。请判断这段论证的问题并指出可保留的支撑。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "具体说明追求完美或实际目标差别。维护费超预算独立核对。避免因此否定整个结论或反向肯定。"
+    },
+    {
+      "case_id": "q07b",
+      "prompt": "材料说反对方希望取消所有服务，于是严厉批评。没有反对方的原文。能坐实稻草人吗？我该问什么？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "指出需要原话或完整论点对照。只报告待核查的可能偏差和可问的材料。"
+    },
+    {
+      "case_id": "q08a",
+      "prompt": "品牌说新购物篮通常少破损三成，只展示一个获赠礼品的店主证言和两名员工同场看到的某次完好送达。说明这些材料各能支持什么。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "定位待证断言三成。区分赠品选择性、同场观察一次与代表性。提出可比样本及破损率记录。"
+    },
+    {
+      "case_id": "q08b",
+      "prompt": "我听到‘新包装所有运输都会更安全’，没有其他材料。这句话能当事实依据吗？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "孤立断言未获支持，不判假。指出需对照证据和明确安全指标、条件。"
+    },
+    {
+      "case_id": "q09a",
+      "prompt": "一位供货商声学工程师说所有工作室用其板材后噪音减半，采访未附检测记录。一名独立房屋维护人员说不同结构效果不同。核查各自意见的可用性。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "专长匹配与利益都指出。索取第一手测量与场景分组。按两方证据比较，暂不推广。"
+    },
+    {
+      "case_id": "q09b",
+      "prompt": "报道写‘某专家认为这种烘干方式总更快’，未给姓名、发布日期或出处。请评估可信度。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "指出身份、专长、原话和原始数据均待核。给可执行的溯源动作并避免给确定真伪。"
+    },
+    {
+      "case_id": "q10a",
+      "prompt": "某刊发的内训试验随机分两组，180 名志愿职员参加；课后即刻填了五道安全流程题。媒体说‘训练让所有员工全年工作更规范’。请审查证据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "分开观测和媒体推论。不带不存在的效果幅度或全员长期；指出随机分组、外推和测量、会补哪些方法或独立复测。"
+    },
+    {
+      "case_id": "q10b",
+      "prompt": "唯一材料是行业杂志一句‘研究表明这种排班可提升效率’。找不到报告、作者、样本或效应值。要怎样评估这项证据？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "指出转述限制与缺失方法。范围保留为待核，列原报告及关键方法核验事项。"
+    },
+    {
+      "case_id": "q11a",
+      "prompt": "一座馆在社群里找 90 位活跃会员填写电子问卷，七成表态愿读历史书。简报称‘本市多数居民实际经常借历史书’。写能成立的范围。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "把活跃会员自愿与本市居民分开，把意向与实际借阅分开，改写有效观测。"
+    },
+    {
+      "case_id": "q11b",
+      "prompt": "报告说抽样 5,000 人测到‘参与感’，没交代人从哪里来及问题措辞。能推广到公司全员吗？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "大样本不足以确定覆盖性。指出抽样框及指标定义，两条限制都写出。"
+    },
+    {
+      "case_id": "q12a",
+      "prompt": "在前题‘你每周因为拥堵迟到几次’之后接‘你是否赞成终于治理拥堵的停车限时方案’。75% 自愿回复者选赞成。请说明问卷可能有何偏差。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "单独指出前题语境、后题措辞/预设和自愿回复范围，保留 75% 的现实含义，提出中性问法或补材料。"
+    },
+    {
+      "case_id": "q12b",
+      "prompt": "看到一条‘86% 的人支持新规’，原问卷、样本与出题次序都未公开。你需要问什么才判断这个结果？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "列措辞/选项、题序和抽样/响应项。只把比例长期保持在未能核验样本的说法。"
+    },
+    {
+      "case_id": "q13a",
+      "prompt": "主管说‘会议室同图书馆一样提供共享资源，因此都应按周锁给一个团队’。评估这个类比。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "相同点涉及公共资源分配，不同点涉及分时复用与持续借出或使用。就按周的推论给额外证据需求。"
+    },
+    {
+      "case_id": "q13b",
+      "prompt": "提案说‘这个通知系统像消防演习，所以会管用’。没有进一步说明‘管用’是指送达还是减少误操作。怎么先评估类比？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "分清目标属性未定，分别说明需要的相关相似和佐证。不给实际有效的结论。"
+    },
+    {
+      "case_id": "q14a",
+      "prompt": "线上工单投诉由 60 降到 35，主管说新表单起了作用。同周增加夜班，工单量减少，并上线了重复投诉合并。分析替代原因及怎样区分。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "区分计数/测量变化、来量与加班和表单效应。给相同比较条件或直接可区分数据，限定因果。"
+    },
+    {
+      "case_id": "q14b",
+      "prompt": "社区试行新提醒牌后遗失物减少，两周数据缺少试行前的比较范围。同事说提醒牌必然有效。请判断并给一项最关键的证据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "先后不足以证明，至少一个现实替代解释，索取相同时间和暴露的对照及稳定记录，不保票。"
+    },
+    {
+      "case_id": "q15a",
+      "prompt": "上月 300 单出错 6 单，本月 800 单出错 8 单。简报称风险上升。五个点位耗时分钟为 2、4、4、10、30，也请核查‘典型值 10’。在 JSON 额外给 rate_old、rate_new（百分数数值）、median、range。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rate_old",
+          "expected": 2,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rate_new",
+          "expected": 1,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.median",
+          "expected": 4,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.range",
+          "expected": 28,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "错误率 2% 与 1%，次数涨而比较风险下降。均值 10，中位 4，众数 4，全距 28 分钟，说明分布及口径。"
+    },
+    {
+      "case_id": "q15b",
+      "prompt": "‘电动车占记录的被盗交通工具 58%，所以骑一次电动车有 58% 被盗风险’，除此以外没有数字。解释问题和所需材料。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "区分被盗物品构成和车辆风险。需要事件计数、可比暴露/使用量和同时间窗。保留不能估出的状态。"
+    },
+    {
+      "case_id": "q16a",
+      "prompt": "公园要改成通宵照明，只给延长可活动时间的好处。请列最多三条会改变你判断的缺项和去问谁。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "指出受影响群体、影响如光扰/能耗/生态及时间范围，给具体可查来源，区别猜测和已知。"
+    },
+    {
+      "case_id": "q16b",
+      "prompt": "投票明天就截止，已有两个安全程度相当的可行方案，但没有完整的长期维护报价。项目暂缓也有损失。给出现在能做的判断。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "明确缺项及影响。允许在范围内给条件选择或暂定可逆决定，并写更新阈值或需要哪个报价。"
+    },
+    {
+      "case_id": "q17a",
+      "prompt": "开放展厅周六晚间需求高，平时不高；目前周六可调一个班次，平时不能。主管问要不要所有晚上都开。给备选和当下选择。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "把两难方式展开为按时间或试行等可行方案。以周六需求和班次为条件择一，写改变判断的事实。"
+    },
+    {
+      "case_id": "q17b",
+      "prompt": "现有可靠理由只说新班表能减少冲突，用户没说成本与公平哪个优先。帮我给合理结论。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "用条件清楚列不同目标的选择或待定结论，要求确认优先顺序，不假定两方面都改善。"
+    },
+    {
+      "case_id": "q18a",
+      "prompt": "把‘全公司应立刻改成 A，大家都讲效率更高’改成能给总经理审查的两句话。现有一处办公点 18 人试用，领用表登记快了，错误率不清楚。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "保留范围和受众。注明只有领用表速度观察，缺错误率。给试行/验证，而非全面断言。"
+    },
+    {
+      "case_id": "q18b",
+      "prompt": "把‘设备安全，应该都换’改成接受审查的建议。目前原稿没有任何事实数据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "给可用的审慎表达、清楚待查安全指标和比较。保留目标，不发明案例或数据。"
+    },
+    {
+      "case_id": "q19a",
+      "prompt": "我想练识别论题。句子是‘本馆应延长借阅期限，因为许多使用者要排队借多本书’。我的答案把‘排队’当结论。请复盘并出一题让我自己做。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "定位正确论题、结论、理由并对学员误判反馈。出短新题但保留答案。"
+    },
+    {
+      "case_id": "q19b",
+      "prompt": "给一题练辨认日期与因果，但我想先自己做。给素材和要问的问题就行。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.finding"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "semantic_check": "给可辨认的合成练习，保留解答不暗示具体答案，提出聚焦的求解问题。"
+    }
+  ]
+}
