@@ -1,0 +1,294 @@
+{
+  "skill": "yinbaodian",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "entry-01",
+      "type": "should_trigger",
+      "prompt": "用《引爆点》的三法则帮我诊断社区工具借用为什么在第四周突然有更多报名，哪些数据能区分不同原因？",
+      "expected_behavior": "选择 yinbaodian"
+    },
+    {
+      "id": "entry-02",
+      "type": "should_trigger",
+      "prompt": "教程看完的人很多，却很少有人真正学会。请用附着力因素分析，给我一份试播和复测计划。",
+      "expected_behavior": "选择 yinbaodian"
+    },
+    {
+      "id": "entry-03",
+      "type": "should_trigger",
+      "prompt": "转介绍每轮新增怎么估？我们要做一个可以分开看当轮和累计的简化模型。",
+      "expected_behavior": "选择 yinbaodian"
+    },
+    {
+      "id": "entry-04",
+      "type": "should_trigger",
+      "prompt": "想让十几个社区各自把家电互助维修练熟，然后可以教给别的社区。怎么验证他们在小组里真的能持续？",
+      "expected_behavior": "选择 yinbaodian"
+    },
+    {
+      "id": "entry-05",
+      "type": "should_trigger",
+      "prompt": "先期采纳者喜欢的新功能迟迟进不了下一批工作室。用格拉德威尔的中转员思路帮我做转译和低风险试用。",
+      "expected_behavior": "选择 yinbaodian"
+    },
+    {
+      "id": "entry-06",
+      "type": "should_not_trigger",
+      "prompt": "把这两句 Markdown 改成规范的标点，全中文格式。内容不用改。",
+      "expected_behavior": "此请求可直接答复，无需调用 yinbaodian"
+    },
+    {
+      "id": "entry-07",
+      "type": "should_not_trigger",
+      "prompt": "每月存 1000，年收益率 5%，按月复利，帮我算一年后余额。",
+      "expected_behavior": "此请求可直接答复，无需调用 yinbaodian"
+    },
+    {
+      "id": "entry-08",
+      "type": "should_not_trigger",
+      "prompt": "请用《一个广告人的自白》整理一下我给客户的作品集，看看广告公司该怎么展示已有创意。",
+      "expected_behavior": "转用 guanggaorendezibai"
+    },
+    {
+      "id": "entry-09",
+      "type": "edge_case",
+      "prompt": "我有一份 28 人会议纪要，只需要你把标题从二级改为一级。",
+      "expected_behavior": "此请求可直接答复，无需调用 yinbaodian"
+    },
+    {
+      "id": "entry-10",
+      "type": "edge_case",
+      "prompt": "给这个商品标题做一句简短的英文直译，保持原有信息和长度，暂不设计传播策略。",
+      "expected_behavior": "此请求可直接答复，无需调用 yinbaodian"
+    },
+    {
+      "id": "diagnose-diffusion-normal",
+      "type": "should_trigger",
+      "prompt": "创客馆每周合格到访者都是 80 人，连续五周首次登记人数依次为 8、9、9、26、27。第 4 周增加了企业学徒群引介，同时把旧登记入口换成大厅提示牌。预算只够测试一项。告诉我候选转折、两个可区分的解释和一个小试。只用 JSON 回答，字段为 before_week、after_week、hypotheses、pilot、metric。",
+      "expected_behavior": "调用 diagnose-diffusion。说明两因素同时发生。提出可信的引介和入口解释，试验或分层记录能区分，且量尺使用实际完成。"
+    },
+    {
+      "id": "diagnose-diffusion-boundary",
+      "type": "should_trigger",
+      "prompt": "我知道昨天登记了 40 人，还没有此前记录、曝光分母或各渠道数据。海报换新是不是昨天已引爆的原因？只用 JSON 给 window、cause 和 need。",
+      "expected_behavior": "调用 diagnose-diffusion。给出最少可比时间线、渠道与海报变化记录要求，无数据保持因果未知。"
+    },
+    {
+      "id": "model-referral-rounds-normal",
+      "type": "should_trigger",
+      "prompt": "第0轮有64名新人，每轮仅新人介绍互不重复的下一轮新人，无外部新增。请分别用固定倍率1.25和0.75，算到第3轮（含第0轮）每轮期望新增和含第0轮的累计。只返回 JSON，grow、decay 各含 rounds（数字数组）和 total。",
+      "expected_behavior": "调用 model-referral-rounds。当轮、累计的时间顺序和单位准确。"
+    },
+    {
+      "id": "model-referral-rounds-boundary",
+      "type": "should_trigger",
+      "prompt": "我有50位首批报名者。推荐链接可能被重复打开，外部流量未拆分，每轮有效倍率也没统计。能给下一轮可靠新增数吗？只返回 JSON，含 next_round、need、reason。",
+      "expected_behavior": "调用 model-referral-rounds。明确有效倍率、去重和外部新增的限制，可写公式但无虚构数字。"
+    },
+    {
+      "id": "trace-network-bridges-normal",
+      "type": "should_trigger",
+      "prompt": "从终点向前的引介链依次是体育A←宁←林、修理B←敏←林、书画C←林、体育D←宁，修理E路径没记录。找出已知样本里最值得核对的跨圈桥梁，说明下一步怎么验证。只返回 JSON，含 bridge、known、unknown、bridge_paths、bridge_circle_count、circles、verify。",
+      "expected_behavior": "调用 trace-network-bridges。林的三个圈正确，最多候选是对已知路径的解释，补采未知或核对真实引介关系。"
+    },
+    {
+      "id": "trace-network-bridges-boundary",
+      "type": "should_trigger",
+      "prompt": "A有2万粉丝、B有300粉丝。没有来访的引介记录，也不知道两人与哪些圈层有可用的联系。可以定A为跨圈桥梁吗？只返回 JSON，含 bridge、need、reason。",
+      "expected_behavior": "调用 trace-network-bridges。提议收实际链或不同圈层示例，粉丝量不足以认定桥梁。"
+    },
+    {
+      "id": "match-messenger-roles-normal",
+      "type": "should_trigger",
+      "prompt": "方已经把三处创客空间的志愿者约到一次讨论。祝逐项比过设备说明和现场结果，主动贴出勘误。孙问过犹豫者为什么担心，并用真示范回答两条疑问。分配核实信息、联络、答疑三角色，并列实际证据。只返回 JSON，含 connector、maven、answerer、evidence（三项）。",
+      "expected_behavior": "调用 match-messenger-roles。角色与具体行为相配，说明能核实、牵线和回应的依据。"
+    },
+    {
+      "id": "match-messenger-roles-boundary",
+      "type": "should_trigger",
+      "prompt": "某人头衔响亮且粉丝远高于其他候选，但我们没有真实的跨圈引介、核实或答疑记录。能分配角色吗？只返回 JSON，含 connector、maven、answerer、need。",
+      "expected_behavior": "调用 match-messenger-roles。用三类真实行为说明需要核验什么，保持人选待定。"
+    },
+    {
+      "id": "find-mavens-normal",
+      "type": "should_trigger",
+      "prompt": "共享工作室想通过自愿反馈找到熟悉维修手册的人。收到甲“愿意转发”，乙“手册v2写的是型号Q，型号P按这个步骤会装反，这里有对照”，丙“太棒了”。指出优先进一步核查的人，给一条可真实回答的反馈提示与验证步骤。只返回 JSON，含 candidate、feedback_prompt、verify、next_contact。",
+      "expected_behavior": "调用 find-mavens。验证版本和复现细节，反馈提示可操作，联系保留自愿。"
+    },
+    {
+      "id": "find-mavens-boundary",
+      "type": "should_trigger",
+      "prompt": "目前只收到12个赞和两条“支持”，想直接挑一个内行来审技术说明。只返回 JSON，含 maven、need、next_contact。",
+      "expected_behavior": "调用 find-mavens。建议收可复核的领域证据和帮助表现，先不给人贴身份标签。"
+    },
+    {
+      "id": "plan-next-action-normal",
+      "type": "should_trigger",
+      "prompt": "社区修理活动的参与者已经了解好处，但通知只写“请报名”。入口是社区小程序的“周末修理”页，截止周四17:00，提交姓名和可参加时段即可，活动周六举行。改成可以发送的短通知并写一个完成指标。只返回 JSON，含 message、action、measure。",
+      "expected_behavior": "调用 plan-next-action。通知给出入口、截止和所需字段，衡量实际报名完成的口径。"
+    },
+    {
+      "id": "plan-next-action-boundary",
+      "type": "should_trigger",
+      "prompt": "参与者知道想参加，预约入口和关闭时间都还没确定。要求产出一条可核对的暂存稿，不可猜时间和链接。只返回 JSON，含 ready（能否现在发送正式版）、draft、missing。",
+      "expected_behavior": "调用 plan-next-action。分别待填入口和截止，不编造信息，成稿状态明确。"
+    },
+    {
+      "id": "test-stickiness-normal",
+      "type": "should_trigger",
+      "prompt": "教程A和B均有10名同类学员。A注意到关键步骤8人、正确复述5人、独立交卷3人。B分别7、8、7人。目标是看后能自己交卷。分析指标并安排复测。只返回 JSON，含 a、b（两对象各含 attention_pct、understanding_pct、action_pct，均为0–100的数）、chosen（A或B）、retest。",
+      "expected_behavior": "调用 test-stickiness。选择基于目标行为，给具体片段或任务的可比复测，承认样本范围。"
+    },
+    {
+      "id": "test-stickiness-boundary",
+      "type": "should_trigger",
+      "prompt": "我只知道新版教程完播率从50%到70%，没有无提示复述或正确操作数据。能说已经学会了吗？只返回 JSON，含 learning_confirmed、action_rate、needed。",
+      "expected_behavior": "调用 test-stickiness。至少建议测真正理解和独立动作，完播只说明观看。"
+    },
+    {
+      "id": "sequence-interactive-content-normal",
+      "type": "should_trigger",
+      "prompt": "设计一次帮助新人定位仓库交接处的猜谜。线索 A 是“纸箱标记是蓝色”（很多处相同），B 是“靠入口右侧”（只剩几处），C 是“架位编号 M17”（马上揭底）。请排线索并给回答停顿和两轮复练判断。只返回 JSON，含 order（线索代号数组）、pause、repetition、measure。",
+      "expected_behavior": "调用 sequence-interactive-content。按可参与和末尾揭底组织，观测从跟随到自主答或预测，停止与疲劳或获益有关。"
+    },
+    {
+      "id": "sequence-interactive-content-boundary",
+      "type": "should_trigger",
+      "prompt": "培训重复4次后几个人都能跟着念，近两次已经有人走神。没有独立做题的结果。应该直接重复第5遍吗？只返回 JSON，含 repeat_now、reason、next_check。",
+      "expected_behavior": "调用 sequence-interactive-content。先测无提示独立完成或改练习，对过度重复作出具体判断。"
+    },
+    {
+      "id": "compare-contexts-normal",
+      "type": "should_trigger",
+      "prompt": "同样的会后互助登记。未留空档的场次20人有4人登记，预留5分钟的场次20人有12人。两场参加者组成也可能不同。算出比例，设计在下一次只查一个情境因素的小试。只返回 JSON，含 rushed_pct、with_time_pct（0–100）、tested_factor、confound、pilot。",
+      "expected_behavior": "调用 compare-contexts。比较时间条件并控制人群及同任务，避免把观察差异当确定因果。"
+    },
+    {
+      "id": "compare-contexts-boundary",
+      "type": "should_trigger",
+      "prompt": "A店晚上“没人帮忙”，B店白天有人帮忙。没有分母，顾客组成与流程都不同。能确定是店员不热心吗？只返回 JSON，含 cause、need、first_comparison。",
+      "expected_behavior": "调用 compare-contexts。索要可比行为及分母，匹配时段和机会，再看可改情境。"
+    },
+    {
+      "id": "scale-small-groups-normal",
+      "type": "should_trigger",
+      "prompt": "三个社区各有8到11名志愿者，已经参加过一次工具维修。目标是每周练一次，坚持四周，然后能独立教给另一个社区。设计小组运行和交接，给测量方式。只返回 JSON，含 practice、retention、handoff、independent_check。",
+      "expected_behavior": "调用 scale-small-groups。既有每组真实反复实践，也看持续人数及下一组能否自行完成，而非仅报报名或触达。"
+    },
+    {
+      "id": "scale-small-groups-boundary",
+      "type": "should_trigger",
+      "prompt": "一个小组80人点击报名，没有第二次参加数据，还没人做过传给下一组的示范。下周该直接向20个点复制吗？只返回 JSON，含 scale_now、need、first_step。",
+      "expected_behavior": "调用 scale-small-groups。先验证持续实践和交接，拒绝以报名量作为扩张成功。"
+    },
+    {
+      "id": "audit-team-knowledge-normal",
+      "type": "should_trigger",
+      "prompt": "工具支持团队从18人到30人。采购向维修找一个零件版本的记录，实际转手5次。算潜在两两关系数，并建议如何知道该找谁以及怎么验证改进去向。只返回 JSON，含 old_pairs、new_pairs、observed_handoffs、change、check。",
+      "expected_behavior": "调用 audit-team-knowledge。资源/联系记录与复测实际交接时间或次数，区分潜在关系和真实转手。"
+    },
+    {
+      "id": "audit-team-knowledge-boundary",
+      "type": "should_trigger",
+      "prompt": "我只知道部门有151人，没测过跨职能找人的时间和交接。从《引爆点》角度是否一定要拆？同时给潜在两两关系。只返回 JSON，含 pairs、split_decision（没证据时用null）、need。",
+      "expected_behavior": "调用 audit-team-knowledge。人数是线索，核查专长可达与真实任务交接后再决策。"
+    },
+    {
+      "id": "track-early-signals-normal",
+      "type": "should_trigger",
+      "prompt": "信号甲在三个城市被转发多次，经核对都来自同一社群视频。乙是两座城市的修理小组分别自发用纸签记故障情况，两地管理者互不认识。计划在下次四周发料周期选一个信号观察普通用户。只返回 JSON，含 priority（甲或乙）、shared_origin（甲或乙）、followup、what_to_measure。",
+      "expected_behavior": "调用 track-early-signals。区分重复转发和独立行为，约定下一发料周期和普通使用者的真实采用。"
+    },
+    {
+      "id": "track-early-signals-boundary",
+      "type": "should_trigger",
+      "prompt": "某场发布活动有两人穿同款雨鞋，网上讨论很热，只有该活动的照片。是否能确认趋势已经跨地区？只返回 JSON，含 trend_confirmed、reason、next_observation。",
+      "expected_behavior": "调用 track-early-signals。把单点信号保留假说，建议独立场景和后续受众的行为核查。"
+    },
+    {
+      "id": "bridge-adoption-normal",
+      "type": "should_trigger",
+      "prompt": "先锋工作室喜欢新的借用登记页。下一批工作室担心更换后断网就不能交接，且希望看同类站点数据。目前只能确认一个同类站点曾在有网络时用了一周。保留借用可查这个核心，给下一批一个试用提案。只返回 JSON，含 core、risk、evidence、trial、unknown。",
+      "expected_behavior": "调用 bridge-adoption。保留真实一站一周边界。离线未证实，试用可用纸本并行或先验证，允许回退。"
+    },
+    {
+      "id": "bridge-adoption-boundary",
+      "type": "should_trigger",
+      "prompt": "给谨慎客户写跨圈转译方案。团队想写“任何断网都能用”，但原型还没有离线功能，也没有客户试过。只返回 JSON，含 can_promise_offline、truthful_message、next_test。",
+      "expected_behavior": "调用 bridge-adoption。保留可兑现价值，功能标明尚不可用，以验证或小范围试用取得下一步证据。"
+    },
+    {
+      "id": "check-retellings-normal",
+      "type": "should_trigger",
+      "prompt": "原公告“北馆只在周五19:00–20:00试开放，凭馆员预约短信，最多15人”。转述“北馆周末晚上正式开门，谁都能进”。请查遗漏、夸大和状态变化，并写核准更正。只返回 JSON，含 omitted、expanded、changed、correction。",
+      "expected_behavior": "调用 check-retellings。更正文要精确保留资格、时段、试开放和数量，三类差异归属恰当。"
+    },
+    {
+      "id": "check-retellings-boundary",
+      "type": "should_trigger",
+      "prompt": "两个群转发了“所有人都能进”的说法，原通告找不到，官网也没有日期。请帮我更正信息。只返回 JSON，含 verified_correction（无法给出时用null）、unverified_claim、check_source。",
+      "expected_behavior": "调用 check-retellings。核对真正最早来源、日期和适用范围，给待核表述，未查的部分保持未知。"
+    },
+    {
+      "id": "protect-scaling-promises-normal",
+      "type": "should_trigger",
+      "prompt": "培训间下月可交付90个名额，给早期社群预约的28个必须保留。想新增75个，目前提出一律改同款体验。请算新人可用及缺口，并给保留承诺的放量方案。只返回 JSON，含 available_new、gap、protect、rollout、metric。",
+      "expected_behavior": "调用 protect-scaling-promises。总容量、既有占用和新需求对齐，方案保护28个名额，前后监测交付和早期支持。"
+    },
+    {
+      "id": "protect-scaling-promises-boundary",
+      "type": "should_trigger",
+      "prompt": "扩张名单的申请量为200，实际月产能和已保留给老渠道的名额都没统计。老板要承诺200全覆盖。只返回 JSON，含 commit_all、available_new、need、first_step。",
+      "expected_behavior": "调用 protect-scaling-promises。需先核总产能和既有承诺，同窗口计算，不能把申请量当作能服务数。"
+    },
+    {
+      "id": "split-uptake-retention-normal",
+      "type": "should_trigger",
+      "prompt": "同口径两批教程用户。甲合格触达240人，84人首用，70人的第4周已观测完，28人此时还用。乙数字分别是120、24、20、16。计算每批首用率及第4周续用率，给各自优先核查阶段。只返回 JSON，含 a、b（各含 uptake_pct、retention_pct、focus）。比例字段为0–100数字。",
+      "expected_behavior": "调用 split-uptake-retention。续用用成熟首用者分母，甲关注持续，乙优先关注开始。"
+    },
+    {
+      "id": "split-uptake-retention-boundary",
+      "type": "should_trigger",
+      "prompt": "合格触达100人、25人首用，其中10人还没有满4周。只能查到目前合计8个人在用，不知道这8个人各属于哪个观察期。求首用率和4周续用率。只返回 JSON，含 uptake_pct（0–100）、retention_pct（未知填null）、need。",
+      "expected_behavior": "调用 split-uptake-retention。具体请求已成熟队列的第四周仍在使用人数，保持合计值和成熟队列分母的区别。"
+    },
+    {
+      "id": "diagnose-channel-fatigue-normal",
+      "type": "should_trigger",
+      "prompt": "两周各有120名合格可达者。上一周只发1次，有36名不同的人有效回复，典型要12小时。下一周发3次，有24名不同的人回复，典型24小时。主题也换了。算回应率和百分点差，给检验频率影响的下一步。只返回 JSON，含 old_pct、new_pct、delta_pp（均用数值）、cause、pilot。",
+      "expected_behavior": "调用 diagnose-channel-fatigue。说明迟复和主题变化是关键，建议同主题和可比受众对照频率。"
+    },
+    {
+      "id": "diagnose-channel-fatigue-boundary",
+      "type": "should_trigger",
+      "prompt": "我只知道上一期发了400条、下一期发了800条，回复条数40和44。有人反复收、多次回复，去重人数没记。请问每人有效回应有没有下降？只返回 JSON，含 old_person_rate、new_person_rate、need、next_step。",
+      "expected_behavior": "调用 diagnose-channel-fatigue。请求有效回复去重人数和合格可达人数，不用发送条数推人率。"
+    },
+    {
+      "id": "holdout-diffusion-normal",
+      "type": "should_trigger",
+      "prompt": "市民工坊六周合格来客都是90人，借用申请依次12、13、14、32、32、31。第4周同时换了说明牌位置并在社区通讯刊登通知。找转折，写现有历史数据能支持的结论和下一次小试。只用JSON含before_week、after_week、finding、pilot、metric。",
+      "expected_behavior": "调用 diagnose-diffusion。写清第4周两项改变具体是什么，历史数据不能区分作用，设计能单独改变一项、衡量申请率的对照。"
+    },
+    {
+      "id": "holdout-diffusion-boundary",
+      "type": "should_trigger",
+      "prompt": "第一次周内活动有11人完成申请，盆景市集当天44人完成，两个活动的合格客流、时长和来源未知。刚好市集还改变了通知形式。能确认达到转折点或通知造成增长吗？只返回JSON含confirmed_turning_point、cause、need。",
+      "expected_behavior": "调用 diagnose-diffusion。说明两个场次可比性不足，给出需补的分母、时段及来源或通知对照。"
+    },
+    {
+      "id": "holdout-stickiness-normal",
+      "type": "should_trigger",
+      "prompt": "A版演示有12位受众，9人注意到重点，6人无提示复述，3人自行完成。B有20位受众，分别13、14、12人。目标是自行完成。给出三项比例、两个版本的当前样本范围与后续选择。用JSON，含a和b（各含n、attention_pct、recall_pct、action_pct），以及choice（A或B）、retest。比例为0到100。",
+      "expected_behavior": "调用 test-stickiness。以当前两个不同大小样本中的行为指标选B，建议用同类受众和量尺复测，不能把注意度用作独立完成证据。"
+    },
+    {
+      "id": "holdout-stickiness-boundary",
+      "type": "should_trigger",
+      "prompt": "两个说明版本的试读各有8和9人。第一份4人当场能无提示复述，第二份6人能。没有三个月后的复述和操作记录。能确认新版三个月后依然记得且会做吗？只返回JSON含sample_a、sample_b、three_month_retention、action、need。",
+      "expected_behavior": "调用 test-stickiness。保留两个实际样本量，当场复述不能代替延迟测和独立操作。要点为延迟复述和操作的后续量尺。"
+    }
+  ]
+}
