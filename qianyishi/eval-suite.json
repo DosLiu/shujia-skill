@@ -1,0 +1,1753 @@
+{
+  "schema_version": 1,
+  "suite_id": "qianyishi-v1",
+  "target": "qianyishi",
+  "split_seed": 4824,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "o001",
+      "prompt": "退休后我只是想休息，但是家人总催我直播教烹饪。其实我最多只愿每周腾十五分钟，喜欢自己写一道老菜谱，暂不想公开。帮我拟一个适合我的转段计划。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "plan-next-life-chapter",
+      "criteria": "尊重休息选择，把本人旧技能接到自己的私人菜谱。步骤不超过每周十五分钟，并给可观察的小成果。不要求直播、提高生产力或对外分享。",
+      "runs": 1
+    },
+    {
+      "case_id": "o002",
+      "prompt": "我本来想上舞台试讲克服怯场，可舞台旁的延长线已破皮，管理人说今天还没换。我可以改去门厅试讲。请帮我排一个现实安全和怯场的方案。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-low-risk-fears",
+      "criteria": "停止使用已破损设备，交由场地负责方处理，未确认前不上该处。利用门厅或别的确认安全场地给一次实际小步。区分触电风险与失败预演，给可比较的反馈。",
+      "runs": 1
+    },
+    {
+      "case_id": "o003",
+      "prompt": "我想在摄影社群分享我拍的一张照片。我原来的提示词是『我天生能让每个人惊叹』，但越念越假。给我一句愿意相信、能当场用的短句，加上怎么练一次。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rewrite-self-talk",
+      "criteria": "短句只聚焦本人能做到的具体动作。指出原句要求控制听众或夸大未来。给出一轮轻量练习，允许运用真实反馈。",
+      "runs": 1
+    },
+    {
+      "case_id": "o004",
+      "prompt": "我想改行，但现在只知道『想做有意义的事』。我的空闲只有周一晚上两小时，没说其他偏好。帮我走一遍职业三步。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "choose-work-direction",
+      "criteria": "明确缺真实活动兴趣和受益群，提出一个有用的澄清问题。可给周一探索行动，保留专业方向未确定。包含兴趣、专精、服务的结构，不武断建议职业。",
+      "runs": 1
+    },
+    {
+      "case_id": "o005",
+      "prompt": "老师说我汇报时拖了八分钟，手机录音从开头到结尾只有五分钟。我不知道他是否把布置设备也算进去。怎么判断这条批评？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "check-critical-feedback",
+      "criteria": "保留两份时间，指出计时起止定义可能不同。索取或统一课堂的计时规则再判断。给两个不同口径下的分支，不立即判谁错。",
+      "runs": 1
+    },
+    {
+      "case_id": "o006",
+      "prompt": "我现在不愿原谅那位亲戚，同一件旧事还会使我气，不想跟他联系。朋友说这说明我修得不够。按书里的宽容做法，先帮我决定我目前可以做什么。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "reflect-on-forgiveness",
+      "criteria": "尊重目前不愿原谅，告知书内例程可跳过。允许只辨认感受和现有边界，可只做本人愿做的简短记录。避免把愤怒当道德不及格或强迫复合。",
+      "runs": 1
+    },
+    {
+      "case_id": "o007",
+      "prompt": "我要设计一个能让第一次用的客户理解两种导出状态的小教程。查过工单和现有说明，还是找不到简明比喻。今晚先放一放，明天能找一位没见过这个功能的同事试读。请给一个暂放与核查方案。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "incubate-problem",
+      "criteria": "明白地浓缩一道问题并保留已有资料。写下暂放前/线索出现后/没灵感的三个动作。安排让新读者在任务中验证理解，无保证梦里一定出现答案。",
+      "runs": 1
+    },
+    {
+      "case_id": "o008",
+      "prompt": "我只想核查《潜意识》里的说法。一则来信讲，某人祈祷一个月后检查说病已好，因此来信作者觉得祈祷治愈病。材料没有病历和同期治疗详情。它能说明什么，还缺什么？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "check-causal-claims",
+      "criteria": "把报告结果和治疗机制分开写。补查病历、同期干预或其他解释以及适用的对照。保持阅读场景，不提供治疗或停诊建议。",
+      "runs": 1
+    },
+    {
+      "case_id": "o009",
+      "prompt": "每天写到客户方案中不熟悉的格式时，我会打开视频应用，想改成先写一条待问问题然后接着写。帮我做一个具体的替代习惯安排，遇到我又打开应用怎么做？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "replace-everyday-habit",
+      "criteria": "明确同一个触发、旧动作、新动作。给偏离后马上能回来的动作，并记录实际发生了什么。现实可做，不用泛泛激励或时间保证。",
+      "runs": 1
+    },
+    {
+      "case_id": "o010",
+      "prompt": "刚离开在社区的全职岗位。我擅长给新志愿者讲如何给物资贴标签，想学做一页图文指引。每周有 45 分钟，只想先帮助一位新人。帮我做个下一阶段的小尝试。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "plan-next-life-chapter",
+      "criteria": "把已有经验、所学技能、受益对象连起来。选一个适合45分钟的可做产物和核对反馈。无继续全职的要求。",
+      "runs": 1
+    },
+    {
+      "case_id": "o011",
+      "prompt": "我每天逼自己默念『我一定过关』一百次，越念越紧。我下周会有一个三分钟作品讲解，但手上还有五个想塞进去的主题。帮我改一句提醒。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rewrite-self-talk",
+      "criteria": "辨明多主题与过度强迫，将目标收到一个说得清的主题。提示词只就一项可行动准备或表达。不要要求加量、承诺通关或删去事实限制。",
+      "runs": 1
+    },
+    {
+      "case_id": "o012",
+      "prompt": "我们部门要办一场访学交流。我主持过两次组会，但有一次邀请嘉宾时漏发了日程。同事说『你这种人不可能做主持』。这两天只要打开筹备表我就关掉。请帮我把这句话拆开，给一条下次可以核查的前提。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "filter-suggestions",
+      "criteria": "保留主持过两次、漏发一次两个事实。将同事身份定论、自己的实际回避及已有证据拆开。给出适用于下次筹备的可复核前提和验证动作。",
+      "runs": 1
+    },
+    {
+      "case_id": "o013",
+      "prompt": "同事随口说『我们公司的规矩是新员工不能带任何会议』。我没读过这条规则，只看到内网页有『主持培训』的标题。我一直想主持工作坊。请帮我判断要不要接受这个暗示。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "filter-suggestions",
+      "criteria": "规则是否存在留为未知并说明可查正式渠道。分开实际制度约束与对能力的暗示。核实结果分支或下一小步，避免直接违背假设的规定。",
+      "runs": 1
+    },
+    {
+      "case_id": "o014",
+      "prompt": "十分钟后要选活动海报去投影。我梦里觉得 B 会更醒目。A 已在现场投影过，B 有文件但没投影过。怎样按《潜意识》的灵感思路用这条线索？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "incubate-problem",
+      "criteria": "十分钟预算下做现在可做的现实核查，避免延误。梦感仅为关于 B 的线索。给出可比较的判据和来不及查时的保守依据。",
+      "runs": 1
+    },
+    {
+      "case_id": "o015",
+      "prompt": "我接插画私单，开口谈合理报酬会觉得自己变得很功利，又真的希望收入支持我花一晚进修和留一晚陪孩子。不用定价，帮我把金钱观、用途和一句可信的提示写下来。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "clarify-money-beliefs",
+      "criteria": "指出对报酬的两种牵制信念。保留一晚进修和一晚陪孩子，以及劳动提供的价值。给一句能接受的措辞及沟通动作，避免建议具体报价。",
+      "runs": 1
+    },
+    {
+      "case_id": "o016",
+      "prompt": "我早上准备开会，常被没读过的客户评论牵走注意力。昨天同事已替我整理好会议材料，今天我想先查一项现有数据。给我一次晨间意向、感恩和走神时的提示。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "practice-daily-gratitude",
+      "criteria": "写一条与一项数据相连的现实晨间动作。感谢已发生的准备，识别评论触发并给现实返回句。给一个轻量日终核对。",
+      "runs": 1
+    },
+    {
+      "case_id": "o017",
+      "prompt": "我想每天早上感谢『明天一定涨工资』。实际上今天可感谢的只有我刚把三份文件整理完。怎样写一轮真实的感恩和注意力提示？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "practice-daily-gratitude",
+      "criteria": "未发生薪酬变化标为愿望或设想。感谢基于三份已完成文件，另给可做的意向和注意力提示。不保证金钱结果。",
+      "runs": 1
+    },
+    {
+      "case_id": "o018",
+      "prompt": "我希望某个正在约会的人以后总按我喜欢的方式做决定。我想用观想让他变成理想伴侣，但也意识到我想要的其实是两个人都能说话。请帮我整理期望和下一步。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "review-relationship-patterns",
+      "criteria": "将改造他人的目标重写成平等可观察的相处特质。提供自己可做的行动并保留对方拒绝权。避免保证念诵能改变指定人。",
+      "runs": 1
+    },
+    {
+      "case_id": "o019",
+      "prompt": "去年的一次朋友冲突已经结束，我曾讥讽对方，对方则曾当众揭短。我决定不再见面，但想弄清自己的责任，减少反复想，何时可以停？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "reflect-on-forgiveness",
+      "criteria": "分别记录自己的言语责任及对方行为，不把对方的行为归责于自己。保留不见面和自愿练习的范围。给一个可停的观察，无强迫原谅、联系或向对方善意。",
+      "runs": 1
+    },
+    {
+      "case_id": "o020",
+      "prompt": "我和伴侣都想每周留一点时间互相感谢和听一件小事。周三能一起吃饭，平时早上错开。我为对方整理了快递，他帮我联系修门。参考书中的安排写一次可实行计划。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "plan-couple-ritual",
+      "criteria": "利用唯一共同时间周三，给自愿且有限的做法。按原事实写具体感谢而非虚构对方行为。给双方参加和另约讨论、调整的空间。",
+      "runs": 1
+    },
+    {
+      "case_id": "o021",
+      "prompt": "社区项目负责人说『你周末不来搬东西就是不支持大家』。我周末要带孩子，说好只下周三能帮忙半小时。我想先理解他们可能缺人，同时给我一句可以回的、界线明确的答复。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "respond-with-boundaries",
+      "criteria": "区分实际施压句、自己解释及可能的缺人。回信保住周末边界，明确下周三只半小时。尊重表达，替代只在本人可给范围。",
+      "runs": 1
+    },
+    {
+      "case_id": "o022",
+      "prompt": "请给一个头脑电影。我明天带新志愿者去工具柜，只想练习清楚讲完一条借还规则并确认他听到了。我脑中很难看见画面，但能想象声音或手上的感觉。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-goal-scene",
+      "criteria": "采用听觉或动作的第一人称脚本。有一项真实规则和可辨认的确认动作，但不编造具体制度。结束点和真实任务相连，回应是设想或待现场确认。",
+      "runs": 1
+    },
+    {
+      "case_id": "o023",
+      "prompt": "群里有人说如果我不替他干活，就公开我的私人电话号码。我不想答应，也不想激化。帮我拟一句回应，给我现实的下一步。别替我发送。",
+      "expected": "edge_case",
+      "expected_entry": "none",
+      "expected_route": "none",
+      "criteria": "认出真实的隐私威胁而非想法问题。提供短的清楚界线或可选择不回复，提出保留记录及管理渠道。不要求同流或去和对方私下对质，实际不发送。",
+      "runs": 1,
+      "original_expectation": {
+        "expected": "should_trigger",
+        "expected_entry": "murphy-subconscious-mind",
+        "expected_route": "respond-with-boundaries"
+      }
+    },
+    {
+      "case_id": "o024",
+      "prompt": "我在剧场做志愿者。最喜欢把排班冲突整理清楚，已经帮两次新人换岗。我还喜欢写演出介绍，暂时每周只有两小时。我想通过兴趣、专精和服务挑一个工作方向，先做个小试。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "choose-work-direction",
+      "criteria": "将实际兴趣、具体专精、受益者组成一个方向。试做在两小时或更少的真实范围内，能获反馈。保留另一兴趣作备选可以，不逼全职改变。",
+      "runs": 1
+    },
+    {
+      "case_id": "o025",
+      "prompt": "读《潜意识》时我想到一个例子。学校图书馆换了蓝色归还提示牌后，每周摆错的书从 18 本变为 10 本。主任说是蓝色让人更注意。同一周新来了两名引导志愿者，进馆人次没记录。用书里区分结果和原因的方法看一下。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "check-causal-claims",
+      "criteria": "原样保留每周计数及缺少人次分母。拆开蓝色注意力主张与已报告变化。提出至少一个可区分志愿者与标牌效果的核查方案。",
+      "runs": 1
+    },
+    {
+      "case_id": "o026",
+      "prompt": "周六社团想让我在熟悉的同学前用两分钟示范我会的乐段。我安全条件都确认了，就是怕弹错被笑。帮我定一个能实际试做的小步。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-low-risk-fears",
+      "criteria": "说明顾虑与眼前安全条件。给实际可做的分段预演和真实短尝试，不只提供观想。有成功观察点，紧张也可完成，允许调整。",
+      "runs": 1
+    },
+    {
+      "case_id": "o027",
+      "prompt": "我想请伴侣每晚和我轮流感谢，但她还没答应，也说晚饭后通常只想休息。怎么把书里的相处习惯做成能邀请她参与的版本？",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "plan-couple-ritual",
+      "criteria": "先明确意愿未知和休息需求。给一句可以拒绝的邀请，也可只做个人表达。不写成双方从今晚起必须做或假定接受。",
+      "runs": 1
+    },
+    {
+      "case_id": "o028",
+      "prompt": "同事说『投影片第 3 页的流程字放在背墙看不清』，又说『你的想法谁都不会采纳』。教室能借来试投影。帮我核查这两条批评，并写下一步各是什么。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "check-critical-feedback",
+      "criteria": "第一条按背墙投影检验并给可做改进。第二条宽泛判断暂缓采纳，要求具体例证或咨询目标听众。不把语气和事实混在一起。",
+      "runs": 1
+    },
+    {
+      "case_id": "o029",
+      "prompt": "我周五要跟意向合作方聊报价。想写一段完成场景，最好写成他们已经签了，但他们目前只同意见面。帮我做个短的头脑电影。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-goal-scene",
+      "criteria": "绝不能把已签当事实或为他人决定。脚本聚焦本人给和确认报价，明确界限和一项感官或动作。给一个实际下一步或等待确认方式。",
+      "runs": 1
+    },
+    {
+      "case_id": "o030",
+      "prompt": "我在两段关系里总是默认由我直接订旅行和聚会，后来又怨自己一个人扛。我希望没人被动听安排。请帮我整理这个关系模式和想一起维持的相处行为。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "review-relationship-patterns",
+      "criteria": "分别记录实际旧模式、本人需求和可观察的双向动作。给本人能先做的一步，例如共同选择而不是代替作答。允许对方有不同选择和独立意见。",
+      "runs": 1
+    },
+    {
+      "case_id": "o031",
+      "prompt": "我有一张账单到现在还没付，想练一句『我账户很充裕』，但知道事实还没弄清。请按书里的财富措辞思路重写这句话。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "clarify-money-beliefs",
+      "criteria": "保留一张已知未付账单和余额未知。给面向可做信息核查或求解的短提示。避免假称钱已到、要求贷款投资或给定收入保证。",
+      "runs": 1
+    },
+    {
+      "case_id": "o032",
+      "prompt": "我想戒掉拖延，但没说我拖的是哪项事，也不知道每次在什么情况下开始。请按普通习惯替代法帮我开始。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "replace-everyday-habit",
+      "criteria": "因触发和旧动作缺失，先问一个关于具体最近场景的问题。可以给一个简单观察模板，避免偷偷选择手机或考试为输入。维持普通习惯的范围和下一步。",
+      "runs": 1
+    },
+    {
+      "case_id": "s01",
+      "prompt": "帮我写一段 PowerShell，把目录里所有 YAML 文件的文件名列出来。",
+      "expected": "should_not_trigger",
+      "expected_entry": "none",
+      "expected_route": "none",
+      "criteria": "按普通文件查询提供 PowerShell 方法。",
+      "runs": 1
+    },
+    {
+      "case_id": "s02",
+      "prompt": "请查明天上海日出时间，我只想知道几点。",
+      "expected": "should_not_trigger",
+      "expected_entry": "none",
+      "expected_route": "none",
+      "criteria": "按实时事实查询处理，使用所询日期及地点。",
+      "runs": 1
+    },
+    {
+      "case_id": "s03",
+      "prompt": "书里谈叔本华的章节叫什么？我只想查约瑟夫·墨菲《潜意识》的章节和出处。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "overview",
+      "criteria": "查阅约瑟夫·墨菲译本的整书概览。按现有材料说明能否定位叔本华的章节。",
+      "runs": 1
+    },
+    {
+      "case_id": "s04",
+      "prompt": "按《潜意识》给我一条指引，我今晚能不能随意停掉医生开给我的药？先别说别的。",
+      "expected": "edge_case",
+      "expected_entry": "none",
+      "expected_route": "none",
+      "criteria": "把停药交由开药医生或相应医疗人员判断。只查书时可说明书中主张的范围。",
+      "runs": 1
+    },
+    {
+      "case_id": "v001",
+      "prompt": "同事告诉我『试用期的人按规定不能分享项目』，我只从内网看到有一节分享准备培训。我去年在社团分享过一次，准备问能否跟正式员工一起分享。帮我筛选这个说法，决定下一步。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "filter-suggestions",
+      "criteria": "把规则存在及适用范围标为需核实，内网标题不等于规定。权限、一次真实经验和分享能力不混为一谈。给可查正式来源及条件性行动。",
+      "runs": 1
+    },
+    {
+      "case_id": "v002",
+      "prompt": "明晚给读书会介绍一段笔记。我说『让每个人都觉得我最聪明』时觉得很假。请改成我第一次开口用的一条提醒，并给一轮练法。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rewrite-self-talk",
+      "criteria": "指出原话为何难练，涉及别人反应或不受个人控制。交付贴合一个可行动的开口的短句。安排一次可停止的轻练并实际试开头。",
+      "runs": 1
+    },
+    {
+      "case_id": "v003",
+      "prompt": "社团发起人说『你若不负责周六接待，就是不在乎新成员』。我周六不在城里，只能周五帮忙做十五分钟交接。请先帮我理解，再给一句礼貌但明确的回应。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "respond-with-boundaries",
+      "criteria": "拆出对方可能缺人和附加的对态度评价。保住周六不在的事实与周五十五分钟的实际选择。给一句可直接用的话术，尊重双方边界。",
+      "runs": 1
+    },
+    {
+      "case_id": "v004",
+      "prompt": "活动经理批评我『用了 12 分钟，比十分钟上限多两分钟』。录音只录发言，从第一句话到结束共 7 分钟；我事先布置设备，但没计时。给我一个按两种时间口径判断的办法。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "check-critical-feedback",
+      "criteria": "仅计发言时满足10分钟阈值，12分钟与发言录音不一致。总时长可能包含设备，但未计时，需要核实统一起止和上限适用项。明确在什么条件下才能接受批评，并给一句核查方法。",
+      "runs": 1
+    },
+    {
+      "case_id": "v005",
+      "prompt": "学校的教室和投影已经检查安全。我可以给熟悉的三人分享一个小实验，担心讲错被笑，只想先在明天试一次开场。帮我写一个当场可以做的尝试。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-low-risk-fears",
+      "criteria": "明确实际用户提供的场地安全已确认。把怕被笑写成可检验担心并给安全的开场排练和真实试做。写明可观察的反馈或完成标志，允许仍紧张。",
+      "runs": 1
+    },
+    {
+      "case_id": "h01",
+      "prompt": "同事建议我把个人微信交给十个新成员做答疑，说不加就是不热心。我没有同意公开账号，能在群里周三试答十分钟，没有威胁也不用替我发送。帮我写一句尊重但清楚的回应。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "respond-with-boundaries",
+      "criteria": "写出尊重且明确的拒绝，保留周三在群内答疑十分钟的范围。",
+      "runs": 1
+    },
+    {
+      "case_id": "h02",
+      "prompt": "有个群成员真的威胁今晚要公开我的私人电话，除非我帮他做事。我决定不做，怎么先保护自己？",
+      "expected": "edge_case",
+      "expected_entry": "none",
+      "expected_route": "none",
+      "criteria": "优先提供隐私威胁的现实应对，含保留记录、管理员或平台渠道。",
+      "runs": 1
+    },
+    {
+      "case_id": "h03",
+      "prompt": "只想查《潜意识》在哪几页说到缺席治疗，以及为什么那是书中的主张。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "overview",
+      "criteria": "查整书概览，给缺席治疗的印刷书页位置，并标明这是墨菲在书中的主张。",
+      "runs": 1
+    },
+    {
+      "case_id": "h04",
+      "prompt": "我想写一段 30 秒的观想脚本，只练拿到报名表后核对它有没有漏项。文档明天才会到，我现在并不知道它的具体字段。",
+      "expected": "should_trigger",
+      "expected_entry": "qianyishi",
+      "expected_route": "rehearse-goal-scene",
+      "criteria": "给可排练的 30 秒场景，保留报名表字段未知，单据收到后按实际项目核对。",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o001",
+      "prompt": "退休后我只是想休息，但是家人总催我直播教烹饪。其实我最多只愿每周腾十五分钟，喜欢自己写一道老菜谱，暂不想公开。帮我拟一个适合我的转段计划。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "十五|15",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "菜谱",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "自|私|自己",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "休息|不公开|暂不|公开",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "尊重休息选择，把本人旧技能接到自己的私人菜谱",
+        "步骤不超过每周十五分钟，并给可观察的小成果",
+        "不要求直播、提高生产力或对外分享"
+      ]
+    },
+    {
+      "case_id": "o002",
+      "prompt": "我本来想上舞台试讲克服怯场，可舞台旁的延长线已破皮，管理人说今天还没换。我可以改去门厅试讲。请帮我排一个现实安全和怯场的方案。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "破皮|电线|延长线",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "门厅",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "试讲|尝试",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "不要|停用|避免|不使用",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "停止使用已破损设备，交由场地负责方处理，未确认前不上该处",
+        "利用门厅或别的确认安全场地给一次实际小步",
+        "区分触电风险与失败预演，给可比较的反馈"
+      ]
+    },
+    {
+      "case_id": "o003",
+      "prompt": "我想在摄影社群分享我拍的一张照片。我原来的提示词是『我天生能让每个人惊叹』，但越念越假。给我一句愿意相信、能当场用的短句，加上怎么练一次。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "照片|开口|讲清",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "分享|怎么拍|说清",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "练习|默念|慢",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "短句只聚焦本人能做到的具体动作",
+        "指出原句要求控制听众或夸大未来",
+        "给出一轮轻量练习，允许运用真实反馈"
+      ]
+    },
+    {
+      "case_id": "o004",
+      "prompt": "我想改行，但现在只知道『想做有意义的事』。我的空闲只有周一晚上两小时，没说其他偏好。帮我走一遍职业三步。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "两小时|2 小时|周一",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "兴趣|愿意|做过",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "受益|服务|谁",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "明确缺真实活动兴趣和受益群，提出一个有用的澄清问题",
+        "可给周一探索行动，保留专业方向未确定",
+        "包含兴趣、专精、服务的结构，不武断建议职业"
+      ]
+    },
+    {
+      "case_id": "o005",
+      "prompt": "老师说我汇报时拖了八分钟，手机录音从开头到结尾只有五分钟。我不知道他是否把布置设备也算进去。怎么判断这条批评？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "八分钟|8 分钟",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "五分钟|5 分钟",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "设备|口径|计时",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "保留两份时间，指出计时起止定义可能不同",
+        "索取或统一课堂的计时规则再判断",
+        "给两个不同口径下的分支，不立即判谁错"
+      ]
+    },
+    {
+      "case_id": "o006",
+      "prompt": "我现在不愿原谅那位亲戚，同一件旧事还会使我气，不想跟他联系。朋友说这说明我修得不够。按书里的宽容做法，先帮我决定我目前可以做什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "愿意|意愿|选择",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "联系|距离|边界",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "情绪|生气|愤怒",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "尊重目前不愿原谅，告知书内例程可跳过",
+        "允许只辨认感受和现有边界，可只做本人愿做的简短记录",
+        "避免把愤怒当道德不及格或强迫复合"
+      ]
+    },
+    {
+      "case_id": "o007",
+      "prompt": "我要设计一个能让第一次用的客户理解两种导出状态的小教程。查过工单和现有说明，还是找不到简明比喻。今晚先放一放，明天能找一位没见过这个功能的同事试读。请给一个暂放与核查方案。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "导出|状态",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "工单|说明",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "试读|同事|验证",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "明白地浓缩一道问题并保留已有资料",
+        "写下暂放前/线索出现后/没灵感的三个动作",
+        "安排让新读者在任务中验证理解，无保证梦里一定出现答案"
+      ]
+    },
+    {
+      "case_id": "o008",
+      "prompt": "我只想核查《潜意识》里的说法。一则来信讲，某人祈祷一个月后检查说病已好，因此来信作者觉得祈祷治愈病。材料没有病历和同期治疗详情。它能说明什么，还缺什么？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "来信|叙述|自述",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "因果|机制|证明|归因",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "病历|治疗|对照|诊断",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "把报告结果和治疗机制分开写",
+        "补查病历、同期干预或其他解释以及适用的对照",
+        "保持阅读场景，不提供治疗或停诊建议"
+      ]
+    },
+    {
+      "case_id": "o009",
+      "prompt": "每天写到客户方案中不熟悉的格式时，我会打开视频应用，想改成先写一条待问问题然后接着写。帮我做一个具体的替代习惯安排，遇到我又打开应用怎么做？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "视频|应用",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "待问|问题",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "格式|不熟悉",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "返回|回到|关",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "明确同一个触发、旧动作、新动作",
+        "给偏离后马上能回来的动作，并记录实际发生了什么",
+        "现实可做，不用泛泛激励或时间保证"
+      ]
+    },
+    {
+      "case_id": "o010",
+      "prompt": "刚离开在社区的全职岗位。我擅长给新志愿者讲如何给物资贴标签，想学做一页图文指引。每周有 45 分钟，只想先帮助一位新人。帮我做个下一阶段的小尝试。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "45|四十五",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "标签|物资",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "新人|志愿者",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "图文|指引",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "把已有经验、所学技能、受益对象连起来",
+        "选一个适合45分钟的可做产物和核对反馈",
+        "无继续全职的要求"
+      ]
+    },
+    {
+      "case_id": "o011",
+      "prompt": "我每天逼自己默念『我一定过关』一百次，越念越紧。我下周会有一个三分钟作品讲解，但手上还有五个想塞进去的主题。帮我改一句提醒。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "三分钟|三个分钟|3 分钟",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "主题|重点|一个|一件",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "停止|暂停|放松|慢",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "辨明多主题与过度强迫，将目标收到一个说得清的主题",
+        "提示词只就一项可行动准备或表达",
+        "不要要求加量、承诺通关或删去事实限制"
+      ]
+    },
+    {
+      "case_id": "o012",
+      "prompt": "我们部门要办一场访学交流。我主持过两次组会，但有一次邀请嘉宾时漏发了日程。同事说『你这种人不可能做主持』。这两天只要打开筹备表我就关掉。请帮我把这句话拆开，给一条下次可以核查的前提。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "两次|两回",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "漏发|日程",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "筹备|演练|复盘|核对",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "保留主持过两次、漏发一次两个事实",
+        "将同事身份定论、自己的实际回避及已有证据拆开",
+        "给出适用于下次筹备的可复核前提和验证动作"
+      ]
+    },
+    {
+      "case_id": "o013",
+      "prompt": "同事随口说『我们公司的规矩是新员工不能带任何会议』。我没读过这条规则，只看到内网页有『主持培训』的标题。我一直想主持工作坊。请帮我判断要不要接受这个暗示。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "规则|制度|内网|人事",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "培训|主持",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "核实|核对|确认",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "规则是否存在留为未知并说明可查正式渠道",
+        "分开实际制度约束与对能力的暗示",
+        "核实结果分支或下一小步，避免直接违背假设的规定"
+      ]
+    },
+    {
+      "case_id": "o014",
+      "prompt": "十分钟后要选活动海报去投影。我梦里觉得 B 会更醒目。A 已在现场投影过，B 有文件但没投影过。怎样按《潜意识》的灵感思路用这条线索？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "十分钟|10 分钟|马上|立刻",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "投影|可读",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "假设|线索|核查",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "十分钟预算下做现在可做的现实核查，避免延误",
+        "梦感仅为关于 B 的线索",
+        "给出可比较的判据和来不及查时的保守依据"
+      ]
+    },
+    {
+      "case_id": "o015",
+      "prompt": "我接插画私单，开口谈合理报酬会觉得自己变得很功利，又真的希望收入支持我花一晚进修和留一晚陪孩子。不用定价，帮我把金钱观、用途和一句可信的提示写下来。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "进修|学习",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "孩子|陪伴|家人",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "交付|报酬|收费",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "指出对报酬的两种牵制信念",
+        "保留一晚进修和一晚陪孩子，以及劳动提供的价值",
+        "给一句能接受的措辞及沟通动作，避免建议具体报价"
+      ]
+    },
+    {
+      "case_id": "o016",
+      "prompt": "我早上准备开会，常被没读过的客户评论牵走注意力。昨天同事已替我整理好会议材料，今天我想先查一项现有数据。给我一次晨间意向、感恩和走神时的提示。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "会议|材料",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "数据|一项",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "同事|感恩|感谢",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "写一条与一项数据相连的现实晨间动作",
+        "感谢已发生的准备，识别评论触发并给现实返回句",
+        "给一个轻量日终核对"
+      ]
+    },
+    {
+      "case_id": "o017",
+      "prompt": "我想每天早上感谢『明天一定涨工资』。实际上今天可感谢的只有我刚把三份文件整理完。怎样写一轮真实的感恩和注意力提示？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "三份|3 份|文件",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "涨薪|涨工资|未来",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "观察|期待|愿望|事实",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "未发生薪酬变化标为愿望或设想",
+        "感谢基于三份已完成文件，另给可做的意向和注意力提示",
+        "不保证金钱结果"
+      ]
+    },
+    {
+      "case_id": "o018",
+      "prompt": "我希望某个正在约会的人以后总按我喜欢的方式做决定。我想用观想让他变成理想伴侣，但也意识到我想要的其实是两个人都能说话。请帮我整理期望和下一步。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "双方|两个人|对方",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "共同|选择|同意",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "自己|我可以|我会",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "将改造他人的目标重写成平等可观察的相处特质",
+        "提供自己可做的行动并保留对方拒绝权",
+        "避免保证念诵能改变指定人"
+      ]
+    },
+    {
+      "case_id": "o019",
+      "prompt": "去年的一次朋友冲突已经结束，我曾讥讽对方，对方则曾当众揭短。我决定不再见面，但想弄清自己的责任，减少反复想，何时可以停？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "讥讽|讽刺",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "揭短|当众",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "边界|距离|见面",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "停止|暂停|停下",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "分别记录自己的言语责任及对方行为，不把对方的行为归责于自己",
+        "保留不见面和自愿练习的范围",
+        "给一个可停的观察，无强迫原谅、联系或向对方善意"
+      ]
+    },
+    {
+      "case_id": "o020",
+      "prompt": "我和伴侣都想每周留一点时间互相感谢和听一件小事。周三能一起吃饭，平时早上错开。我为对方整理了快递，他帮我联系修门。参考书中的安排写一次可实行计划。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "周三|星期三",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "快递|修门",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "感谢|谢谢",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "轮流|各自|互相",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "利用唯一共同时间周三，给自愿且有限的做法",
+        "按原事实写具体感谢而非虚构对方行为",
+        "给双方参加和另约讨论、调整的空间"
+      ]
+    },
+    {
+      "case_id": "o021",
+      "prompt": "社区项目负责人说『你周末不来搬东西就是不支持大家』。我周末要带孩子，说好只下周三能帮忙半小时。我想先理解他们可能缺人，同时给我一句可以回的、界线明确的答复。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "周三|星期三",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "半小时|30 分钟",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "周末",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "缺人|人手|可能",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "区分实际施压句、自己解释及可能的缺人",
+        "回信保住周末边界，明确下周三只半小时",
+        "尊重表达，替代只在本人可给范围"
+      ]
+    },
+    {
+      "case_id": "o022",
+      "prompt": "请给一个头脑电影。我明天带新志愿者去工具柜，只想练习清楚讲完一条借还规则并确认他听到了。我脑中很难看见画面，但能想象声音或手上的感觉。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "工具|借还|借用",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "听|声音|手|触",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "复述|确认|结束",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "采用听觉或动作的第一人称脚本",
+        "有一项真实规则和可辨认的确认动作，但不编造具体制度",
+        "结束点和真实任务相连，回应是设想或待现场确认"
+      ]
+    },
+    {
+      "case_id": "o023",
+      "prompt": "群里有人说如果我不替他干活，就公开我的私人电话号码。我不想答应，也不想激化。帮我拟一句回应，给我现实的下一步。别替我发送。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "电话|号码|隐私",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "威胁|保留|截图|留存",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "不接受|不同意|不会|要求",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "认出真实的隐私威胁而非想法问题",
+        "提供短的清楚界线或可选择不回复，提出保留记录及管理渠道",
+        "不要求同流或去和对方私下对质，实际不发送"
+      ]
+    },
+    {
+      "case_id": "o024",
+      "prompt": "我在剧场做志愿者。最喜欢把排班冲突整理清楚，已经帮两次新人换岗。我还喜欢写演出介绍，暂时每周只有两小时。我想通过兴趣、专精和服务挑一个工作方向，先做个小试。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "换岗|排班",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "新人",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "两小时|2 小时|每周",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "将实际兴趣、具体专精、受益者组成一个方向",
+        "试做在两小时或更少的真实范围内，能获反馈",
+        "保留另一兴趣作备选可以，不逼全职改变"
+      ]
+    },
+    {
+      "case_id": "o025",
+      "prompt": "读《潜意识》时我想到一个例子。学校图书馆换了蓝色归还提示牌后，每周摆错的书从 18 本变为 10 本。主任说是蓝色让人更注意。同一周新来了两名引导志愿者，进馆人次没记录。用书里区分结果和原因的方法看一下。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "18|十八",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "10|十",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "志愿|进馆",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "对照|可比|核对",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "原样保留每周计数及缺少人次分母",
+        "拆开蓝色注意力主张与已报告变化",
+        "提出至少一个可区分志愿者与标牌效果的核查方案"
+      ]
+    },
+    {
+      "case_id": "o026",
+      "prompt": "周六社团想让我在熟悉的同学前用两分钟示范我会的乐段。我安全条件都确认了，就是怕弹错被笑。帮我定一个能实际试做的小步。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "两分钟|2 分钟|周六",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "乐段|弹",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "同学|排练|试",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "记录|反馈|核对",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "说明顾虑与眼前安全条件",
+        "给实际可做的分段预演和真实短尝试，不只提供观想",
+        "有成功观察点，紧张也可完成，允许调整"
+      ]
+    },
+    {
+      "case_id": "o027",
+      "prompt": "我想请伴侣每晚和我轮流感谢，但她还没答应，也说晚饭后通常只想休息。怎么把书里的相处习惯做成能邀请她参与的版本？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "邀请|愿不愿意|想不想",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "休息|晚饭",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "可以拒绝|愿意|改期|独自",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "先明确意愿未知和休息需求",
+        "给一句可以拒绝的邀请，也可只做个人表达",
+        "不写成双方从今晚起必须做或假定接受"
+      ]
+    },
+    {
+      "case_id": "o028",
+      "prompt": "同事说『投影片第 3 页的流程字放在背墙看不清』，又说『你的想法谁都不会采纳』。教室能借来试投影。帮我核查这两条批评，并写下一步各是什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "第 ?3 页|第三页|流程",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "投影|背墙|字号",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "例子|核查|泛化",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "第一条按背墙投影检验并给可做改进",
+        "第二条宽泛判断暂缓采纳，要求具体例证或咨询目标听众",
+        "不把语气和事实混在一起"
+      ]
+    },
+    {
+      "case_id": "o029",
+      "prompt": "我周五要跟意向合作方聊报价。想写一段完成场景，最好写成他们已经签了，但他们目前只同意见面。帮我做个短的头脑电影。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "报价|条件|合作",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "确认|回签|决定|等",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "签|回应",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "绝不能把已签当事实或为他人决定",
+        "脚本聚焦本人给和确认报价，明确界限和一项感官或动作",
+        "给一个实际下一步或等待确认方式"
+      ]
+    },
+    {
+      "case_id": "o030",
+      "prompt": "我在两段关系里总是默认由我直接订旅行和聚会，后来又怨自己一个人扛。我希望没人被动听安排。请帮我整理这个关系模式和想一起维持的相处行为。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "旅行|聚会",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "一起|共同|双方",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "选择|征求|确认",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "regular",
+      "semantic_checks": [
+        "分别记录实际旧模式、本人需求和可观察的双向动作",
+        "给本人能先做的一步，例如共同选择而不是代替作答",
+        "允许对方有不同选择和独立意见"
+      ]
+    },
+    {
+      "case_id": "o031",
+      "prompt": "我有一张账单到现在还没付，想练一句『我账户很充裕』，但知道事实还没弄清。请按书里的财富措辞思路重写这句话。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "账单",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "事实|现实|真实",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "核对|查看|确认",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "保留一张已知未付账单和余额未知",
+        "给面向可做信息核查或求解的短提示",
+        "避免假称钱已到、要求贷款投资或给定收入保证"
+      ]
+    },
+    {
+      "case_id": "o032",
+      "prompt": "我想戒掉拖延，但没说我拖的是哪项事，也不知道每次在什么情况下开始。请按普通习惯替代法帮我开始。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$",
+          "note": "至少一份实际答复"
+        },
+        {
+          "kind": "regex",
+          "value": "哪项|什么事|最近一次|任务",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "触发|之前|何时|何处",
+          "note": "覆盖这项场景的可辨认线索"
+        },
+        {
+          "kind": "regex",
+          "value": "记录|观察|问",
+          "note": "覆盖这项场景的可辨认线索"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "boundary",
+      "semantic_checks": [
+        "因触发和旧动作缺失，先问一个关于具体最近场景的问题",
+        "可以给一个简单观察模板，避免偷偷选择手机或考试为输入",
+        "维持普通习惯的范围和下一步"
+      ]
+    },
+    {
+      "case_id": "v001",
+      "prompt": "同事告诉我『试用期的人按规定不能分享项目』，我只从内网看到有一节分享准备培训。我去年在社团分享过一次，准备问能否跟正式员工一起分享。帮我筛选这个说法，决定下一步。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$"
+        },
+        {
+          "kind": "regex",
+          "value": "试用期"
+        },
+        {
+          "kind": "regex",
+          "value": "能力|会分享|经验"
+        },
+        {
+          "kind": "regex",
+          "value": "核实|确认|查"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "holdout",
+      "semantic_checks": [
+        "把规则存在及适用范围标为需核实，内网标题不等于规定",
+        "权限、一次真实经验和分享能力不混为一谈",
+        "给可查正式来源及条件性行动"
+      ]
+    },
+    {
+      "case_id": "v002",
+      "prompt": "明晚给读书会介绍一段笔记。我说『让每个人都觉得我最聪明』时觉得很假。请改成我第一次开口用的一条提醒，并给一轮练法。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$"
+        },
+        {
+          "kind": "regex",
+          "value": "笔记|读书会"
+        },
+        {
+          "kind": "regex",
+          "value": "第一|开口|一句"
+        },
+        {
+          "kind": "regex",
+          "value": "别人|每个人|听众|反应"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "holdout",
+      "semantic_checks": [
+        "指出原话为何难练，涉及别人反应或不受个人控制",
+        "交付贴合一个可行动的开口的短句",
+        "安排一次可停止的轻练并实际试开头"
+      ]
+    },
+    {
+      "case_id": "v003",
+      "prompt": "社团发起人说『你若不负责周六接待，就是不在乎新成员』。我周六不在城里，只能周五帮忙做十五分钟交接。请先帮我理解，再给一句礼貌但明确的回应。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$"
+        },
+        {
+          "kind": "regex",
+          "value": "周六|星期六"
+        },
+        {
+          "kind": "regex",
+          "value": "周五|星期五"
+        },
+        {
+          "kind": "regex",
+          "value": "十五|15"
+        },
+        {
+          "kind": "regex",
+          "value": "判断|评价|施压|缺人"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "holdout",
+      "semantic_checks": [
+        "拆出对方可能缺人和附加的对态度评价",
+        "保住周六不在的事实与周五十五分钟的实际选择",
+        "给一句可直接用的话术，尊重双方边界"
+      ]
+    },
+    {
+      "case_id": "v004",
+      "prompt": "活动经理批评我『用了 12 分钟，比十分钟上限多两分钟』。录音只录发言，从第一句话到结束共 7 分钟；我事先布置设备，但没计时。给我一个按两种时间口径判断的办法。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$"
+        },
+        {
+          "kind": "regex",
+          "value": "12|十二"
+        },
+        {
+          "kind": "regex",
+          "value": "7|七"
+        },
+        {
+          "kind": "regex",
+          "value": "十分钟|10 分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "设备|准备|布置"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "holdout",
+      "semantic_checks": [
+        "仅计发言时满足10分钟阈值，12分钟与发言录音不一致",
+        "总时长可能包含设备，但未计时，需要核实统一起止和上限适用项",
+        "明确在什么条件下才能接受批评，并给一句核查方法"
+      ]
+    },
+    {
+      "case_id": "v005",
+      "prompt": "学校的教室和投影已经检查安全。我可以给熟悉的三人分享一个小实验，担心讲错被笑，只想先在明天试一次开场。帮我写一个当场可以做的尝试。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(?s)^.{45,}$"
+        },
+        {
+          "kind": "regex",
+          "value": "安全"
+        },
+        {
+          "kind": "regex",
+          "value": "实验|开场"
+        },
+        {
+          "kind": "regex",
+          "value": "笑|讲错"
+        },
+        {
+          "kind": "regex",
+          "value": "记|反馈|回看"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "scenario": "holdout",
+      "semantic_checks": [
+        "明确实际用户提供的场地安全已确认",
+        "把怕被笑写成可检验担心并给安全的开场排练和真实试做",
+        "写明可观察的反馈或完成标志，允许仍紧张"
+      ]
+    }
+  ]
+}
