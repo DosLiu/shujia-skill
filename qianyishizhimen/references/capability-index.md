@@ -1,0 +1,26 @@
+# 能力索引（完整版）
+
+| capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
+|---|---|---|---|---|---|
+| cap.generative-trance.clarify-turning-point | 从人生转折梳理想发展的方向 | high | 离开旧角色后，想弄清接下来愿意发展什么；有几段令人投入的经历，想从中辨认共同线索；出现转折时，想写一份方向与小实验记录 | 生命召唤、人生转折、角色变化、turning point、valued direction | capabilities/clarify-turning-point.md |
+| cap.generative-trance.map-recurring-response | 梳理反复出现的反应与情境 | critical | 几次会议或冲突中出现同一种反应，想比较具体经过；遇到变化后分不清需要休息、改惯例还是重谈角色；希望同时检查个人状态、互动和制度环境的影响 | 现实过滤器、锁结、同样的反应、fighting fleeing freezing folding、recurring response | capabilities/map-recurring-response.md |
+| cap.generative-trance.form-positive-intention | 写出简明的正向意图 | critical | 目标写成不想再如何，希望改写成可接近的方向；已经有一段长愿望，想把它压成当事人认可的一句话；目标依赖替另一个人做决定，需要找自己能采取的方向 | 正向意图、不想再、一句话目标、positive intention、approach goal | capabilities/form-positive-intention.md |
+| cap.generative-trance.prepare-with-resources | 核对准备条件并找到可用资源 | critical | 开始探索前想掌握中正、意图和资源各自的情况；知道目标但暂时找不到可以依靠的人、活动或经历；拿到体感和情境描述，想用三心智或 COSMIC 核对状态 | COSMIC、三个正向连接、准备、经验资源、readiness、resource check | capabilities/prepare-with-resources.md |
+| cap.generative-trance.choose-centering-entry | 选择回到中正的入口 | high | 开始日常任务前想找一个稳定的起点；早已试过某个放松入口，想按身体或正向回忆重新选择；阅读第五章，想分清三个中正入口的条件 | 中正、稳定点、正向回忆、身体觉察、centering、grounding | capabilities/choose-centering-entry.md |
+| cap.generative-trance.calibrate-self-ratings | 用自评找合适的状态 | high | 有中正、意图和资源的自评分，想知道先调整哪一项；身体太松或太紧，想找适合任务的专注与节奏；希望对比尝试前后的状态，问原书有没有统一分数线 | 三个连接评分、五个身体维度、1–10 自评、状态微调、self-rating | capabilities/calibrate-self-ratings.md |
+| cap.generative-trance.troubleshoot-four-steps | 用四步排查卡点并尊重退出 | critical | 想知道生生不息催眠四步分别做什么；准备、整合或收尾阶段遇到卡点，需要决定退回哪一步；对方说进入不了、怕耽误或不愿继续，要一句尊重选择的回应 | 四步流程、卡住、进不去、four steps、troubleshooting | capabilities/troubleshoot-four-steps.md |
+| cap.generative-trance.weave-relevant-parts | 把相关部分放进同一张图并寻求整合 | high | 已经有目标但担忧、批评声和支持一起出现，想把它们画在同一张图；梳理一个冲突，发现原先遗漏了一个重要部分；已有体验变化，想分清哪些部分产生联系、哪些仍待探索 | 编织、相关部分、整合、阻碍与资源、weaving、integration | capabilities/weave-relevant-parts.md |
+| cap.generative-trance.carry-learning-forward | 把学习化为日常尝试与复盘 | critical | 一次练习或谈话有收获，想把它转成日常中的尝试和观察；回到现实还是出现旧问题，想弄清下次调什么；读后记想安排短练习并给失败一个可复查的记录 | 收束、未来脚步、复盘、失误后回到意图、carry forward、follow-up | capabilities/carry-learning-forward.md |
+| cap.generative-trance.open-field-and-boundary | 扩大注意范围并为现实互动设界线 | high | 注意只剩一个问题，想先把周围可用支撑找回来；希望同时保有安全界线和与他人的联系；想读懂能量球容器优先或第二层皮肤的对照顺序 | 场域、能量球、第二层皮肤、界线、field、second skin | capabilities/open-field-and-boundary.md |
+| cap.generative-trance.choose-archetypal-resources | 为一个挑战补足三种原型资源 | medium | 想对同一挑战分别补温柔、力量和游戏性；行动已经很努力，想找到一种本人能接受又有弹性的做法；想查能量球里三种原型资源和四次旋转的关系 | 三种原型资源、温柔、勇猛、游戏性、tenderness、strength、playfulness | capabilities/choose-archetypal-resources.md |
+| cap.generative-trance.follow-and-invite | 跟随当事人反馈并开放下一小步 | critical | 对方刚报告一个感受或想法，想写一句承接和下一小步；对方拒绝一个选项后，想调整回应而不预设改变；想把关系咒语的立场用于自己的日常卡点 | 创造性接纳、跟随、关系咒语、pacing and leading、creative acceptance | capabilities/follow-and-invite.md |
+| cap.generative-trance.record-sensory-noticing | 用三种感官整理当下体验 | medium | 想按所见、所闻、所感记录一次日常觉察；希望区分外部感官信息、浮现的画面和它们的解释；想了解第七章个人觉察表如何把观察接到目标 | 感官自我觉察、看到听到感到、三感官、sensory noticing、sight sound sensation | capabilities/record-sensory-noticing.md |
+| cap.generative-trance.unfold-experiential-resource | 展开当事人已经提供的经验资源 | high | 手上已有一段安稳回忆或一个自己想到的象征，想让它更具体；想知道一个图像为何觉得有用，并把它接到当前目标；暂时找不到资源，需要决定先补什么条件 | 经验性资源、回忆细节、自生象征、experiential resource、unfold a resource | capabilities/unfold-experiential-resource.md |
+| cap.generative-trance.generate-function-matched-options | 从旧做法的作用生成替代选项 | high | 旧习惯有代价却反复，想了解它以前帮了什么；想改一项日常做法，并需要替代方案能提供相同的支持；读表 7.3 或图 9.4，想区分辨认需求与生成新选项两轮 | 旧行为的需求、问题模式、替代选项、function-matched option、somatic modeling | capabilities/generate-function-matched-options.md |
+| cap.generative-trance.reconcile-complementary-poles | 让对立两端有各自的位置再找连接 | critical | 想工作也想休息，两端都重要，如何分别理解并组合；一个计划总被另一项需要打断，想探索双方各起什么作用；想按图 8.8 写出 X、Y 和能同时保留两端的动作 | 互补性、两极和解、一方面另一方面、complementarity、reconcile opposites | capabilities/reconcile-complementary-poles.md |
+| cap.generative-trance.co-create-in-pairs | 组织双向共创的回合 | medium | 两位自愿参与者想用双人轮次共同构思；合作里一人说太多，想让每个人既能回应也能提出内容；想按图 8.6 了解从个人觉察到共享故事怎样转换 | 双向共创、互相催眠、双方都说也听、mutual trance、co-create in pairs | capabilities/co-create-in-pairs.md |
+| cap.generative-trance.reflect-two-self-descriptions | 用四种回应容纳两种自我描述 | medium | 一个人说出想别人看到和怕别人看到的两部分，我想尊重地回应；希望把泛化的自我贬抑回应为当下一个部分的感受；读图 8.7 想掌握两句陈述和四类反馈 | 好自我坏自我、两种自我描述、部分感受、four responses、good self bad self | capabilities/reflect-two-self-descriptions.md |
+| cap.generative-trance.offer-multiple-paths | 为同一目标产生多条可选择路径 | high | 同一目标的做法太单一，想看到三到四条确实不同的路；别人说原方案不适合，想由对方选择一个可行替代；希望按照第九章写一轮可能性邀请和一个反馈问题 | 无限可能性、多个选项、同一目标、multiple possibilities、option generation | capabilities/offer-multiple-paths.md |
+| cap.generative-trance.explore-tetralemma | 用四方钻石展开一条固定叙述 | high | 一条关于自己或工作的叙述变得绝对，想按四方钻石观察；想依次探索原话、反面、两者和超出两者的框架；准备纸面复刻第九章的四位置及回中心顺序 | 四方钻石、四种视角、四句分别、tetralemma、four positions | capabilities/explore-tetralemma.md |
+| cap.generative-trance.design-metaphoric-stories | 围绕同一目标设计并筛选比喻故事 | medium | 想为同一项学习目标写几条小故事让听者选；有几个比喻，想检查它们与障碍、兴趣和改变尺度是否吻合；想把故事用于自愿学习，留给听者自己的解释 | 比喻式故事、三个故事、象征意义、metaphorical stories、metaphor design | capabilities/design-metaphoric-stories.md |
+| cap.generative-trance.assemble-resource-council | 用资源委员会形成多视角选择 | high | 手头有两三个可信的角色或人，想从不同角度评估同一目标；想区分真实征询所得的意见和自己对导师视角的想象；想按图 9.9 设计一张委员会记录，最后由自己决定 | 资源委员会、向导、多方建议、council of resources、resource council | capabilities/assemble-resource-council.md |
