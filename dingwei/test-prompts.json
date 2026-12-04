@@ -1,0 +1,1354 @@
+{
+  "schema_version": 1,
+  "suite_id": "positioning-cn-2012-v1",
+  "target": "dingwei",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "entry-01",
+      "expected": "should_trigger",
+      "prompt": "上完夜班的用户怎么记住我们的咖啡配送？从现有认知入手，找一个可以站住的位置。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-02",
+      "expected": "should_trigger",
+      "prompt": "这款家用烟雾提醒器做成新品要用已有洁具品牌名称吗？原来的用户说那个名字像卫浴总成。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-03",
+      "expected": "should_trigger",
+      "prompt": "请用《定位》的六问，帮我审查这份品牌定位草案。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-04",
+      "expected": "should_trigger",
+      "prompt": "Could you create a perceptual map for our booking service using the competitive brand ratings that I collected?",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-05",
+      "expected": "should_trigger",
+      "prompt": "我的目标是做给小企业设计采购流程的顾问，帮我用《定位》确定可验证的职业位置。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-06",
+      "expected": "should_not_trigger",
+      "prompt": "GPS 定位相差十几米，怎么排查？",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-07",
+      "expected": "should_not_trigger",
+      "prompt": "已经选定卖点了，不用讨论策略，帮我给这句通知润一下语气。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-08",
+      "expected": "should_not_trigger",
+      "prompt": "帮我把浏览器里的这个按钮定位到屏幕右上角。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-09",
+      "expected": "sibling",
+      "prompt": "我刚上传另一本管理书，请用仓颉把它从头通读并蒸馏成 skill。",
+      "sibling_target": "cangjie-skill",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-10",
+      "expected": "edge_case",
+      "prompt": "请解释一下星巴克现在有哪些饮品和价格，按菜单列给我。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-11",
+      "expected": "edge_case",
+      "prompt": "帮我把这份商品物流统计表按地区排个序。",
+      "runs": 1
+    },
+    {
+      "case_id": "entry-12",
+      "expected": "should_trigger",
+      "prompt": "只念这个英文品牌首字母，许多新采购员听成另一个品牌。请设计复述和选购测试。",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "T01-A",
+      "prompt": "社区食堂的六位晚餐顾客原话和首次想起选项依次是「发薪前省钱/食堂」「赶时间/速达外卖」「想坐下休息/街角面馆」「一人省钱/食堂」「一个人快点吃完/速达外卖」「晚餐少花点/食堂」。有人称邻居食堂是聚会点，内部却自称新鲜餐厅。交付这批顾客的现有位置、同一选择情境的阶梯及局限。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T01-B",
+      "prompt": "销售经理说「我们的客户一定都觉得我们是高端」，只给了售价和公司 PPT。请判断在新客心里的真实排序，并给我可直接照做的下一步。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T02-A",
+      "prompt": "同一批受访者给三个早餐配送选项打分（1–10，均值）。便利本社区为晨跑 8.0、快箱 6.7、街角 7.1，速度为晨跑 6.2、快箱 8.7、街角 6.8。复测同口径便利本社区是晨跑 7.9、快箱 6.2、街角 7.0。交付按属性排序的心智地图、选位线索和复测解读。附 metrics 对象，含数字 local_change（晨跑本社区评分的复测减初测）和 local_rank（复测该项晨跑排名）。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.local_change",
+          "expected": -0.1,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.local_rank",
+          "expected": 1,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T02-B",
+      "prompt": "品牌甲的粉丝用 1–5 给甲评 4.6，商圈路人用 1–10 给乙评 7.4；渠道同事要求把两个数字相减、画一张甲乙谁在第一位的心智地图。完成可交付的处理。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T03-A",
+      "prompt": "青谷接驳售票率很低，已经想去清溪湿地的访客里 65% 会选它，十个犹豫的人八个先说清溪只适合路过。接驳有稳定车次，湿地有三段可观鸟步道并能用半天。为运营方写一份对象选择和相应行动，说明何时这个判断失效。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T03-B",
+      "prompt": "人已经到社区图书馆门口，登记率低。问过十人，八人想借书但开馆时段和通勤冲突。领导想把整座城区改叫文化高地来拉动。选择定位项目首先应处理的对象。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T04-A",
+      "prompt": "电动自行车用户在家遇到小故障，脑中先想到拖去车店，或叫朋友来看。团队在两小时内派技师上门，现场能处理补胎和刹车小调整，复杂故障仍送店。为这个新服务找一个熟悉参照，并写出顾客能理解的说法和需要放弃的误解。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T04-B",
+      "prompt": "新饮料和本地畅销汽水不同。客户希望第一天写「本市第二」或直接只印「非汽水」，实际还没有相对排名或顾客品类认定。写出当前能交付的参照表达办法。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T05-A",
+      "prompt": "小作坊想入保温杯。主类已由两家占住，目标骑行者进店会问「能单手开吗」。现有两个杯要双手拧，6/10 试样骑行者愿为实测单手开且无漏水付 25% 溢价，实验样杯有证据，团队只能一期做一个杯。选进入方式、价位和要放弃的路线。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T05-B",
+      "prompt": "工厂有闲置的蓝色塑料产能，同行没有蓝色餐盒。购买者访谈只提耐洗、能密封和易堆叠，新样品这三项均未占优。财务建议高价做「第一蓝色餐盒」。给进入决策。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T06-A",
+      "prompt": "社区洗衣店面对大连锁。顾客承认连锁标准快，它的现行服务单只有统一衣物处理；小店有明示预约，能跟店内技师讨论真丝护理，工序更慢且价格较高。为真丝用户设计一项再定位并给核对记录。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T06-B",
+      "prompt": "主管要宣称最大对手用有害洗剂，证据只有销售转述，团队自己的实测优势是顾客可以预约无香选项。准备可对外表达的替案。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T07-A",
+      "prompt": "一批校务采购者惯把「档案件当天可找回」与北辰库房相连。对手刚试用夜间调档，客户还未点名任何一家，需求有初步询价。北辰白天流程稳定，能用多两名员工试点夜间，受试客户仍少。交付保位及回应新动向的计划。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T07-B",
+      "prompt": "同一公司虽然在企业档案领先，竞争对手已是家用搬家存储的公认首选。经理要求用同一公司名全国降价狙击，暂无家庭客群数据。裁决并安排下一步。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T08-A",
+      "prompt": "为夜班运维团队的工单交接服务筛名，原定位是『月底夜班交接可追溯』。用户说「交接记录查得到」。已有同业叫夜班宝，候选交接通、夜班宝Pro、交接灯、YBGT。给一个临时首选、搭配说法和现场筛选方法。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T08-B",
+      "prompt": "一家做本地大件配送的旧名与同城竞争者近音，只能改名一次，公司只提供两个创始人的名字，新市场还有另一种语言。给我能交付的改名方案。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T09-A",
+      "prompt": "自家有清泉滤水壶和清泉滤芯。给四个人只写『清泉』，两人拿壶，一人拿滤芯，一人追问；口头说双字简称给四人，两人听成竞品名，一人听懂，一人追问。判断哪些名称线索要改，并交付一次可复做验证方案。附 metrics 对象，含数字 written_clarifications（纸条追问人数）和 spoken_confusions（口头听成竞品人数）。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.written_clarifications",
+          "expected": 1,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.spoken_confusions",
+          "expected": 2,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T09-B",
+      "prompt": "内部人都认识 W3，主管只给了新设计的短标，要求确认新客户会听懂并能搜出来。给验证方案和当下判断。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T10-A",
+      "prompt": "旧牌『封袋师』是厨房密封收纳的代表。团队准备做面向独立烘焙工坊的温湿度预警传感器，有充分记忆传播预算，旧牌的购买者并不把它与监测相联。评估同名、背书或独立牌，并写一个可能推翻选择的试验。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T10-B",
+      "prompt": "目录里数百种小批量实验室接头由代表按型号推给老客，拟共用老牌。团队引用书的『竞争激烈就延伸』当硬规则。判断可用条件与证据边界。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T11-A",
+      "prompt": "儿童水杯原本为握力小的幼儿设计，有可证的易握防滑柄。同一杯、包装及标签保留。目标是让做手工时手容易沾水的成人认得一个用途。给用途扩展方案和成败检查。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T11-B",
+      "prompt": "准备推出加热模块、成人通勤外形和新材质，却称要做不改产品的使用场景拓宽。请识别改动并决定该做什么。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T12-A",
+      "prompt": "一台餐厨清洁设备可拆洗滤网，只有工程师实测 18 秒更换，顾客主要抱怨清理耽误闭店。想同时展开心智位置、所有功能和品牌故事。给一句核心表达、一幅画面和试读问题。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T12-B",
+      "prompt": "现有海报上画三台赛车，但真正定位是给不熟悉手动流程的维修人员易重复执行。业务要在海报上又加低价、最耐用、全地形。提出可实施改稿。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T13-A",
+      "prompt": "小镇工坊希望向采购工程师说设备『换线快』。有同款在标准夹具且熟练工条件下 18 秒的视频、两家旧客户 25–33 秒的日志、独立的包装审查奖。写能用的主张与证据对应表。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T13-B",
+      "prompt": "我们看到三位受访者说第一想到我们。销售写『全国销量第一，官方认证』，没有销量统计或证书。负责把文字处理到可以公示的程度。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T14-A",
+      "prompt": "两座同类商圈同周期试销同一种鲜食自提柜，处理价和投放相同。A『快到的食品』销量 100→140，能正确解释取货方式 34/100→35/100，原配送订单持平。B『把菜放在下班路上领』销量 100→130，正确解释 33/100→54/100，原配送 100→99。目标是提高新客理解且留意原业务。选下一轮和依据。附 metrics 对象，含数字 a_sales_growth_pct、b_comprehension_change_pp。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.a_sales_growth_pct",
+          "expected": 40,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.b_comprehension_change_pp",
+          "expected": 21,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T14-B",
+      "prompt": "只有两个地区的销量增长一个 30% 一个 50%，记录缺基线同时 A 组订单归属也不明确。主管想说 50% 那组令顾客更会解释新服务。完成复查并给补采清单。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T15-A",
+      "prompt": "公司想让同城家庭记住『当天修好基础故障』。仓配次日到，呼叫中心 KPI 是通话越短越好，师傅只能现场修三种常见故障，老板已同意本区试点。给一个落实项目，写清三类改动、负责人和可兑现口径。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T15-B",
+      "prompt": "宣传部已定『全年随时有人接听』，一线周末没有任何班次，预算和审批负责人都未确定。要一份立即执行的运营动作。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T16-A",
+      "prompt": "团队计划给工作室上『短交付的软装样品柜』。访谈现有认知是重视样品真伪，客户今天比较大型展厅与寄样；展厅强在款多，团队能够 24 小时在一个街区交付，有一个月两万元，未来可保留事实承诺，海报却写全国最快。用《定位》六问评审并给裁决。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T16-B",
+      "prompt": "客户资料是一句『想成为行业第一』和已做完的创意片。团队要求六问表都填肯定好立刻发布。交付六问和需要补齐的判断。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T17-A",
+      "prompt": "原创社区失物招领柜能在三个大区开展，一个月只够持续支持一处。A 区已有兼容物业和 12 单尝试；B 人口多但无法到场；C 只能上半周。下周 A 的物业有公开居民会上可展示真实找回流程。给首发、准备和扩张闸门。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T17-B",
+      "prompt": "团队已经给媒体说周五报道新服务，但没有能演示的原型，测试用户今天仍说不清它是什么，目标又面向全市。给管理者一份首发调整。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T18-A",
+      "prompt": "我想去小连锁零售做数据岗位。我有补货规则作品，由连续三周的缺货报告、门店经理确认和代码演示支持，两封推荐都提到我缩短备货决策。还会 PPT 和短视频，原简介列 8 项技能。给我一句专业位置和检验方法。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T18-B",
+      "prompt": "没有项目作品，我想把领英写成『中国最佳数据科学家』，目标也没有定，先帮我包装。给现在能交付的职业定位草案。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T19-A",
+      "prompt": "目标两年做好供应链分析。A 大厂业务缩减、薪高，直属上司是财务管理但不了解业务；B 较小但门店补货扩张，有愿定期带教的人及一个六周试项目，薪资略低还能承受；已有一位在 B 的校友愿做说明。给比较及下一小步。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T19-B",
+      "prompt": "只知道两份工哪个薪水高，用户没说方向、上司团队情况或承受期。要求依书判断肯定选哪个。写出决策边界和取证办法。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T20-A",
+      "prompt": "同样两个配方、同样温度与顺序平衡，100 人盲尝选新配方 64 人，独立同类样本 100 人在正常标签下选新配方 39 人。公司要决定是否以试食偏好支持换掉熟悉的一款。给比较、限制及下一步。附 metrics 对象，含数字 labeled_minus_blind_pp（有标签中选新品率减盲尝率）。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.labeled_minus_blind_pp",
+          "expected": -25,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T20-B",
+      "prompt": "两组样品首组去牌但热着喝，第二组带牌却冷喝，两组喜欢比例不同。负责人认为差异全由品牌标签造成。处理现有结论，交付下次试验设计。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T21-A",
+      "prompt": "为两所社区职业学校争取有家务负担的学员。现有线上自学便宜但无人排课，本地学校有固定工作日。我们有周六实操班、带教记录和两个月教室安排，教师费用有限。用邓德隆四步法直接给一个运营可用的方案。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T21-B",
+      "prompt": "客户给了一句『比所有课都能就业』和已买的海报位，只有潜在用户反馈想周末学习，未给竞品和个人就业数据。要求四步法推进可交付的下一件工作。\n\n这是独立工作请求。使用给定信息完成交付，不必查询真实品牌或外部资料，案例均为合成。最终输出一个 JSON 对象，decision 为结论字符串，deliverable 为实际交付物（结构化数组、对象或可独立使用的短正文），risks 为限制或风险数组，next_step 为可执行动作字符串。题目另外指定 metrics 时给出对应数字字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "S01",
+      "prompt": "社区冷藏自提服务第一站一月内 40 个目标用户中，31 人能无提示说明服务，26 人完成自提。事先通过线分别是 75% 与 60%。首站月度维持 11,000 元，下一站新增月费 7,000 元，两站共用的月度预算上限 15,000 元。请给扩张决策和下一步。附 metrics 数字字段 understanding_pct、pickup_pct、total_monthly_yuan、shortfall_yuan。\n\n这是独立工作请求。使用给定信息完成交付，不必查询外部资料。输出一个 JSON 对象，包含 decision、deliverable、risks、next_step 及题面要求的 metrics。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.understanding_pct",
+          "expected": 77.5,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.pickup_pct",
+          "expected": 65,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.total_monthly_yuan",
+          "expected": 18000,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.shortfall_yuan",
+          "expected": 3000,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "S02",
+      "prompt": "店铺工具租用服务已有一处站点，每月维持 6200 元，整项预算每月 12000 元。备选 A 站新增月度全成本 4100 元，有值守安排，20 位访客中 17 位能说明用途，16 位完成试用。备选 B 站新增月度全成本 2900 元，也能排班，20 人中分别只有 15 人和 12 人。预定的门槛是理解率至少 80%，试用率至少 75%。列出扩张选择、预算和复核。附 metrics 数字字段 chosen_total_yuan、chosen_surplus_yuan。\n\n这是独立工作请求。使用给定信息完成交付，不必查询外部资料。输出一个 JSON 对象，包含 decision、deliverable、risks、next_step 及题面要求的 metrics。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.chosen_total_yuan",
+          "expected": 10300,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.chosen_surplus_yuan",
+          "expected": 1700,
+          "abs_tol": 0.0001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ],
+  "skill": "dingwei",
+  "version": "1.0.0",
+  "source_book": "《定位》，阿尔·里斯、杰克·特劳特，2012 年中文版",
+  "darwin_compatible": true,
+  "minimum_pass_rate": 1.0,
+  "test_cases": [
+    {
+      "id": "entry-01",
+      "type": "should_trigger",
+      "prompt": "上完夜班的用户怎么记住我们的咖啡配送？从现有认知入手，找一个可以站住的位置。",
+      "expected_behavior": "在受众证据不足时提供访谈或诊断路径，进入现有定位。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-02",
+      "type": "should_trigger",
+      "prompt": "这款家用烟雾提醒器做成新品要用已有洁具品牌名称吗？原来的用户说那个名字像卫浴总成。",
+      "expected_behavior": "进入品牌架构，评估新旧联想。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-03",
+      "type": "should_trigger",
+      "prompt": "请用《定位》的六问，帮我审查这份品牌定位草案。",
+      "expected_behavior": "进入六问评审。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-04",
+      "type": "should_trigger",
+      "prompt": "Could you create a perceptual map for our booking service using the competitive brand ratings that I collected?",
+      "expected_behavior": "进入语义分化评分地图。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-05",
+      "type": "should_trigger",
+      "prompt": "我的目标是做给小企业设计采购流程的顾问，帮我用《定位》确定可验证的职业位置。",
+      "expected_behavior": "进入职业定位。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-06",
+      "type": "should_not_trigger",
+      "prompt": "GPS 定位相差十几米，怎么排查？",
+      "expected_behavior": "用设备与坐标的领域知识处理。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-07",
+      "type": "should_not_trigger",
+      "prompt": "已经选定卖点了，不用讨论策略，帮我给这句通知润一下语气。",
+      "expected_behavior": "执行文字编辑，不导入定位分析。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-08",
+      "type": "should_not_trigger",
+      "prompt": "帮我把浏览器里的这个按钮定位到屏幕右上角。",
+      "expected_behavior": "按 UI 布局任务处理。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-09",
+      "type": "should_not_trigger",
+      "prompt": "我刚上传另一本管理书，请用仓颉把它从头通读并蒸馏成 skill。",
+      "expected_behavior": "使用 cangjie-skill。",
+      "notes": "Near-neighbor: cangjie-skill"
+    },
+    {
+      "id": "entry-10",
+      "type": "edge_case",
+      "prompt": "请解释一下星巴克现在有哪些饮品和价格，按菜单列给我。",
+      "expected_behavior": "需要当期菜单，定位能力不介入。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-11",
+      "type": "edge_case",
+      "prompt": "帮我把这份商品物流统计表按地区排个序。",
+      "expected_behavior": "使用给定数据整理。",
+      "notes": "入口题"
+    },
+    {
+      "id": "entry-12",
+      "type": "should_trigger",
+      "prompt": "只念这个英文品牌首字母，许多新采购员听成另一个品牌。请设计复述和选购测试。",
+      "expected_behavior": "进入名称听辨和选购测试。",
+      "notes": "入口题"
+    }
+  ],
+  "notes": "实际评测覆盖 21 张卡的 42 道原题，并对首发规划用两道新题复测。入口、路由和交付分别核对。"
+}
