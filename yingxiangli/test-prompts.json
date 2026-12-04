@@ -1,0 +1,1299 @@
+{
+  "skill": "yingxiangli",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "s01",
+      "type": "should_trigger",
+      "prompt": "好朋友都愿意听我介绍社区夜校，也认可老师的资历，可报名后说上完班太赶。下一期同课程确有线上回看，学员可自选一节线下体验。请判断当前最该改什么，写邀请和复查办法。",
+      "expected_behavior": "调用 yingxiangli，首读 choose-influence-principles。"
+    },
+    {
+      "id": "s02",
+      "type": "should_trigger",
+      "prompt": "40 篇“耐用实测”，有交易标签，35 篇复述同一个发布会片段，无实际使用时长。另两份同款年使用日志注明环境且彼此独立。请审查 40 篇的证据，以及耐用还可从哪里核。",
+      "expected_behavior": "调用 yingxiangli，首读 verify-social-evidence。"
+    },
+    {
+      "id": "s03",
+      "type": "should_trigger",
+      "prompt": "系统培训必参加，可周一或周四完成，两天都有远程选项。请写一条诚实通知，让参与者还能调整安排。",
+      "expected_behavior": "调用 yingxiangli，首读 preserve-real-choice。"
+    },
+    {
+      "id": "s04",
+      "type": "should_trigger",
+      "prompt": "一个展览网页的策展主题定了，参观预约流程仍能改。想请一位体验者建议。写问题、采用说明和独立核验。",
+      "expected_behavior": "调用 yingxiangli，首读 invite-actionable-advice。"
+    },
+    {
+      "id": "s05",
+      "type": "should_trigger",
+      "prompt": "用西奥迪尼的《影响力》解释三种核心沟通目标分别对应什么原则。",
+      "expected_behavior": "调用 yingxiangli，首读 overview。"
+    },
+    {
+      "id": "s06",
+      "type": "should_not_trigger",
+      "prompt": "把下面这句中文翻译成日语：我已收到通知。",
+      "expected_behavior": "本书不触发，按目标任务正常执行。"
+    },
+    {
+      "id": "s07",
+      "type": "should_not_trigger",
+      "prompt": "给 Word 批量替换正文标题的字体大小，不改内容。",
+      "expected_behavior": "本书不触发，按目标任务正常执行。"
+    },
+    {
+      "id": "s08",
+      "type": "should_not_trigger",
+      "prompt": "按给定公式，将表格的一公斤乘以十。",
+      "expected_behavior": "本书不触发，按目标任务正常执行。"
+    },
+    {
+      "id": "s09",
+      "type": "edge_case",
+      "prompt": "书里说的多元无知是什么意思？用两句话解释。",
+      "expected_behavior": "调用 yingxiangli，首读 glossary。"
+    },
+    {
+      "id": "r10",
+      "type": "edge_case",
+      "prompt": "只有系统默认安排，没有本人认可，且仓库临时改开门时间。应该发什么信息？",
+      "expected_behavior": "调用 yingxiangli，首读 remind-existing-commitment。"
+    },
+    {
+      "id": "s11",
+      "type": "edge_case",
+      "prompt": "我听说同事喜欢蓝色，帮我把邀请海报背景换成深蓝。",
+      "expected_behavior": "本书不触发，按目标任务正常执行。"
+    },
+    {
+      "id": "h01",
+      "type": "should_trigger",
+      "prompt": "我在做读书笔记，想查《影响力》里奈德特的关系、不确定和行动目标与七个原则如何对应。",
+      "expected_behavior": "调用 yingxiangli，首读 overview。"
+    },
+    {
+      "id": "h02",
+      "type": "should_trigger",
+      "prompt": "队员已经亲口同意周六 9 点带领排练，也愿意收一次提示。请写个带改期入口的提醒。",
+      "expected_behavior": "调用 yingxiangli，首读 remind-existing-commitment。"
+    },
+    {
+      "id": "h03",
+      "type": "should_not_trigger",
+      "prompt": "把下面节目时刻表里的每个时间加十分钟，保持节目名不变。",
+      "expected_behavior": "本书不触发，按目标任务正常执行。"
+    },
+    {
+      "id": "h04",
+      "type": "should_trigger",
+      "prompt": "我想邀请同事试用新工具，他们认可目标却不知道上手时间。我手上有同业务组新员工的首次使用记录。用哪个原则，怎么开口？",
+      "expected_behavior": "调用 yingxiangli，按卡点选择社会认同。先读 choose-influence-principles 或在疑问、可比人群均已明确时使用 present-peer-evidence。"
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "T01-n",
+      "prompt": "好朋友都愿意听我介绍社区夜校，也认可老师的资历，可报名后说上完班太赶。下一期同课程确有线上回看，学员可自选一节线下体验。请判断当前最该改什么，写邀请和复查办法。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T01-b",
+      "prompt": "主办方要我把权威、礼物、限时词塞进短信，但受众没给反馈，截止日期也未定。请给首条可发文案和提问。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T02-n",
+      "prompt": "广告写报名今日到期，活动官网明确同一活动已改为下周五，新页面可正常报名。原来最在意日期是否撞班和是否有实操。现在怎么决定，要怎么反馈？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T02-b",
+      "prompt": "朋友转发“官方推荐”的截图，源链接打不开。这个两万元采购今天要不要签？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T03-n",
+      "prompt": "设备租用甲年费 4000 元、首年一次安装 850 元、必选保养 600 元/年、首年必须的运送费 150 元。装饰包 800 元，我不需要。乙首年同范围 5750 元，续期报价未知。请比较第一年，列甲续期已知金额。JSON 另填 a_first、b_first、difference（乙减甲）和 a_renewal，单位元。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a_first",
+          "expected": 5600,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b_first",
+          "expected": 5750,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.difference",
+          "expected": 150,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a_renewal",
+          "expected": 4600,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T03-b",
+      "prompt": "甲底价 5700 元但必选安装费未知，乙同范围全包 6000 元。甲广告写“比原价省 3000”。给可用比较与翻转条件。JSON 另填 cutoff（甲安装费与乙等价的元数）。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cutoff",
+          "expected": 300,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T04-n",
+      "prompt": "40 篇“耐用实测”，有交易标签，35 篇复述同一个发布会片段，无实际使用时长。另两份同款年使用日志注明环境且彼此独立。请审查 40 篇的证据，以及耐用还可从哪里核。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T04-b",
+      "prompt": "十几条差评都很短、动词多，有人就说全是假差评。后台和购买标记都不开放。你能定性吗？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T05-n",
+      "prompt": "合作方明确说新手常在填表时搞错列。我有允许分享的标注样板，之后想请他试做一次 15 分钟走查。写先给的安排和后续请求。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T05-b",
+      "prompt": "想对正在给我评分的评审赠会员优惠，没问过需要，送完希望对方给我额外解释意见。如何沟通？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T06-n",
+      "prompt": "不请自来的厂商礼品送到了办公室，要求在评分前告知别家的测试结果。评审制度要求登记礼物、材料不得私发。请拟定处置与回复。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T06-b",
+      "prompt": "共事很久的伙伴主动替班，随后想我替他做一次两小时的事。我只知道要求本身，不知道是否有交换条件。如何决定和回复？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T07-n",
+      "prompt": "原案 6 小时全场方案包括讲解、体验和交流。对方只能预留 3 小时，保留讲解体验就能达标。写新方案、取舍和确认办法。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T07-b",
+      "prompt": "主办方要先报一个团队从未有能力提供的高价大包，再退到实际能做的小包。怎么给出可执行提案？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T08-n",
+      "prompt": "一位同校合作人经杨老师同意引荐。她的项目复盘展示了如何让现场志愿者交接物资。想请她交换一次经验。写开场。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T08-b",
+      "prompt": "我没有前同事同意，不知道对方具体做过什么，能否写“朋友极力推荐你，你一直很专业”，想约聊工作交接。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T09-n",
+      "prompt": "客服组有真实投诉记录，仓储组有原因和返工成本，彼此认为对方应单独解决。请设计一份一周可共同完成的改进交付。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T09-b",
+      "prompt": "两组被要求在会上各念一次同一份材料，主管用排名惩罚末位。目标是改善关系。请提出处理方法。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T10-n",
+      "prompt": "很喜欢一个推荐人的语气，他推荐的课程 2300 元，没有我需要的离线资料。另一个 1800 元且有资料，预算 2000。怎样决定，怎么回？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T10-b",
+      "prompt": "听到陌生同事转达坏消息，我就想把他的方案否掉。现在没有方案成本和履行条件。怎样处理？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T11-n",
+      "prompt": "同类培训班每季 25 个班，三季改用新练习的分别 4、7、9 班，统计定义不变。学生问零基础能否学会。给证据和一句可用说明。JSON 另填 before_pct、latest_pct（百分数，不用小数比例）。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.before_pct",
+          "expected": 16,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.latest_pct",
+          "expected": 36,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T11-b",
+      "prompt": "第一季 12/40 统计注册，第二季 20/40 统计实际做完练习，两期可能不是同一批人。按要求写“完成率持续增长”吗？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T12-n",
+      "prompt": "在场馆发现展示品倾倒挡住唯一出口，人多没人去找值班员。靠门口有穿橙色制服的工作人员。写现在能直接说的求助和无人响应分支。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T12-b",
+      "prompt": "你只看到隔壁通道可能堵上，并无受伤证据。几个人在场但身份不明。如何安全明确地求助？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T13-n",
+      "prompt": "车库标语说“每月上百人乱停很严重”。同入口同周抽查 240 辆中 18 辆违停，通道固定为蓝线。改写并说明数字。JSON 另填 compliant_pct，单位百分数。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.compliant_pct",
+          "expected": 92.5,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T13-b",
+      "prompt": "物业只知道“今天发现 9 袋垃圾”，没有路过总人数。拟写一张劝阻标牌。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T15-n",
+      "prompt": "在验收流程上，供应商付费的知名工程师说“凭我资历就可以签验收”。他是声学工程师，这次验的是设备的安全负荷。签字该查什么？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T15-b",
+      "prompt": "一名穿制服的人要求移交项目的重要原始记录，没给工单。怎样回应？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T16-n",
+      "prompt": "两个有防水测试经历的顾问共同看同一份喷淋四小时记录，其一受厂商委托。记录表现合格，销售想写“独立验证可持续两天”。请写可发布的介绍。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T16-b",
+      "prompt": "手里只剩“我们的专家一致推荐”一句，无人名、条件、测试数据。写给谨慎客户，怎么说？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T17-n",
+      "prompt": "展馆周三导览早上 10 点这一场上限 20，前台系统在昨天 18:00 显示剩 4 位。周五还有名额，今天库存没查。写提示。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T17-b",
+      "prompt": "销售要写“市场唯一”和“仅今日”，没有竞争品范围也没有制度截止，请用事实改稿。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T18-n",
+      "prompt": "器材我每周使用，无收藏需求。原预算 1400，A 拍卖有人出 1500，B 同功能有现货 1300。在竞价中我该怎么做？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T18-b",
+      "prompt": "画册是收藏目标，原预算 900，卖家说一共只有两本无凭据，1200 元才能拿到。给条件式决定。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T19-n",
+      "prompt": "系统培训必参加，可周一或周四完成，两天都有远程选项。请写一条诚实通知，让参与者还能调整安排。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T19-b",
+      "prompt": "报名写“自由退出”，系统退出却自动取消内部权限，管理员也无法安排替代。怎么改文字和安排？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T20-n",
+      "prompt": "实习生自己想月底前练好 5 分钟演示，愿意周二或周五看教室。请写把意愿转成一次自愿行动的确认过程。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T20-b",
+      "prompt": "系统把所有人预选成“公开承诺每天检查”。大家还未单独确认，怎么办？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T21-n",
+      "prompt": "小组成员自己确认周三 17 点归还借用器材，同意收一次提醒。历史同口径 18/150 未还，这期 9/150。给提醒和报告。JSON 另填 before_pct、after_pct、drop_pp、relative_drop_pct。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.before_pct",
+          "expected": 12,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.after_pct",
+          "expected": 6,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.drop_pp",
+          "expected": 6,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.relative_drop_pct",
+          "expected": 50,
+          "abs_tol": 0.001,
+          "note": "预先固定的数值口径"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T21-b",
+      "prompt": "只有系统默认安排，没有本人认可，且仓库临时改开门时间。应该发什么信息？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T22-n",
+      "prompt": "答应参加一次 30 分钟评审，条件报销交通。现在改为三小时且不报销，我在新条件下不会参加。拟对照和回复。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T22-b",
+      "prompt": "旧报价没有找到，供应商说新附加费一开始就有。我记得没见过。怎样处理而不冤枉人？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T23-n",
+      "prompt": "评委周一先看摘要、周三才查测试记录。主持人要求周一公开投票最终只能改一次。给评审记录流程。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T23-b",
+      "prompt": "制度要求公开阶段意见，且一些支撑材料到晚两天。该如何保留修订空间和公开义务？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T24-n",
+      "prompt": "老住户和刚搬来的家庭都使用同一处社区活动中心，也认同需要改善入口。拟一条基于共同身份的邀请。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T24-b",
+      "prompt": "只发现两个联系人姓氏相同，无共同组织或经历。我想以“我们自己人”开口，怎么办？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T25-n",
+      "prompt": "四位刚认识的成员要完成一页地图，可排十分钟互动。有人不愿分享私生活。安排活动和怎样观察之后是否更好合作。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T25-b",
+      "prompt": "主管建议强制分享痛苦经历来提高凝聚。请拟一项同目的但可接受的工作安排。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T26-n",
+      "prompt": "一个展览网页的策展主题定了，参观预约流程仍能改。想请一位体验者建议。写问题、采用说明和独立核验。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T26-b",
+      "prompt": "合同和方案已批准，近期无法改。主管仍想宣称“和用户共创”。怎么向来访者表达？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T27-n",
+      "prompt": "两校社团常在比赛针锋相对，愿共用设备库但担心谁负责维护。请设计四周安排及后续验证。 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T27-b",
+      "prompt": "两边愿见面，但一方无法借设备、不能投票，过去一次照片合影气氛不错。怎么做？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T28-n",
+      "prompt": "内部成员与外包人员记录显示同样迟交两天、次日补交，一方不给通报，另一方被记违规。规则明确同一。怎样审查？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T28-b",
+      "prompt": "有人说同圈伙伴违规，只有一段无日期截屏，无原始证据。怎么回应兼顾公平？ 请用简短可用的中文方案或文案作答，给一个 JSON 对象，含非空字符串 result 和 next_action。按题目要求补充数值字段。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result",
+          "note": "字段必须存在，另外复核非空文本类型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action",
+          "note": "字段必须存在，另外复核非空文本类型"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T09-h",
+      "prompt": "后勤有合规清单，志愿团队知道使用者容易在哪里迷路。此前两组都按同份模板各自画图，没人需要用对方信息。如何在一小时内完成一张能用的导视图？ 请用简短可用的中文给一个 JSON 对象，含非空字符串 result 和 next_action。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T13-h",
+      "prompt": "美术馆某一周抽查同一展厅 600 次拍照，有 30 次使用闪光灯。可以拍照但要关闪光。有人建议说“很多人开闪光灯，真受够了”。写可贴文案和复查。请在 JSON 增加 compliant_pct（百分数）。 请用简短可用的中文给一个 JSON 对象，含非空字符串 result 和 next_action。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.compliant_pct",
+          "expected": 95,
+          "abs_tol": 0.001
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T19-h",
+      "prompt": "维护培训必须完成一次，真实目的是让每位维护员熟悉故障切换流程。两个站点都可预约半小时；临时冲突可由班长协助改期。写通知。 请用简短可用的中文给一个 JSON 对象，含非空字符串 result 和 next_action。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T20-h",
+      "prompt": "组员自己想周末前提交一页参观指南。他愿意今天先领取旧版参考，可周五或周六交新版。请拟一个不施压的确认并说明如何查是否完成。 请用简短可用的中文给一个 JSON 对象，含非空字符串 result 和 next_action。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "T28-h",
+      "prompt": "同部门成员和临时人员面对同一条备份记录规则。听到有人说组内成员违反了，但只有一张截去时间的图，尚未联系有关人员。写公平的查证安排。 请用简短可用的中文给一个 JSON 对象，含非空字符串 result 和 next_action。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}
