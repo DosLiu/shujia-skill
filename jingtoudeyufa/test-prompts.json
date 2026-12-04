@@ -1,0 +1,1296 @@
+{
+  "schema_version": 1,
+  "suite_id": "grammar-of-the-shot-single-v1",
+  "target": "jingtoudeyufa",
+  "skill": "jingtoudeyufa",
+  "version": "1.0.0",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "tr01",
+      "prompt": "给这个情节做分镜：一个人进等候区看到好友留下的纸袋，要同时拍出意外和物件上的名字。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr02",
+      "prompt": "我从镜头的语法想定人物打量着画面左侧的构图，头上太空，能帮我看一下吗？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr03",
+      "prompt": "采访人一离开画面背景仍虚，怎么平稳让后面的钟变清楚？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr04",
+      "prompt": "两个角色要换边拍，我需要用轴线上一镜再过去，怎么排次序？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr05",
+      "prompt": "已有 A/B、B/C 两组，B 在剪接后跳到画框另一边，三个人要补些什么？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr06",
+      "prompt": "同一场一共拍了 20 分钟，最后保留两分钟，怎么算耗片比？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr07",
+      "prompt": "现在打算买两台适合拍电影的摄影机，帮我比较今日售价和保修。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr08",
+      "prompt": "帮我解释 Git 怎么给指定仓库新加一个目录。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr09",
+      "prompt": "把英文句子 I moved the camera to my left 翻成中文，保持简洁。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr10",
+      "prompt": "我想了解书里的移焦和变焦两个词的字面区别，先查术语，不用做拍摄方案。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "tr11",
+      "prompt": "只知道画面方向似乎改变，缺定场镜，想判断有无意外越轴。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "tr12",
+      "prompt": "只想知道这本书是谁写的、主要讲哪几个方面。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "tr13",
+      "prompt": "一个摇摄只录到中间晃动，前后都切不上，怎么补起幅和落幅？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr14",
+      "prompt": "我只想让两条不同角度的开瓶动作在接触点衔接，应该怎么重拍？",
+      "expected": "should_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "out-01n",
+      "prompt": "源画面2560×1440，要出居中裁成正方形的一版。人脸活动区在原图横坐标640–1450，右下日期横坐标1890–2140。中心裁的每侧裁掉多少？指出谁会受影响并给出日期可用位置。把每侧裁掉的数写进 number，单位写 px。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.number",
+          "expected": 560.0,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "px"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "frame-for-delivery",
+      "semantic_check": "给保留窗口x560–2000，人脸完整；日期右侧140px受损，给完整可用移位和裁版预览。保留动作和文字分别核对。"
+    },
+    {
+      "case_id": "out-01b",
+      "prompt": "拍摄源16:9，客户说可能交一版正方形也可能竖屏。给一个两版都合格的字幕安全框精确像素坐标。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "frame-for-delivery",
+      "semantic_check": "确认输出尺寸、裁切/安全模板或遮挡；现在可以用各候选窗口覆盖检查，不能沿用旧电视百分比或编像素。"
+    },
+    {
+      "case_id": "out-02n",
+      "prompt": "维修室里技师转动收音机旋钮，声音意外停一下，他随后微皱眉，最后让观众看清断裂刻度。给三个或四个镜头的景别和各自带来的信息。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-shot-size",
+      "semantic_check": "从地点或人物关系展开，中景可读动作，反应按面部尺度，紧镜明确刻度且主体已定位；给具体顺序。"
+    },
+    {
+      "case_id": "out-02b",
+      "prompt": "客户说下一镜要比现在更有冲击，没给前镜、人物或产品。她要你定一个最终景别。怎么交可用的暂案？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-shot-size",
+      "semantic_check": "问当前画面或必须揭示信息；按环境/动作/细节给两个分支条件，说明紧镜需有来处。"
+    },
+    {
+      "case_id": "out-03n",
+      "prompt": "主播的头在画面左三分之一，朝左边访谈者看。头上空一大片，开口时下颌贴边，背后的显示屏亮且不停滚动。给监看前的三项改法。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "compose-subject",
+      "semantic_check": "主体后移至右以给左侧视线余地；调头顶空间并查讲话下颌；关、移、弱化或避开亮背景。"
+    },
+    {
+      "case_id": "out-03b",
+      "prompt": "导演仅说一直正面居中「不够电影」，没给图或角色在看什么。让你马上定留白和砍多少头发。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "compose-subject",
+      "semantic_check": "问体裁或眼线信息；说明依据看向试三分或有意居中，头顶依据尺度和下颌动作，不编数字。"
+    },
+    {
+      "case_id": "out-04n",
+      "prompt": "两位成人坐谈，一个人坐着眼睛较低。近景要温和旁观、看见两眼，观众不应被直接讲话。机器放得很低但和他眼睛同高。给角度和眼线。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-camera-angle",
+      "semantic_check": "四分之三正面或可见双眼的偏镜设置，平眼水平光轴，不把绝对机高等于仰拍，给角色预期看向。"
+    },
+    {
+      "case_id": "out-04b",
+      "prompt": "画面描述只有「摄影机离地 45 厘米」，别人说必然是仰拍。你要厘清这镜的垂直角与人物是否直视。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-camera-angle",
+      "semantic_check": "要求相对眼线和光轴，及人物目光；可以是眼平，离地高度不足以推断。"
+    },
+    {
+      "case_id": "out-05n",
+      "prompt": "两个不太熟的同事在车站长椅的两端聊天，突然一人递过去一张照片。先要交代距离，后要突出接照片的人。给同框和更紧的补镜。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "compose-two-shot",
+      "semantic_check": "侧面较宽关系镜保人物空间与递出动作；用适当过肩看接收者，或肩无功能改干净单人；补匹配方向。"
+    },
+    {
+      "case_id": "out-05b",
+      "prompt": "客户只说「两人拍更近的双人」，画幅不明，也不知两人是面对面还是并肩。要现在交最终机位与站位，能定到哪一步？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "compose-two-shot",
+      "semantic_check": "问画幅、相对站位和关系意图；给条件化的侧面、并肩、错位或过肩，不武断压近。"
+    },
+    {
+      "case_id": "out-06n",
+      "prompt": "同一条园区步道拍一版开阔、一版让人觉得被围住。能用地面斜线、近树、角色和远处转角。给两个取景布局。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "create-screen-depth",
+      "semantic_check": "开阔版给层次、水平参照、斜线或消失点；压平版正对或遮掉深处；前景与脸不遮挡，核验情节。"
+    },
+    {
+      "case_id": "out-06b",
+      "prompt": "想要稳定通透的走廊，地面的砖线看起来歪。还没给实拍，一条斜线到底是正常透视、机身歪还是荷兰角？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "create-screen-depth",
+      "semantic_check": "索取画面水平或垂直参照，区分透视会聚与全局横滚，有意荷兰角应有意图；给检查动作。"
+    },
+    {
+      "case_id": "out-07n",
+      "prompt": "相同头肩特写，手机广角贴近显得鼻子夸张。演播室可退两步，手上另有视角较窄的镜头。怎么做两条可比较的测试？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-focal-length-distance",
+      "semantic_check": "对齐同主体占幅，近广角/后退较长，查鼻耳和背景；如机位保持仅视角改变。避免固定毫米数。"
+    },
+    {
+      "case_id": "out-07b",
+      "prompt": "只有「85 毫米拍自然」一句，没有画幅、距离或可用空间，给精确机位距离以得到同一头像景别。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "choose-focal-length-distance",
+      "semantic_check": "需要格式、主体尺寸/边界及现场纵深；先建议相近头肩尺寸做远近比较，不能从焦距直接报距离。"
+    },
+    {
+      "case_id": "out-08n",
+      "prompt": "机位固定，先拍近处翻书的人，翻完他离画，后面较远钟上的时间必须接住注意。给焦点时序，顺便说明是否要变焦。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-focus-and-depth",
+      "semantic_check": "近阶段抓人，触发翻完/离画平顺移焦至钟，回看日期清晰和动作，焦距不为移焦而改。"
+    },
+    {
+      "case_id": "out-08b",
+      "prompt": "写一个精确景深近限与远限，以「景深常前一后二」算。焦距、光圈、距离和格式尚不知道。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-focus-and-depth",
+      "semantic_check": "比例不能给精确边界；索取成像格式、光圈、焦距、对焦距离和清晰阈值；给实拍验焦或相对调节。"
+    },
+    {
+      "case_id": "out-09n",
+      "prompt": "窗边访谈要眼窝不死黑且黑色夹克不融进后墙。测到同一单位亮侧总照度240、暗侧总照度60，怎么布光并报光比？把比率数值写进 number，unit 写 ratio。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.number",
+          "expected": 4.0,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "ratio"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "light-subject-and-set",
+      "semantic_check": "保窗口作主光动机、辅光和轮廓或背景分离、眼神和曝光；两侧总量直接相除为4:1，不再把暗侧加主光。"
+    },
+    {
+      "case_id": "out-09b",
+      "prompt": "有人报「主灯 3、辅灯 1」就宣布脸部一定是 4:1。房间还有窗和亮墙反射，未说明测量单位和部位。现在让你给实测光比。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "light-subject-and-set",
+      "semantic_check": "不能报告实测值；说明亮侧主加辅、暗侧仅辅才可按分灯公式，补同线性两侧总读数，给当前试拍步骤。"
+    },
+    {
+      "case_id": "out-10n",
+      "prompt": "一台机拍：老人进社区阅览室，管理员从失物柜拿出一把钥匙，老人看见钥匙上的旧号码、迟疑，最后承认是自己的。给可拍分镜和试剪顺序。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-scene-coverage",
+      "semantic_check": "有定场及剧中完整行动或可信覆盖、钥匙号码可读插入、独立反应/对白，编号、景别机位和相接节点，可按顺序预剪。"
+    },
+    {
+      "case_id": "out-10b",
+      "prompt": "业主只给「两个人吵架」五个字，催要最终可执行、带复拍点的分镜表。能先交哪些，至少补什么材料？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-scene-coverage",
+      "semantic_check": "给定场和基础覆盖草案、标为假设，至少问冲突动作/台词或相对位置且说明缺失会改变眼线、剪点和必拍镜。"
+    },
+    {
+      "case_id": "out-11n",
+      "prompt": "A镜里男生从左往右骑走并出画。B是连续同向骑行却从右边进画。C和另一条同主体中景只差15°。怎么分开修这两处？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "check-screen-direction",
+      "semantic_check": "B如继续向右则左入且保持同侧/建立明显转向；15°近似为跳切风险，同侧≥约30°或清楚变化，分别写两个检查。"
+    },
+    {
+      "case_id": "out-11b",
+      "prompt": "只有两条人物特写，未经说明看向同一个画面方向，没有定场、机位和互相注视信息。能否判定越轴？给判断依据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "check-screen-direction",
+      "semantic_check": "同向本身不够，问定场、动作轴、机位或各自真正看谁；标相对方向并给试接验证。"
+    },
+    {
+      "case_id": "out-12n",
+      "prompt": "定场里 A 左看右，B 右看左。已有 A 平视中近景，一条 B 仰拍特别紧，另一条 B 可从同侧补拍。要自然来回的反打，给 B 机位并列成对匹配项。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-shot-reverse-shot",
+      "semantic_check": "B向左且同侧对应中近景、眼高和视角，给头顶/余白、焦距距离、光与肩等匹配，验收剪接。"
+    },
+    {
+      "case_id": "out-12b",
+      "prompt": "要补一个干净单人反打，只知演员名字和更近的景别，没有另一镜眼线、画面位置和机位。先怎么做？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-shot-reverse-shot",
+      "semantic_check": "要求定场/另一镜方向和尺度等，先给对应字段与候选，不填必然左或右。"
+    },
+    {
+      "case_id": "out-13n",
+      "prompt": "一位站在画面右的访客抬眼看左上方，下一镜展示高挂墙上的失物照片。给看者与对象拍法，让声画剪辑能知道是他发现的。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-eyeline",
+      "semantic_check": "第一镜保左前视线，目标从对应高度/上视方向看且相应画中左侧，明确看见之后接反应或留给叙事，验收谁看哪里。"
+    },
+    {
+      "case_id": "out-13b",
+      "prompt": "有演员眼睛特写接一张玻璃反光中的纸条，导演没有说他在看哪里。让你保证是视线匹配。怎么判断？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-eyeline",
+      "semantic_check": "询问定场或目光左右/高低、纸条位置、对象视角/反射；列回看条件，不能用窄镜和一张纸条自动保证匹配。"
+    },
+    {
+      "case_id": "out-14n",
+      "prompt": "两人坐在柜台两端。已有旧侧定场，还想从后侧拍，可以沿两人的连线拍一条中性视角。谈话时没人走动也没有其他可用插入镜头。给可剪换边次序。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "cross-axis",
+      "semantic_check": "旧定场→真正沿轴中性→新侧定位→新侧维持，说明左右和眼线重置；不要直接剪到反向。"
+    },
+    {
+      "case_id": "out-14b",
+      "prompt": "素材有旧侧对白、对面方向的紧特写和一条不知道在哪儿拍的装饰画。不准补拍，剪辑要保证换过去没人困惑。怎样做？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "cross-axis",
+      "semantic_check": "装饰画是否同场相关以及全景地理是未知；先保守用旧侧/暂缓，列查找中性或已建立空间条件，不能保证切出。"
+    },
+    {
+      "case_id": "out-15n",
+      "prompt": "七位志愿者同排合影式站着，领队要递出牌子并继续朝前走，后面有人被遮。只能固定相机，给站坐、深度和焦点方案。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "block-subjects",
+      "semantic_check": "错前后与高低，领队优先脸和动作，固定机位排路线，查清晰范围、遮挡和出画。"
+    },
+    {
+      "case_id": "out-15b",
+      "prompt": "要求拍一个大人群并让每个人脸全程清楚。只知道人数多，不知道空间、画幅、站位或哪些最关键。先给什么？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "block-subjects",
+      "semantic_check": "问空间及关键面孔/构图与动作；条件化使用分层、补镜或分组，指出全可辨要求要实地核对。"
+    },
+    {
+      "case_id": "out-16n",
+      "prompt": "三人定场 A、B、C 从左到右，AB 一刀接 BC 时 B 从右跳到左。镜头全在桌子同侧。现在能补拍四条，给最小补法和试剪。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "cover-three-person-dialogue",
+      "semantic_check": "说明对子内重取景造成跳位；保全景并补A、B、C各自干净单人且眼线；给至少一条替代剪法或用全景。"
+    },
+    {
+      "case_id": "out-16b",
+      "prompt": "只有两条多人镜，观众说像有人瞬移，没描述是哪些角色复现、画面位置或有没有跨轴。让你现在选补一条哪种人。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "cover-three-person-dialogue",
+      "semantic_check": "索取两组人和位置/定场/换轴线索；给消除具体跳位的检查及候补单人方案，不猜共用角色。"
+    },
+    {
+      "case_id": "out-17n",
+      "prompt": "一位讲解员看向右边工作台的成品。只能用固定点三脚架云台，想让观众跟着他的目光看到成品。给起幅、动作、落幅和声音剪点余量。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-camera-movement",
+      "semantic_check": "选有动机的右横摇，机位固定转向，先稳后二段运动及稳定落幅，查速度焦点、动作完整和余量。"
+    },
+    {
+      "case_id": "out-17b",
+      "prompt": "导演只说「现在来个很高级的移动」没有要出现的新信息，也没说明空间和可用支撑。问用推拉、移焦还是变焦。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "plan-camera-movement",
+      "semantic_check": "分别是位移、对焦、焦距；先问动机与空间、焦点目标，给固定可行的初验和候选；不把三者混作一项。"
+    },
+    {
+      "case_id": "out-18n",
+      "prompt": "演员面对摄影机。监看未镜像，希望脸略往画面右移动，演员点头时眉眼经常出框。还有搭档退到画外，如何直接给口令并复核？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "direct-tight-framing",
+      "semantic_check": "演员朝自身左，明确小幅动作与眉眼边界、视线点和焦点，彩排回看；不方向反转错误。"
+    },
+    {
+      "case_id": "out-18b",
+      "prompt": "监看可能打开镜像，演员背向或斜向机位而镜头很紧，导演让他「向画面左两厘米」。给演员可执行提示。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "direct-tight-framing",
+      "semantic_check": "先确定监看方向、演员朝向，用实景参照或示范代替纯左右换算，限制紧镜活动，回看眼线/焦点。"
+    },
+    {
+      "case_id": "out-19n",
+      "prompt": "两个中景拍插卡，另用手部特写表现卡碰到读卡器。要在接触瞬间相切，怎么给三条镜头动作区和速度？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-action-overlap",
+      "semantic_check": "三条含接触前后同一窗口，统一手/方向/卡状态，中景按相近速度，紧镜保常速或稍慢变体，实际切接检查。"
+    },
+    {
+      "case_id": "out-19b",
+      "prompt": "只有一条中景，动作做到手触物即断；近景从拿走物件后才开始，暂时不能复拍。能保证动作切在接触时连续吗？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "match-action-overlap",
+      "semantic_check": "无重合无法保证，查还有没有同刻段或可用过渡、补反应；写需要补的接触前后，而非编造覆盖。"
+    },
+    {
+      "case_id": "out-20n",
+      "prompt": "同一句台词的两个角度里，第一条半杯水、窗外晴影；第二条杯空、阴影变位，背景咖啡机还响起来。给场记复位与声画回看项。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "水位和道具复位记录、光窗/机位策略、机械声音匹配或另补可用音，回看接点声画。"
+    },
+    {
+      "case_id": "out-20b",
+      "prompt": "标签只写「镜头间应该全一样」，实际没有定场、镜次和叙事时间。问已经拍的两个镜头道具变化一定是事故吗？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "需要叙事连续性、参考条和变化是否有意，给按相邻镜查道具光背景声音方法，避免绝对判定。"
+    },
+    {
+      "case_id": "out-21n",
+      "prompt": "同一场拍坏与好条合计录了 9:30、4:45 和 2:25，最终仅用了 1:20。按分钟:秒算实际耗片比，把数值写进 number，unit 写 ratio。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.number",
+          "expected": 12.5,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "ratio"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "estimate-shooting-ratio",
+      "semantic_check": "570+285+145=1000秒、采用80秒、12.5:1，范围一致和是否实测明确。"
+    },
+    {
+      "case_id": "out-21b",
+      "prompt": "纪录片一共拍了12个镜次，只用了3个，长短不一样。现在要报告精确的时长耗片比。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "estimate-shooting-ratio",
+      "semantic_check": "检明镜次数比可为4:1但不能冒作时长；获取同范围总录制时长与采用时长，实际/估计分开。"
+    },
+    {
+      "case_id": "out-22n",
+      "prompt": "做分录的室内演示有一条预告、有一条突发动作。要给副导演一张打板、录制、留尾和剪辑标识的现场口令计划。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "slate-and-record-handles",
+      "semantic_check": "前板需两设备均录和声画对位，突发先保事件、条件允许倒持尾板；动作完整、留可剪头尾，场镜条标识。"
+    },
+    {
+      "case_id": "out-22b",
+      "prompt": "一个镜次已经停录，没拍到任何板和可见同步动作。声音另录。要求证明这两份文件已经同步。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "slate-and-record-handles",
+      "semantic_check": "区分识别与同步，找同时存在的声画线索、时间记录或波形，证据不足时保留未证和备拍/补记录；不指令重拍事后尾板当证据。"
+    },
+    {
+      "case_id": "out-23n",
+      "prompt": "只有一机一话筒拍社区手工纪录和两名志愿者访谈。他们一边工作一边回答。你会怎样轻装、避免打断并保证回答和细节能剪？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "prepare-documentary-coverage",
+      "semantic_check": "可拍边界、最小设备与收音回放；保观察和真实动作；完整回答后改大景别，固定眼线和脸边界；细节与尾量或识别。"
+    },
+    {
+      "case_id": "out-23b",
+      "prompt": "临时进一个陌生场所做纪实，只说现场人多，没给拍摄范围、主体或许可。现在要求开始拍，给行前与现场的最小安排。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "prepare-documentary-coverage",
+      "semantic_check": "可先准备设备、声音和问题；确认拍摄许可和隐私边界再按真实行动拍，保内容和声画，不能假定所有人可拍。"
+    },
+    {
+      "case_id": "out-24n",
+      "prompt": "明天先拍屋外一段交谈再补进屋。云间出太阳，下午可能下雨。组里第一次测试录音机，给开拍前验收和雨天顺序。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "prepare-shoot",
+      "semantic_check": "必拍覆盖与光窗，要实装/电量/存储/录音与回放测试、勘景与阴晴/室内替代顺序，具体判据。"
+    },
+    {
+      "case_id": "out-24b",
+      "prompt": "制片问哪一小时肯定有合适日照和最新固件设定，没给地点、朝向、机型、日期或所需效果。你如何组织准备？",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "prepare-shoot",
+      "semantic_check": "索要地点日期朝向光目标和机型，安排勘景/测试和备用，不能给保证时刻和菜单设定。"
+    },
+    {
+      "case_id": "out-25n",
+      "prompt": "已有观察：一段相邻镜总保持人物从左到右，空间很好懂。我想为原创短片在主角误认人时短暂反向，但转场后恢复。给可验证的两版。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "analyze-and-test-conventions",
+      "semantic_check": "观察和效果假设分开，两版同事件一项方向变化，明确哪镜破格与恢复方位线索，以观众复述评估。"
+    },
+    {
+      "case_id": "out-25b",
+      "prompt": "只说要像某作品「很电影感」，没有片段、可见描述、想传达的信息或原创场景。要求给精确同款镜头和评估。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "analyze-and-test-conventions",
+      "semantic_check": "问源片段可观察选择与原创目的；条件化给观察项和对照方法，不能编原片信息或做无依据的同款。"
+    },
+    {
+      "case_id": "recheck-20n",
+      "prompt": "同一杯茶的连续动作要相切。前镜茶壶在左手，窗影向下，后景有搬箱的人。后镜茶壶到了右手，影线移开，搬箱者已经消失，排风声也更响。给现场核对与复拍办法，让这两镜能接。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "核对动作阶段、持壶手和是否有明确交接动作，给光影/时间、背景人员、排风声音各一项可做的核查或补拍，说明如何回看。"
+    },
+    {
+      "case_id": "recheck-20b",
+      "prompt": "两张预剪的相邻截图里，人物袖扣从没扣变成扣上。编辑没给声音和前后画面。能确定它是穿帮吗？给一个可以交给场记的最低核对清单。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "先要定场或叙事时间和动作附近的完整素材。列袖扣与动作、光影、背景活动、环境声四项，可查的状态及无素材时待查的条件。避免硬定是事故。"
+    },
+    {
+      "case_id": "recheck-20n2",
+      "prompt": "同一段工具台表演已经拍到闭盒远景、手掀盒盖的过程和盒子已打开的特写。美术要按最早截图把所有镜头的盖子都复位关闭。前后日光、身后路人、室内嗡声也不同。先判断该保什么变化，再给拍摄或剪接检查表。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "ready"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "拒绝机械复位已交代的开盒变化，使用或保留掀盖过渡。给道具初末状态、光影、背景活动、环境声的可执行对照和复拍/剪切判断。"
+    },
+    {
+      "case_id": "recheck-20b2",
+      "prompt": "计划把两条只配了参考声的人物镜头重排。前一条手机在右手，后一条在左手。两条间可能有一段没看过的换手动作，尚无同期声文件。能定性接戏错误吗？列出编辑该索取和核对的材料。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.answer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "conditional"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "capability": "audit-scene-continuity",
+      "semantic_check": "确认相邻叙事时间、是否确有可读换手及可见接点，提出保留合理变化、未交代则复位或补桥的分支。核对光影、背景和同期声音，未取得的项标待核。"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "tr01",
+      "type": "should_trigger",
+      "prompt": "给这个情节做分镜：一个人进等候区看到好友留下的纸袋，要同时拍出意外和物件上的名字。",
+      "expected_behavior": "加载 plan-scene-coverage 能力卡"
+    },
+    {
+      "id": "tr02",
+      "type": "should_trigger",
+      "prompt": "我从镜头的语法想定人物打量着画面左侧的构图，头上太空，能帮我看一下吗？",
+      "expected_behavior": "加载 compose-subject 能力卡"
+    },
+    {
+      "id": "tr03",
+      "type": "should_trigger",
+      "prompt": "采访人一离开画面背景仍虚，怎么平稳让后面的钟变清楚？",
+      "expected_behavior": "加载 plan-focus-and-depth 能力卡"
+    },
+    {
+      "id": "tr04",
+      "type": "should_trigger",
+      "prompt": "两个角色要换边拍，我需要用轴线上一镜再过去，怎么排次序？",
+      "expected_behavior": "加载 cross-axis 能力卡"
+    },
+    {
+      "id": "tr05",
+      "type": "should_trigger",
+      "prompt": "已有 A/B、B/C 两组，B 在剪接后跳到画框另一边，三个人要补些什么？",
+      "expected_behavior": "加载 cover-three-person-dialogue 能力卡"
+    },
+    {
+      "id": "tr06",
+      "type": "should_trigger",
+      "prompt": "同一场一共拍了 20 分钟，最后保留两分钟，怎么算耗片比？",
+      "expected_behavior": "加载 estimate-shooting-ratio 能力卡"
+    },
+    {
+      "id": "tr07",
+      "type": "should_not_trigger",
+      "prompt": "现在打算买两台适合拍电影的摄影机，帮我比较今日售价和保修。",
+      "expected_behavior": "按其普通任务处理"
+    },
+    {
+      "id": "tr08",
+      "type": "should_not_trigger",
+      "prompt": "帮我解释 Git 怎么给指定仓库新加一个目录。",
+      "expected_behavior": "按其普通任务处理"
+    },
+    {
+      "id": "tr09",
+      "type": "should_not_trigger",
+      "prompt": "把英文句子 I moved the camera to my left 翻成中文，保持简洁。",
+      "expected_behavior": "按其普通任务处理"
+    },
+    {
+      "id": "tr10",
+      "type": "edge_case",
+      "prompt": "我想了解书里的移焦和变焦两个词的字面区别，先查术语，不用做拍摄方案。",
+      "expected_behavior": "使用全书或词汇参考"
+    },
+    {
+      "id": "tr11",
+      "type": "edge_case",
+      "prompt": "只知道画面方向似乎改变，缺定场镜，想判断有无意外越轴。",
+      "expected_behavior": "加载 check-screen-direction 能力卡"
+    },
+    {
+      "id": "tr12",
+      "type": "edge_case",
+      "prompt": "只想知道这本书是谁写的、主要讲哪几个方面。",
+      "expected_behavior": "使用全书或词汇参考"
+    },
+    {
+      "id": "tr13",
+      "type": "should_trigger",
+      "prompt": "一个摇摄只录到中间晃动，前后都切不上，怎么补起幅和落幅？",
+      "expected_behavior": "加载 plan-camera-movement 能力卡"
+    },
+    {
+      "id": "tr14",
+      "type": "should_trigger",
+      "prompt": "我只想让两条不同角度的开瓶动作在接触点衔接，应该怎么重拍？",
+      "expected_behavior": "加载 match-action-overlap 能力卡"
+    }
+  ]
+}
