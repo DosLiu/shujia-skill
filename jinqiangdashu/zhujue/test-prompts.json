@@ -1,33 +1,33 @@
 {
-  "skill": "zhuju",
+  "skill": "zhujue",
   "version": "1.0.0",
   "test_cases": [
     {
       "id": "single-001",
       "type": "should_trigger",
       "prompt": "先按同等效果的假设，拿客户120万基线和6%节省率与给定费用做价值报价说明。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 evidence-for-value-quote",
+      "expected_behavior": "选择入口 zhujue，经入口读取 evidence-for-value-quote",
       "notes": "base-M18"
     },
     {
       "id": "single-002",
       "type": "should_trigger",
       "prompt": "维修工具已经定卖点，只需要让家庭用户听懂开场第一句话，并看到承诺在下一镜实现。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 turn-selling-point-into-hook",
+      "expected_behavior": "选择入口 zhujue，经入口读取 turn-selling-point-into-hook",
       "notes": "extra-M10-2"
     },
     {
       "id": "single-003",
       "type": "should_trigger",
       "prompt": "我在当地开补衣小店，常态经营。选一个窄品类的门店引流入口，能把线上看到的人带到店里。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 local-store-first-impression",
+      "expected_behavior": "选择入口 zhujue，经入口读取 local-store-first-impression",
       "notes": "base-M22"
     },
     {
       "id": "single-004",
       "type": "should_trigger",
       "prompt": "Help me build a proof-of-work portfolio for a design job using two photos, one client-approved page and my role on each.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 portfolio-as-evidence",
+      "expected_behavior": "选择入口 zhujue，经入口读取 portfolio-as-evidence",
       "notes": "extra-M06-1"
     },
     {
@@ -41,7 +41,7 @@
       "id": "single-006",
       "type": "should_trigger",
       "prompt": "偏远小景点已经开放。手上只有陶窑和两道可展示工序，想排一条先体验再游览的短线路。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 design-one-tourism-experience",
+      "expected_behavior": "选择入口 zhujue，经入口读取 design-one-tourism-experience",
       "notes": "extra-M20-2"
     },
     {
@@ -55,21 +55,21 @@
       "id": "single-008",
       "type": "should_trigger",
       "prompt": "老粉只知道我做玩具修理。我缺一期内容，想讲小时候拆坏闹钟怎样影响了我现在的手艺，请写一期前传。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 personal-brand-prequel",
+      "expected_behavior": "选择入口 zhujue，经入口读取 personal-brand-prequel",
       "notes": "base-M04"
     },
     {
       "id": "single-009",
       "type": "should_trigger",
       "prompt": "这句地铁通勤口播太平，帮我用很硬的语气写我自己的一件小窘事，当个笑点。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 comic-contrast-rewrite",
+      "expected_behavior": "选择入口 zhujue，经入口读取 comic-contrast-rewrite",
       "notes": "base-M05"
     },
     {
       "id": "single-010",
       "type": "should_trigger",
       "prompt": "我的茶器修复个人号从零开始。帮我把要发的头三条视频按顺序规划好。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 launch-first-three-videos",
+      "expected_behavior": "选择入口 zhujue，经入口读取 launch-first-three-videos",
       "notes": "base-M02"
     },
     {
@@ -83,77 +83,77 @@
       "id": "single-012",
       "type": "should_trigger",
       "prompt": "两个行李牌版本要拍同条件实测，比较挂上去要几步。给对比镜头和实测字幕。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 comparison-product-demo",
+      "expected_behavior": "选择入口 zhujue，经入口读取 comparison-product-demo",
       "notes": "base-M12"
     },
     {
       "id": "single-013",
       "type": "should_trigger",
       "prompt": "公司要对外讲创业以来的品牌故事，把真实的个性选择和曾经的危机放在一起。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 brand-story-three-elements",
+      "expected_behavior": "选择入口 zhujue，经入口读取 brand-story-three-elements",
       "notes": "extra-M11-2"
     },
     {
       "id": "single-014",
       "type": "should_trigger",
       "prompt": "三个新客户同时找我们，预算、决策人和档期都给了，按条件帮我选接、缓、拒。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 qualify-a-client",
+      "expected_behavior": "选择入口 zhujue，经入口读取 qualify-a-client",
       "notes": "base-M17"
     },
     {
       "id": "single-015",
       "type": "should_trigger",
       "prompt": "周末举行社区体验日，帮我为这一次活动定一个传播点、放大渠道和几次触达。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 focus-amplify-repeat",
+      "expected_behavior": "选择入口 zhujue，经入口读取 focus-amplify-repeat",
       "notes": "base-M14"
     },
     {
       "id": "single-016",
       "type": "should_trigger",
       "prompt": "有明确成本基线、可比效果和试验性的改善区间，帮我把这笔客户服务费写成有数字的报价说明。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 evidence-for-value-quote",
+      "expected_behavior": "选择入口 zhujue，经入口读取 evidence-for-value-quote",
       "notes": "extra-M18-2"
     },
     {
       "id": "single-017",
       "type": "should_trigger",
       "prompt": "金枪大叔这本《主角》分哪几部分？给我解释整本书的脉络。",
-      "expected_behavior": "选择入口 zhuju",
+      "expected_behavior": "选择入口 zhujue",
       "notes": "ref-1"
     },
     {
       "id": "single-018",
       "type": "should_trigger",
       "prompt": "给县里的老商街安排文旅样板和文化合作，怎么让可信媒体在样板成熟后承接？",
-      "expected_behavior": "选择入口 zhuju，经入口读取 plan-a-regional-tourism-pilot",
+      "expected_behavior": "选择入口 zhujue，经入口读取 plan-a-regional-tourism-pilot",
       "notes": "base-M21"
     },
     {
       "id": "single-019",
       "type": "should_trigger",
       "prompt": "我想先出一张免费包装草图，客户认可后讨论正式设计。草图范围、通过标准和停止点怎么写？",
-      "expected_behavior": "选择入口 zhuju，经入口读取 bounded-free-proposal",
+      "expected_behavior": "选择入口 zhujue，经入口读取 bounded-free-proposal",
       "notes": "base-M16"
     },
     {
       "id": "single-020",
       "type": "should_trigger",
       "prompt": "附近顾客搜“木椅换坐垫”，我有真实案例。帮我挑一个搜索关键词放主页，匹配落实证据。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 match-a-brand-keyword",
+      "expected_behavior": "选择入口 zhujue，经入口读取 match-a-brand-keyword",
       "notes": "base-M08"
     },
     {
       "id": "single-021",
       "type": "should_trigger",
       "prompt": "每天记流水账很无聊。今天有个顾客临时改取货时间，这件小事怎样找出一个可以拍的选题？",
-      "expected_behavior": "选择入口 zhuju，经入口读取 everyday-story-angle",
+      "expected_behavior": "选择入口 zhujue，经入口读取 everyday-story-angle",
       "notes": "base-M01"
     },
     {
       "id": "single-022",
       "type": "should_trigger",
       "prompt": "我们的旧视频说错了商品容量，查到图纸和现货标签。请帮我起草可以审阅的勘误。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 correct-a-public-factual-error",
+      "expected_behavior": "选择入口 zhujue，经入口读取 correct-a-public-factual-error",
       "notes": "base-M24"
     },
     {
@@ -167,28 +167,28 @@
       "id": "single-024",
       "type": "should_trigger",
       "prompt": "帮这家桌面灯具公司写一段品牌故事，把行业旧问题、公司做法、返修潮和调整放进去。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 brand-story-three-elements",
+      "expected_behavior": "选择入口 zhujue，经入口读取 brand-story-three-elements",
       "notes": "base-M11"
     },
     {
       "id": "single-025",
       "type": "should_trigger",
       "prompt": "我刚注册第一个账号，零发布。请给我一个开张三条的视频顺序，不用排后面。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 launch-first-three-videos",
+      "expected_behavior": "选择入口 zhujue，经入口读取 launch-first-three-videos",
       "notes": "extra-M02-2"
     },
     {
       "id": "single-026",
       "type": "should_trigger",
       "prompt": "这段口播太长。保留原稿中的三组数字和一个未知结果，把全文压到两句并列哪些信息保留。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 compress-without-losing-the-story",
+      "expected_behavior": "选择入口 zhujue，经入口读取 compress-without-losing-the-story",
       "notes": "base-M26"
     },
     {
       "id": "single-027",
       "type": "should_trigger",
       "prompt": "我已有代表作，既想知道别人怎么认出我，也想把做事价值观和认知做成一张个人品牌三系统卡。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 brand-memory-three-systems",
+      "expected_behavior": "选择入口 zhujue，经入口读取 brand-memory-three-systems",
       "notes": "edge-M06"
     },
     {
@@ -202,7 +202,7 @@
       "id": "single-029",
       "type": "should_trigger",
       "prompt": "用《主角》原书语境解释耐心养鱼、点名式消费和主角。",
-      "expected_behavior": "选择入口 zhuju",
+      "expected_behavior": "选择入口 zhujue",
       "notes": "ref-2"
     },
     {
@@ -216,182 +216,182 @@
       "id": "single-031",
       "type": "should_trigger",
       "prompt": "我的话里有太多技师术语。五个新学员的原问法已经给你，改成客户能懂的定位和来试听的下一步。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 audience-language-fit",
+      "expected_behavior": "选择入口 zhujue，经入口读取 audience-language-fit",
       "notes": "base-M07"
     },
     {
       "id": "single-032",
       "type": "should_trigger",
       "prompt": "Estimate gross savings at the same effect level from a known ad budget, compare it with the specified consulting fee, and explain the quote.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 evidence-for-value-quote",
+      "expected_behavior": "选择入口 zhujue，经入口读取 evidence-for-value-quote",
       "notes": "extra-M18-1"
     },
     {
       "id": "single-033",
       "type": "should_trigger",
       "prompt": "准备应聘展览设计，把三套真实图稿和交付照片排成以个人贡献为证的作品集。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 portfolio-as-evidence",
+      "expected_behavior": "选择入口 zhujue，经入口读取 portfolio-as-evidence",
       "notes": "base-M06"
     },
     {
       "id": "single-034",
       "type": "should_trigger",
       "prompt": "要一张个人品牌三系统卡。我能拿得出的线索、作品和做事态度各是什么？",
-      "expected_behavior": "选择入口 zhuju，经入口读取 brand-memory-three-systems",
+      "expected_behavior": "选择入口 zhujue，经入口读取 brand-memory-three-systems",
       "notes": "base-M09"
     },
     {
       "id": "single-035",
       "type": "should_trigger",
       "prompt": "体验线路已有了。这次要策划城镇文旅的文化伙伴、样板活动和媒体接力。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 plan-a-regional-tourism-pilot",
+      "expected_behavior": "选择入口 zhujue，经入口读取 plan-a-regional-tourism-pilot",
       "notes": "edge-M20"
     },
     {
       "id": "single-036",
       "type": "should_trigger",
       "prompt": "只做 8 号发布会这一场的推广排程，预算固定。核心信息用同一句，渠道与提醒时间帮我安排。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 focus-amplify-repeat",
+      "expected_behavior": "选择入口 zhujue，经入口读取 focus-amplify-repeat",
       "notes": "extra-M14-2"
     },
     {
       "id": "single-037",
       "type": "should_trigger",
       "prompt": "我给新客户发一个案例集，想说明我实际做过的工作、已出的实物和我能公开的部分。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 portfolio-as-evidence",
+      "expected_behavior": "选择入口 zhujue，经入口读取 portfolio-as-evidence",
       "notes": "extra-M06-2"
     },
     {
       "id": "single-038",
       "type": "should_trigger",
       "prompt": "Turn a verified product selling point into a short video hook for commuters and spell out the matching demo.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 turn-selling-point-into-hook",
+      "expected_behavior": "选择入口 zhujue，经入口读取 turn-selling-point-into-hook",
       "notes": "extra-M10-1"
     },
     {
       "id": "single-039",
       "type": "should_trigger",
       "prompt": "我们的木柜比一般产品贵，客户要能检查的一条高价理由。怎么把实有工艺讲成一次可验证的体验？",
-      "expected_behavior": "选择入口 zhuju，经入口读取 substantiate-one-premium-feature",
+      "expected_behavior": "选择入口 zhujue，经入口读取 substantiate-one-premium-feature",
       "notes": "base-M25"
     },
     {
       "id": "single-040",
       "type": "should_trigger",
       "prompt": "Design a real visitor journey at our licensed historic workshop with one verifiable highlight visitors can experience early.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 design-one-tourism-experience",
+      "expected_behavior": "选择入口 zhujue，经入口读取 design-one-tourism-experience",
       "notes": "extra-M20-1"
     },
     {
       "id": "single-041",
       "type": "should_trigger",
       "prompt": "虽然我是公司创始人，这条只讲我自己第一次做实验失败后来重新试出的亲历，想写成三幕。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 personal-journey-three-acts",
+      "expected_behavior": "选择入口 zhujue，经入口读取 personal-journey-three-acts",
       "notes": "edge-M11"
     },
     {
       "id": "single-042",
       "type": "should_trigger",
       "prompt": "老账号发布第两百期了，想每个星期发三条，把同一主题连在一起并看回访。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 plan-serial-content",
+      "expected_behavior": "选择入口 zhujue，经入口读取 plan-serial-content",
       "notes": "edge-M02"
     },
     {
       "id": "single-043",
       "type": "should_trigger",
       "prompt": "上周短视频播放翻倍，回访持平，知道询盘和成交。帮我看先在哪里断了并列所需数据。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 find-a-traffic-result-gap",
+      "expected_behavior": "选择入口 zhujue，经入口读取 find-a-traffic-result-gap",
       "notes": "base-M15"
     },
     {
       "id": "single-044",
       "type": "should_trigger",
       "prompt": "店没有发布会和活动日，我想设计每天都能用的一个到店引流入口和门店展示。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 local-store-first-impression",
+      "expected_behavior": "选择入口 zhujue，经入口读取 local-store-first-impression",
       "notes": "edge-M14"
     },
     {
       "id": "single-045",
       "type": "should_trigger",
       "prompt": "我家杯子纹路是为了好拿，用户常湿手操作。请给产品视频的第一句钩子和紧跟的镜头。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 turn-selling-point-into-hook",
+      "expected_behavior": "选择入口 zhujue，经入口读取 turn-selling-point-into-hook",
       "notes": "base-M10"
     },
     {
       "id": "single-046",
       "type": "should_trigger",
       "prompt": "开场已定。我现在只需要为新旧两代布置同条件的使用演示，让观众看见操作差异。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 comparison-product-demo",
+      "expected_behavior": "选择入口 zhujue，经入口读取 comparison-product-demo",
       "notes": "edge-M10"
     },
     {
       "id": "single-047",
       "type": "should_trigger",
       "prompt": "已有三份不同的报价，先按我的人手和接单下限看哪个项目接、哪个等、哪个拒。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 qualify-a-client",
+      "expected_behavior": "选择入口 zhujue，经入口读取 qualify-a-client",
       "notes": "edge-M18"
     },
     {
       "id": "single-048",
       "type": "should_trigger",
       "prompt": "创意公司返工多，开会占用剪片时间，有个人还没有替补。做团队工作调整清单。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 creative-team-friction-check",
+      "expected_behavior": "选择入口 zhujue，经入口读取 creative-team-friction-check",
       "notes": "base-M19"
     },
     {
       "id": "single-049",
       "type": "should_trigger",
       "prompt": "这支广告要从二十秒改为十二秒。原机位和样品都能用，帮我改完整分镜顺序和秒数。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 shorten-creative-under-constraints",
+      "expected_behavior": "选择入口 zhujue，经入口读取 shorten-creative-under-constraints",
       "notes": "base-M23"
     },
     {
       "id": "single-050",
       "type": "should_trigger",
       "prompt": "Plan the first three launch videos for my new leather repair creator account. I have two genuine stories and a public promise.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 launch-first-three-videos",
+      "expected_behavior": "选择入口 zhujue，经入口读取 launch-first-three-videos",
       "notes": "extra-M02-1"
     },
     {
       "id": "single-051",
       "type": "should_trigger",
       "prompt": "老茶厂有真实的炒茶工序。帮我排一条实际可走的游客体验路线，开场就让游客体验最有意思的环节。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 design-one-tourism-experience",
+      "expected_behavior": "选择入口 zhujue，经入口读取 design-one-tourism-experience",
       "notes": "base-M20"
     },
     {
       "id": "single-052",
       "type": "should_trigger",
       "prompt": "Build a single-event launch campaign around one promise. I need channel choices and a repeat-contact schedule for the approved demo day.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 focus-amplify-repeat",
+      "expected_behavior": "选择入口 zhujue，经入口读取 focus-amplify-repeat",
       "notes": "extra-M14-1"
     },
     {
       "id": "single-053",
       "type": "should_trigger",
       "prompt": "请先查《主角》的方法。我有一个社区木工账号，既要规划首次视频，也要让以后回访有承接，给如何串联。",
-      "expected_behavior": "选择入口 zhuju",
+      "expected_behavior": "选择入口 zhujue",
       "notes": "ref-3"
     },
     {
       "id": "single-054",
       "type": "should_trigger",
       "prompt": "更新到第十期了。按我每周两条的制作能力排一个月的连载，让短内容都接得到之后的完整演示。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 plan-serial-content",
+      "expected_behavior": "选择入口 zhujue，经入口读取 plan-serial-content",
       "notes": "base-M13"
     },
     {
       "id": "single-055",
       "type": "should_trigger",
       "prompt": "只讲我从放弃二手书摊到第一次修完一本旧书这段经历，帮我分离开、启动、归来。",
-      "expected_behavior": "选择入口 zhuju，经入口读取 personal-journey-three-acts",
+      "expected_behavior": "选择入口 zhujue，经入口读取 personal-journey-three-acts",
       "notes": "base-M03"
     },
     {
       "id": "single-056",
       "type": "should_trigger",
       "prompt": "Draft an organizational brand story for our bicycle shop around a genuine tension, the chosen tradeoff, and one documented setback.",
-      "expected_behavior": "选择入口 zhuju，经入口读取 brand-story-three-elements",
+      "expected_behavior": "选择入口 zhujue，经入口读取 brand-story-three-elements",
       "notes": "extra-M11-1"
     },
     {
