@@ -1,5 +1,5 @@
 ---
-name: zhuju
+name: zhujue
 description: |
   使用金枪大叔《主角》处理个人品牌、短视频、产品表达和小团队经营。适合选真实经历、排前三条视频、写品牌故事或产品钩子、企划传播、以作品背书、解释报价、准备接单和文旅方案。遇到用户要求源书解释、选方法或串联多个任务时，按交付物检索能力卡。Use for source-guided brand, story, hook, campaign, portfolio and value quote tasks.
 metadata:
