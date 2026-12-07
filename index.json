@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "repository": "DosLiu/shujia-skill",
+  "branch": "main",
+  "updatedAt": "2026-12-07",
+  "totalBooks": 11,
+  "books": [
+    {
+      "bookId": "xuehuitiwen",
+      "title": "学会提问",
+      "fullTitle": "学会提问（原书第 11 版）",
+      "author": "[美] 尼尔·布朗 / 斯图尔特·基利",
+      "category": "thinking",
+      "domain": "思辨与决策",
+      "capabilityCount": 19,
+      "files": [
+        "xuehuitiwen/SKILL.md"
+      ],
+      "optionalFiles": [
+        "xuehuitiwen/references/cheatsheet.md"
+      ],
+      "brief": "批判性思考与论证审查：拆解论题/结论/理由，核查歧义、价值与事实假设、逻辑谬误、抽样与因果证据、统计图表及关键遗漏。",
+      "aliases": [
+        "学会提问",
+        "Asking the Right Questions",
+        "尼尔·布朗",
+        "布朗",
+        "基利"
+      ],
+      "strongTerms": [
+        "批判性思维",
+        "critical thinking",
+        "隐含假设",
+        "价值观假设",
+        "描述性假设",
+        "逻辑谬误",
+        "替代原因",
+        "相关性与因果",
+        "抽样偏差",
+        "问卷偏差",
+        "省略信息",
+        "关键遗漏",
+        "论证审查",
+        "有条件结论"
+      ],
+      "sceneTerms": [
+        "审查决策",
+        "跟风",
+        "追热点",
+        "靠不靠谱",
+        "真伪",
+        "逻辑漏洞",
+        "反驳",
+        "统计数字",
+        "研究报告",
+        "专家意见",
+        "数据可信",
+        "理性判断",
+        "拆解观点"
+      ],
+      "nonTriggers": [
+        "纯粹字面翻译",
+        "单纯百科事实查询"
+      ]
+    },
+    {
+      "bookId": "dingwei",
+      "title": "定位",
+      "fullTitle": "定位",
+      "author": "[美] 阿尔·里斯 / 杰克·特劳特",
+      "category": "product",
+      "domain": "商业与品牌定位",
+      "capabilityCount": 21,
+      "files": [
+        "dingwei/SKILL.md"
+      ],
+      "optionalFiles": [
+        "dingwei/references/cheatsheet.md"
+      ],
+      "brief": "品牌、产品、机构与职业的心智定位：诊断心智位置与认知地图、找心智空位、重排竞争参照、守领导位、品牌命名及延伸与建立信任状。",
+      "aliases": [
+        "定位",
+        "Positioning",
+        "特劳特",
+        "杰克·特劳特",
+        "里斯",
+        "阿尔·里斯"
+      ],
+      "strongTerms": [
+        "心智位置",
+        "心智空位",
+        "认知地图",
+        "竞争参照",
+        "领导品牌防守",
+        "品牌延伸",
+        "品类定位",
+        "信任状",
+        "盲测",
+        "母牌",
+        "多品牌架构",
+        "项目六问"
+      ],
+      "sceneTerms": [
+        "赛道定位",
+        "品牌定位",
+        "产品定位",
+        "职业定位",
+        "强势龙头",
+        "差异化",
+        "红海突围",
+        "品牌起名",
+        "品牌命名",
+        "品类分化",
+        "占位",
+        "切入市场"
+      ],
+      "nonTriggers": [
+        "纯文字润色",
+        "CSS 界面坐标定位",
+        "GPS 地理定位"
+      ]
+    },
+    {
+      "bookId": "guanggaorendezibai",
+      "title": "一个广告人的自白",
+      "fullTitle": "一个广告人的自白",
+      "author": "[美] 大卫·奥格威",
+      "category": "product",
+      "domain": "品牌广告与代理实务",
+      "capabilityCount": 19,
+      "files": [
+        "guanggaorendezibai/SKILL.md"
+      ],
+      "optionalFiles": [
+        "guanggaorendezibai/references/cheatsheet.md"
+      ],
+      "brief": "品牌广告创作与代理公司实务：提炼可兑现的消费者承诺、写广告标题与正文、主图排版、电视/短片分镜、品牌形象一致性、测试换稿与代理接单提案。",
+      "aliases": [
+        "一个广告人的自白",
+        "广告人的自白",
+        "Confessions of an Advertising Man",
+        "奥格威",
+        "大卫·奥格威",
+        "Ogilvy"
+      ],
+      "strongTerms": [
+        "消费者承诺",
+        "品牌形象",
+        "广告标题",
+        "主图排版",
+        "换稿",
+        "广告代理",
+        "比稿提案",
+        "公益传播",
+        "长文案",
+        "奥美"
+      ],
+      "sceneTerms": [
+        "广告文案",
+        "写标题",
+        "广告创意",
+        "买方利益",
+        "短片分镜",
+        "广告测试",
+        "客户合作",
+        "代理公司管理",
+        "团队交付",
+        "平面海报"
+      ],
+      "nonTriggers": [
+        "纯直效邮购回款核算（优先看一切从广告开始）"
+      ]
+    },
+    {
+      "bookId": "jingtoudeyufa",
+      "title": "镜头的语法",
+      "fullTitle": "镜头的语法",
+      "author": "[美] 罗伊·汤普森 / 克里斯托弗·J·鲍恩",
+      "category": "mind",
+      "domain": "影视拍摄与视觉叙事",
+      "capabilityCount": 25,
+      "files": [
+        "jingtoudeyufa/SKILL.md"
+      ],
+      "optionalFiles": [
+        "jingtoudeyufa/references/cheatsheet.md"
+      ],
+      "brief": "影视与视频视觉叙事设计：把剧本拆成分镜与可剪覆盖，选景别、构图、机位、焦距、眼线与运镜，守 180° 轴线、正反打与现场连续性及纪录采访规划。",
+      "aliases": [
+        "镜头的语法",
+        "Grammar of the Shot",
+        "汤普森",
+        "鲍恩"
+      ],
+      "strongTerms": [
+        "景别",
+        "180度轴线",
+        "跳轴",
+        "正反打",
+        "银幕方向",
+        "可剪覆盖",
+        "视线空间",
+        "头顶留白",
+        "安全区",
+        "运镜",
+        "机位",
+        "焦距",
+        "景深",
+        "过肩镜头",
+        "打板"
+      ],
+      "sceneTerms": [
+        "分镜",
+        "拍视频",
+        "拍摄脚本",
+        "镜头语言",
+        "构图",
+        "人物采访拍摄",
+        "产品演示拍摄",
+        "视觉叙事",
+        "机位设计",
+        "剪辑衔接",
+        "画面连续性"
+      ],
+      "nonTriggers": [
+        "单纯器材参数对比或购买推荐",
+        "单纯查影人百科"
+      ]
+    },
+    {
+      "bookId": "jieshi",
+      "title": "借势",
+      "fullTitle": "借势",
+      "author": "金枪大叔",
+      "category": "product",
+      "domain": "小品牌借力与起盘",
+      "capabilityCount": 38,
+      "files": [
+        "jinqiangdashu/jieshi/SKILL.md"
+      ],
+      "optionalFiles": [
+        "jinqiangdashu/jieshi/references/cheatsheet.md"
+      ],
+      "brief": "小品牌与低预算团队以弱胜强实操：定价格锚点、选卖点与命名、写顺口口语广告语、找真实外部借力点、打局部第一胜、广告记忆检查、短视频单变量试错与接单筛选。",
+      "aliases": [
+        "借势",
+        "金枪大叔"
+      ],
+      "strongTerms": [
+        "以弱胜强",
+        "价格锚点",
+        "局部市场",
+        "第一胜",
+        "外部借力",
+        "记忆检查",
+        "单变量试错",
+        "顺口广告语",
+        "口语广告语",
+        "社区小店",
+        "品牌阶段诊断"
+      ],
+      "sceneTerms": [
+        "预算不多",
+        "低预算传播",
+        "小品牌起盘",
+        "新品牌冷启动",
+        "广告语",
+        "产品取名",
+        "借力打力",
+        "小餐饮",
+        "破圈",
+        "怀旧营销",
+        "短视频试错",
+        "接单条件"
+      ],
+      "nonTriggers": [
+        "纯大企业全球架构治理"
+      ]
+    },
+    {
+      "bookId": "zhujue",
+      "title": "主角",
+      "fullTitle": "主角",
+      "author": "金枪大叔",
+      "category": "mind",
+      "domain": "个人品牌与短视频表达",
+      "capabilityCount": 26,
+      "files": [
+        "jinqiangdashu/zhujue/SKILL.md"
+      ],
+      "optionalFiles": [
+        "jinqiangdashu/zhujue/references/cheatsheet.md"
+      ],
+      "brief": "个人品牌、短视频内容与小团队经营：挖掘真实经历与缺点、排新号前三条视频、写英雄之旅与反差口播钩子、建品牌三系统、用作品集背书、做有边界免费试样与价值报价。",
+      "aliases": [
+        "主角",
+        "金枪大叔"
+      ],
+      "strongTerms": [
+        "个人品牌",
+        "前三条视频",
+        "品牌三系统",
+        "英雄之旅",
+        "角色反差",
+        "开场钩子",
+        "产品钩子",
+        "口播压缩",
+        "作品集背书",
+        "免费试样",
+        "指名选择",
+        "价值报价",
+        "个人品牌前传"
+      ],
+      "sceneTerms": [
+        "起号",
+        "个人IP",
+        "短视频选题",
+        "口播脚本",
+        "讲创业故事",
+        "自嘲",
+        "怎么报价",
+        "专业服务接单",
+        "小店引流",
+        "文旅传播",
+        "提高客单价",
+        "变现"
+      ],
+      "nonTriggers": [
+        "纯数据爬虫或平台算法破解"
+      ]
+    },
+    {
+      "bookId": "qianyishi",
+      "title": "潜意识",
+      "fullTitle": "潜意识：让你成为你想成为的人",
+      "author": "[美] 约瑟夫·墨菲",
+      "category": "mind",
+      "domain": "自我观察与习惯练习",
+      "capabilityCount": 16,
+      "files": [
+        "qianyishi/SKILL.md"
+      ],
+      "optionalFiles": [
+        "qianyishi/references/cheatsheet.md"
+      ],
+      "brief": "日常自我观察与心理排练练习：筛查负面暗示与绝对化大前提、改写可执行短句、做带结束点的头脑电影、难题暂放孵化、克服普通怯场、习惯替代、感恩与宽恕复盘。",
+      "aliases": [
+        "潜意识",
+        "The Power of Your Subconscious Mind",
+        "约瑟夫·墨菲",
+        "墨菲"
+      ],
+      "strongTerms": [
+        "负面暗示",
+        "暗示筛查",
+        "头脑电影",
+        "替代法则",
+        "习惯替代",
+        "难题孵化",
+        "暂放难题",
+        "绝对化大前提",
+        "心理排练",
+        "自我提示"
+      ],
+      "sceneTerms": [
+        "怯场",
+        "上台紧张",
+        "总预演失败",
+        "自我否定",
+        "自责",
+        "拖延",
+        "戒掉坏习惯",
+        "刷手机停不下来",
+        "焦虑失眠",
+        "金钱观",
+        "感恩练习",
+        "放下怨恨"
+      ],
+      "nonTriggers": [
+        "临床疾病诊疗或用药建议",
+        "具体金融投资收益预测"
+      ]
+    },
+    {
+      "bookId": "qianyishizhimen",
+      "title": "潜意识之门",
+      "fullTitle": "潜意识之门：生生不息催眠圣经",
+      "author": "[美] 斯蒂芬·吉利根",
+      "category": "mind",
+      "domain": "创造性状态与身心转化",
+      "capabilityCount": 22,
+      "files": [
+        "qianyishizhimen/SKILL.md"
+      ],
+      "optionalFiles": [
+        "qianyishizhimen/references/cheatsheet.md"
+      ],
+      "brief": "生生不息创造性状态与内在冲突转化：建立中正与正向意图、用 COSMIC/场域与三种原型资源稳住状态、借关系咒语、两极和解、四方钻石与资源委员会松动僵化反应。",
+      "aliases": [
+        "潜意识之门",
+        "生生不息催眠圣经",
+        "Generative Trance",
+        "斯蒂芬·吉利根",
+        "吉利根"
+      ],
+      "strongTerms": [
+        "生生不息",
+        "中正",
+        "COSMIC",
+        "原型资源",
+        "关系咒语",
+        "两极和解",
+        "四方钻石",
+        "资源委员会",
+        "神经肌肉锁结",
+        "第二层皮肤",
+        "创造性接纳",
+        "正向意图",
+        "创造性场域"
+      ],
+      "sceneTerms": [
+        "内在拉扯",
+        "两难内耗",
+        "身体紧绷",
+        "僵住",
+        "情绪卡住",
+        "自我批判",
+        "深度反思",
+        "打开新视角",
+        "恢复平静",
+        "创意枯竭"
+      ],
+      "nonTriggers": [
+        "临床精神诊疗",
+        "记忆真伪核证",
+        "未经同意操纵他人"
+      ]
+    },
+    {
+      "bookId": "yinbaodian",
+      "title": "引爆点",
+      "fullTitle": "引爆点（第五版）",
+      "author": "[加] 马尔科姆·格拉德威尔",
+      "category": "product",
+      "domain": "传播扩散与口碑引爆",
+      "capabilityCount": 17,
+      "files": [
+        "yinbaodian/SKILL.md"
+      ],
+      "optionalFiles": [
+        "yinbaodian/references/cheatsheet.md"
+      ],
+      "brief": "口碑与行为扩散诊断及小试：用个别人物（联络员/内行/推销员）、附着力测试、环境威力与 150 法则，拆解扩散转折、首次采用与留存落差、跨圈采纳及渠道疲劳。",
+      "aliases": [
+        "引爆点",
+        "The Tipping Point",
+        "格拉德威尔",
+        "马尔科姆·格拉德威尔"
+      ],
+      "strongTerms": [
+        "引爆点",
+        "传播三法则",
+        "个别人物法则",
+        "联络员",
+        "内行",
+        "推销员",
+        "附着力因素",
+        "环境威力",
+        "150法则",
+        "邓巴数",
+        "跨圈扩散",
+        "渠道疲劳",
+        "破窗效应"
+      ],
+      "sceneTerms": [
+        "口碑传播",
+        "病毒式扩散",
+        "曝光高留存低",
+        "拉新后不复购",
+        "裂变推不动",
+        "冷启动扩散",
+        "种子用户",
+        "社群规模",
+        "小组协作上限",
+        "信息记不住"
+      ],
+      "nonTriggers": [
+        "单篇广告标题写作（优先看广告人的自白或一切从广告开始）"
+      ]
+    },
+    {
+      "bookId": "yingxiangli",
+      "title": "影响力",
+      "fullTitle": "影响力（全新升级版）",
+      "author": "[美] 罗伯特·西奥迪尼",
+      "category": "mind",
+      "domain": "说服沟通与防操控核查",
+      "capabilityCount": 27,
+      "files": [
+        "yingxiangli/SKILL.md"
+      ],
+      "optionalFiles": [
+        "yingxiangli/references/cheatsheet.md"
+      ],
+      "brief": "七大说服原则与独立选择防线：运用互惠、喜好、社会认同、权威、稀缺、承诺与一致及联盟设计可核实沟通，同时识破登门槛、抛低球、拒绝-后撤、虚假排队与高价锚定。",
+      "aliases": [
+        "影响力",
+        "Influence",
+        "西奥迪尼",
+        "罗伯特·西奥迪尼",
+        "Cialdini"
+      ],
+      "strongTerms": [
+        "互惠原则",
+        "社会认同",
+        "稀缺原则",
+        "承诺与一致",
+        "联盟原则",
+        "登门槛",
+        "抛低球",
+        "拒绝-后撤",
+        "知觉对比",
+        "光环效应",
+        "多元无知",
+        "圈内偏袒",
+        "说服七原则"
+      ],
+      "sceneTerms": [
+        "说服别人",
+        "推动合作",
+        "嘴上答应不行动",
+        "跨部门协作",
+        "限时优惠",
+        "免费赠品套路",
+        "防骗核查",
+        "销售施压",
+        "完整报价比较",
+        "评价真实性",
+        "权威背书",
+        "拒绝别人"
+      ],
+      "nonTriggers": [
+        "单纯排版翻译"
+      ]
+    },
+    {
+      "bookId": "yiqiecongguanggaokaishi",
+      "title": "一切从广告开始",
+      "fullTitle": "一切从广告开始",
+      "author": "[美] 克劳德·霍普金斯",
+      "category": "product",
+      "domain": "直效广告与销售验证",
+      "capabilityCount": 19,
+      "files": [
+        "yiqiecongguanggaokaishi/SKILL.md"
+      ],
+      "optionalFiles": [
+        "yiqiecongguanggaokaishi/references/cheatsheet.md"
+      ],
+      "brief": "霍普金斯直效广告与可核算增长：查购买障碍写具体证据卖点、同正文对比标题、设计试用兑付与经销补货、留来源标记分开核算回应/新客/净贡献/回款，保留基线小试放量。",
+      "aliases": [
+        "一切从广告开始",
+        "科学的广告",
+        "Scientific Advertising",
+        "My Life in Advertising",
+        "霍普金斯",
+        "克劳德·霍普金斯",
+        "Hopkins"
+      ],
+      "strongTerms": [
+        "直效广告",
+        "同正文对比标题",
+        "回应成本",
+        "付费新客成本",
+        "净销售贡献",
+        "回款核算",
+        "试用兑付",
+        "兑换券",
+        "门店转移",
+        "保留基线",
+        "改款试吃",
+        "跟进信",
+        "来源标记",
+        "购买障碍"
+      ],
+      "sceneTerms": [
+        "广告投产比",
+        "ROI核算",
+        "小范围试投",
+        "放量测试",
+        "派样试吃",
+        "线下铺货",
+        "门店补货",
+        "促销没增量",
+        "获客成本",
+        "销售信",
+        "AB测试标题",
+        "转化复购"
+      ],
+      "nonTriggers": [
+        "纯品牌公益形象片或代理团队治理（优先看一个广告人的自白）"
+      ]
+    }
+  ]
+}
