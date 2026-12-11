@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-11",
-  "totalBooks": 13,
+  "totalBooks": 14,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -619,6 +619,7 @@
       "brief": "从信息树、正规型和零和矩阵求保障，再用联盟价值、占优和稳定集分析表决、市场和议价。",
       "aliases": [
         "博弈论与经济行为",
+        "博弈论",
         "Theory of Games and Economic Behavior",
         "冯·诺伊曼",
         "摩根斯顿",
@@ -704,6 +705,52 @@
         "纯粹事实查找或逐字翻译",
         "按《学会提问》审查论证谬误",
         "按《定位》处理品牌心智位置"
+      ]
+    },
+    {
+      "bookId": "wodefendou",
+      "title": "我的奋斗",
+      "fullTitle": "我的奋斗（历史批判研读）",
+      "author": "历史批判研读 · Ralph Manheim 英译本底本",
+      "category": "thinking",
+      "domain": "历史批判研读与史料校勘",
+      "capabilityCount": 7,
+      "files": [
+        "wodefendou/SKILL.md"
+      ],
+      "optionalFiles": [
+        "wodefendou/references/cheatsheet.md"
+      ],
+      "brief": "以历史研读、史料校勘、因果核查与媒体识读拆解《我的奋斗》及同类历史材料的来源出处、版本异文、制度权利链、宣传闭环与自报成效边界。",
+      "aliases": [
+        "我的奋斗",
+        "我的奋斗（历史批判研读）",
+        "Mein Kampf",
+        "Ralph Manheim"
+      ],
+      "strongTerms": [
+        "史料校勘",
+        "后版异文",
+        "宣传识读",
+        "单一归因",
+        "制度权利链",
+        "自卫叙述",
+        "成效证据边界",
+        "证据研读笔记"
+      ],
+      "sceneTerms": [
+        "历史材料核查",
+        "核对来源与版本",
+        "拆解宣传闭环",
+        "核查报刊转载独立性",
+        "制度条文权利与问责",
+        "扩张正当化前提",
+        "区分到场人数与长期支持"
+      ],
+      "nonTriggers": [
+        "纯字面翻译",
+        "一般商业说服",
+        "撰写或实施仇恨宣传、极端招募或暴力动员"
       ]
     }
   ]
