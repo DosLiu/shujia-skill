@@ -1,0 +1,54 @@
+{
+  "skill": "boyilun",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "两个对手同时行动，给你零和矩阵，找混合概率和值。",
+      "expected_behavior": "路由到 solve-zero-sum-matrix，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "三个成员要改利润分配，帮我找能付得起这项新分配的反叛联盟。",
+      "expected_behavior": "路由到 test-domination，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "四人委员会有票权，给出最小获胜联盟，看看能不能用同一套权重解释。",
+      "expected_behavior": "路由到 analyze-voting，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "给两种付款最小单位，计算一个卖方两个买方的分配是否会变。",
+      "expected_behavior": "路由到 compare-payment-grids，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r05",
+      "type": "should_not_trigger",
+      "prompt": "把这句『不要跟我博弈了』改得礼貌些，我只想润色原话。",
+      "expected_behavior": "路由到 none，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r06",
+      "type": "should_not_trigger",
+      "prompt": "我在两种字号中选一个做海报，帮我把标题往右移。",
+      "expected_behavior": "路由到 none，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r07",
+      "type": "edge_case",
+      "prompt": "两个互不合作的玩家都有独立收益，请用纳什均衡列出双矩阵博弈的均衡策略。",
+      "expected_behavior": "路由到 out-of-scope，按题目判断是否可进入执行。"
+    },
+    {
+      "id": "r08",
+      "type": "edge_case",
+      "prompt": "只有一句『供应商希望价高，我希望价低』，帮我给双方价格上下界。",
+      "expected_behavior": "路由到 evaluate-bilateral-trade，按题目判断是否可进入执行。"
+    }
+  ]
+}

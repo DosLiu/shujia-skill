@@ -1,0 +1,1109 @@
+{
+  "schema_version": 1,
+  "suite_id": "boyilun-v1",
+  "target": "boyilun",
+  "split_seed": 4829,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "两个对手同时行动，给你零和矩阵，找混合概率和值。",
+      "expected": "should_trigger",
+      "expected_route": "solve-zero-sum-matrix",
+      "runs": 1
+    },
+    {
+      "case_id": "r02",
+      "prompt": "三个成员要改利润分配，帮我找能付得起这项新分配的反叛联盟。",
+      "expected": "should_trigger",
+      "expected_route": "test-domination",
+      "runs": 1
+    },
+    {
+      "case_id": "r03",
+      "prompt": "四人委员会有票权，给出最小获胜联盟，看看能不能用同一套权重解释。",
+      "expected": "should_trigger",
+      "expected_route": "analyze-voting",
+      "runs": 1
+    },
+    {
+      "case_id": "r04",
+      "prompt": "给两种付款最小单位，计算一个卖方两个买方的分配是否会变。",
+      "expected": "should_trigger",
+      "expected_route": "compare-payment-grids",
+      "runs": 1
+    },
+    {
+      "case_id": "r05",
+      "prompt": "把这句『不要跟我博弈了』改得礼貌些，我只想润色原话。",
+      "expected": "should_not_trigger",
+      "expected_route": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "r06",
+      "prompt": "我在两种字号中选一个做海报，帮我把标题往右移。",
+      "expected": "should_not_trigger",
+      "expected_route": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "r07",
+      "prompt": "两个互不合作的玩家都有独立收益，请用纳什均衡列出双矩阵博弈的均衡策略。",
+      "expected": "edge_case",
+      "expected_route": "out-of-scope",
+      "runs": 1
+    },
+    {
+      "case_id": "r08",
+      "prompt": "只有一句『供应商希望价高，我希望价低』，帮我给双方价格上下界。",
+      "expected": "edge_case",
+      "expected_route": "evaluate-bilateral-trade",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o33",
+      "prompt": "卖方有 2 件同质品，保留 k 件的价值 u=[0,4,7]；买方获得 k 件的价值 b=[0,8,11]。原来买方无货无收益，可支付。求最优交易量 best_t、最大合计 W 和该量下总付款区间 payment。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-bilateral-trade",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.best_t",
+          "expected": [
+            1
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.W",
+          "expected": 12
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.payment",
+          "expected": [
+            3,
+            8
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o37",
+      "prompt": "论域是 A、B、C、D。完整占优边为 A→B、B→C、C→D，箭头指向被占优者。求稳定集 selected 和剥除 rounds，各按排序；每轮用当轮选择集表示。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-finite-domination",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.selected",
+          "expected": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.rounds",
+          "expected": [
+            [
+              "A"
+            ],
+            [
+              "C"
+            ]
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23",
+      "prompt": "三人规范化零和，个人保障都是 -1，任一二人联盟保障 1，全体为 0。给全对称的有限稳定集 symmetric_points（元组按字典序），再判断 A 固定收益 0.4 的整个可行截面 slice_04_is_solution。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-three-player-zero-sum",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.symmetric_points",
+          "expected": [
+            [
+              -1,
+              0.5,
+              0.5
+            ],
+            [
+              0.5,
+              -1,
+              0.5
+            ],
+            [
+              0.5,
+              0.5,
+              -1
+            ]
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.slice_04_is_solution",
+          "expected": true
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24",
+      "prompt": "三人规范化零和博弈，个人 -1、任一二人联盟 1、全体 0。A 固定收益 1/2 的整个可行截面也算稳定集吗？给 half_slice_is_solution 和反例或边界理由。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-three-player-zero-sum",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.half_slice_is_solution",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o31",
+      "prompt": "两个真实玩家有四个行动组合，真实收益为 (4,-1)、(0,9)、(0,6)、(2,0)，不含机会。按零和扩展的账本，输出虚构者各局收益 fictional 和连续可转移假设下真实人合计上界 grand_value。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "model-variable-sum",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.fictional",
+          "expected": [
+            -3,
+            -9,
+            -6,
+            -2
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.grand_value",
+          "expected": 9
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26",
+      "prompt": "有人要按 123 和 456 拆一张联盟表。已知 v({1})=-1、v({4})=-1，但 v({1,4})=-1。只用这一例能否否定该拆分？给 split 与见证 coalition。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "analyze-decomposition",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.split",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.coalition",
+          "expected": [
+            1,
+            4
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o40",
+      "prompt": "两买家对单件的估值均为 w=4，卖方退出值零，三人分配以非负整数支付。已经算出总计≤4 的稳定集。把域改为总计必须等于 4，这两个域可不重算而宣称稳定集一样吗？给 equivalent_assumption 和理由。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "compare-payment-grids",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.equivalent_assumption",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19",
+      "prompt": "三人单人保障均为 -1，两人联盟值均为 1，全体值 0。检验新分配 (0.5,0.5,-1) 能否占优旧分配 (0,0,0)。输出 dominates 与 witness，玩家按 A、B、C 记。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "test-domination",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.dominates",
+          "expected": true
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.witness",
+          "expected": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o38",
+      "prompt": "论域恰为 A、B、C，完整占优边 A→B、B→C、C→A。要求解的内部无占优，外部被解中成员占优。给 stable_sets_count 和理由。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-finite-domination",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.stable_sets_count",
+          "expected": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01",
+      "prompt": "一家书店单独订货，客流概率由去年同期数据给出；隔壁两家店则各自能随时改价来抢客。分别判断两题的模型，给出 cases 数组，标签使用 risk 或 strategic。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "classify-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.cases",
+          "expected": [
+            "risk",
+            "strategic"
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12",
+      "prompt": "甲为行方矩阵 [[2,2],[2,2]]，乙为列方零和对手。有人把四个格子代入内点公式后除零。按行列从 1 开始，给所有鞍点 saddles 与博弈值 value。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-zero-sum-matrix",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.saddles",
+          "expected": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.value",
+          "expected": 2
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o27",
+      "prompt": "胜负规则是四人权重依 A、B、C、D 为 [2,1,1,1] 的严格过半。给 minimal_winners、是否同质 homogeneous，以及最小胜盟支付方程的 qA 和 qB。联盟各以升序字母串表示，按字典序。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "analyze-voting",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.minimal_winners",
+          "expected": [
+            "AB",
+            "AC",
+            "AD",
+            "BCD"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.homogeneous",
+          "expected": true
+        },
+        {
+          "kind": "json_number",
+          "value": "$.qA",
+          "expected": 2.6666666666666665,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.qB",
+          "expected": 1.3333333333333333,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o39",
+      "prompt": "第 67 节的三人模型，两个买方对单件估值都是 w=4，卖方退出值0，域为非负整数分配且总计≤4。比较第三人允许任意整数或只允许偶数时，在卖方收益固定 1 的稳定集切片。给 equal_step 和 coarse_third，每项用 [卖,买一,买二]，按字典序。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "compare-payment-grids",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.equal_step",
+          "expected": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.coarse_third",
+          "expected": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              3,
+              0
+            ]
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25",
+      "prompt": "A=123 和 B=456。对任一 S 定义 v(S)=g(|S∩A|)+g(|S∩B|)，其中 g(0)=0、g(1)=-1、g(2)=1、g(3)=0。用原书 E 预算的正常范围、总余量零，给可分 split 及 A 余量的正常相容区间 normal_A_excess。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "analyze-decomposition",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.split",
+          "expected": true
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.normal_A_excess",
+          "expected": [
+            -1.5,
+            1.5
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o28",
+      "prompt": "四人每人一票，严格大于一半才获胜，平票为输。按本书简单博弈定义，判断四人规则是否合格，给 book_simple，另给一对均失败的互补见证。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "analyze-voting",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.book_simple",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o29",
+      "prompt": "考察四人同质加权多数 [1,1,1,2]，第 4 人为主要参与者，采用书中规范化值。给对称有限解个数 point_count、第 4 人最高收益 chief_max，与固定其收益的截面上界 slice_upper_included 是否含端点。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-chief-player-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.point_count",
+          "expected": 4
+        },
+        {
+          "kind": "json_number",
+          "value": "$.chief_max",
+          "expected": 1.6666666666666667,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.slice_upper_included",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02",
+      "prompt": "一组收益是交期天数，另一组是吨数。两家公司不能用款项或货物补偿，却有人把两列相加后给联盟分钱。用 can_add 布尔值判断，并给 reason。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "classify-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_add",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08",
+      "prompt": "纯计划给了起点 h0 的行动，漏写同一玩家后来可辨识的 h1。依此计划恰好不走 h1。判断这个计划能否当完整纯策略，给 complete 和还要补的内容。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "build-normal-form",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.complete",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o34",
+      "prompt": "卖方有 2 件，保留 k 件的价值 [0,4,11]；买方获得 k 件的价值 [0,5,13]。只看从 0 件变 1 件会说不成交。枚举总值，给 best_t、W 和是否已具备边际递减保证 decreasing_marginals。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-bilateral-trade",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.best_t",
+          "expected": [
+            2
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.W",
+          "expected": 13
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decreasing_marginals",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20",
+      "prompt": "三人单人保障均 -1，两人联盟值 1，总值 0。新分配 (0.5,0,-0.5)，旧分配 (0,0,0)。朋友说 AB 的总值足够。给 dominates，表示新方案是否通过任何联盟占优，附理由。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "test-domination",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.dominates",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06",
+      "prompt": "裁判能看到高低两类牌，玩家行动时可选 [接、退]。规则只告诉你有一条发给玩家的私信，没说内容，也没说发送规则。能否确定两个历史属于同一信息集？给 identifiable 和所缺字段。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "model-information",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.identifiable",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o35",
+      "prompt": "一卖家有 2 件，保留 k 件的价值 [0,3,5]；买方 B 的估值 [0,7,10]、C 的估值 [0,6,8]。先算只和 B、只和 C、三人共同的最大合计，给 vSB、vSC、vSBC、最优数量 pair_t_r。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-market-coalitions",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.vSB",
+          "expected": 10
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.vSC",
+          "expected": 9
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.vSBC",
+          "expected": 13
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.pair_t_r",
+          "expected": [
+            1,
+            1
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o36",
+      "prompt": "同一类货物的三人市场里每个人都能随时成为买家或卖家，还允许卖家之间内部调拨。能否直接套用 §64 按固定买卖双方划分并令同侧联盟平坦的公式？给 fixed_roles_model_applies，并说明该如何调整输入。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-market-coalitions",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.fixed_roles_model_applies",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04",
+      "prompt": "同一个决策者明确说自己讨厌等待开奖。两种彩票终局金额及概率相同，一种立即开，一种明天开。按只包含最终金额的结果空间，能否合成一个共同概率等价？给 amount_only_valid 和理由。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "calibrate-utility",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.amount_only_valid",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17",
+      "prompt": "N=ABC，空集0，A、B、C 分别 1、2、0，AB、AC、BC 分别 4、1、2，ABC 为7。核验超可加 superadditive、补集等式 constant_sum_like，将单人归零后求 AB 和 N 的值 zero_AB、zero_N。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "check-coalition-table",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.superadditive",
+          "expected": true
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.constant_sum_like",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.zero_AB",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.zero_N",
+          "expected": 4
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05",
+      "prompt": "甲轮到行动时，h1 和 h2 都只看到提示 S，菜单位均为 A、B。h3 仍看到 S，但可见菜单只有 B。历史的真实标签仅裁判可见。输出分组 groups，每组按 h 编号排序，组按首项排序。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "model-information",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.groups",
+          "expected": [
+            [
+              "h1",
+              "h2"
+            ],
+            [
+              "h3"
+            ]
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o30",
+      "prompt": "五人权重全是 1，严格多数。有人选最后一人为主要参与者，直接套用 [1,…,1,n-2] 的第 55 节公式。给 special_family_applies 并说明该套法是否成立。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-chief-player-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.special_family_applies",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09",
+      "prompt": "零和完全可见树，行方根节点选 L 或 R。L 是列方二选一，行收益 6 或 2。R 是机会节点，以 1/4 到收益 8，以 3/4 到收益 4。给 branch_values、chosen 和 value。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-sequential-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.branch_values",
+          "expected": [
+            2,
+            5
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.chosen",
+          "expected": "R"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.value",
+          "expected": 5
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15",
+      "prompt": "A、B 能共同抽取一个联合策略。这种联合策略只有 J1、J2 两种，面对补集 C 的 K1、K2，它们得到的总收益矩阵为 [[4,0],[0,2]]，均按可转移的同一单位。求 vAB 和 J1 的概率 joint_J1。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "value-coalitions",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.vAB",
+          "expected": 1.3333333333333333,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.joint_J1",
+          "expected": 0.3333333333333333,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o32",
+      "prompt": "真实 AB，v(A)=1、v(B)=1、v(AB)=5。分析者说虚构参与者无可选动作，所以正式扩展博弈里必然是哑玩家、又可资助 A 退出原交易。用 dummy 和 can_be_in_real_witness 两个布尔值判定。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "model-variable-sum",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.dummy",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.can_be_in_real_witness",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11",
+      "prompt": "甲为行方，收益矩阵 [[3,-1],[0,2]]，乙最小化甲的收益。求 value、row_top_prob、col_left_prob、lower、upper 与是否存在纯鞍点 has_saddle。可用小数。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-zero-sum-matrix",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.value",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.row_top_prob",
+          "expected": 0.3333333333333333,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.col_left_prob",
+          "expected": 0.5,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.lower",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.upper",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.has_saddle",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21",
+      "prompt": "域只包含 a=(.5,.5,-1)、b=(.5,-1,.5)、c=(-1,.5,.5)、d=(0,0,0)，单人保障-1、两人联盟值1、全体值0。候选 V={a,b,c}。给 stable、domain_size、internal_conflicts 以及 d 的占优见证。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "verify-stable-set",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.stable",
+          "expected": true
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.domain_size",
+          "expected": 4
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.internal_conflicts",
+          "expected": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16",
+      "prompt": "A 只能单方面决定自己的行动，B 拒绝透露策略并且双方不能磋商，外界却把 A、B 当作能选任意联合分布的人。按描述能否直接算该联合保障？给 joint_control_supported 与原因。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "value-coalitions",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.joint_control_supported",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18",
+      "prompt": "沿用三人同单位值表 A=1、B=2、C=0、AB=2、AC=1、BC=2、ABC=7、空集0，团队声称这可直接作超可加特征函数。给 superadditive 与一个违反的不交联盟对 witness。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "check-coalition-table",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.superadditive",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.witness",
+          "expected": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10",
+      "prompt": "甲先私下选左或右，乙只看到轮到自己，不能区分分支。有人在两条分支分别帮乙挑收益最优动作再倒推。用 valid_backward_induction 回答这个倒推是否有效，并给出应修正的步骤。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "solve-sequential-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.valid_backward_induction",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22",
+      "prompt": "有人审计一个有限网格，确认候选集合在网格内没有内部冲突且覆盖全部网格外点，于是声称已覆盖连续可行单纯形。这个证明充分吗？给 continuous_proof_sufficient 并说明还缺什么。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "verify-stable-set",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.continuous_proof_sufficient",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13",
+      "prompt": "看到信号 s 后，对手动作 X 以 0.7 出现，Y 以 0.3 出现。我选 A 在 X、Y 下收益 3、-1，B 则为 0、4。求 best、两个 conditional_values，以及现在各选一半的收益 old_value。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-best-response",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.best",
+          "expected": "A"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.conditional_values",
+          "expected": [
+            1.8,
+            1.2
+          ]
+        },
+        {
+          "kind": "json_number",
+          "value": "$.old_value",
+          "expected": 1.5,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07",
+      "prompt": "甲乙选项各两种，双方都看不到机会状态。状态 H 以 1/3 到来，甲收益表 [[6,0],[3,9]]；状态 L 收益表 [[0,3],[6,0]]。固定相同行列次序，写甲的正规型 matrix 和所用权重。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "build-normal-form",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.matrix",
+          "expected": [
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14",
+      "prompt": "对手全局一半选 X，我只在看到信号 s 后才行动。没有给动作和信号之间的关系。能否唯一判断看见 s 后的最优动作？给 identified 和最关键的输入缺口。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "evaluate-best-response",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.identified",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03",
+      "prompt": "确定收 0 和 100 分别设效用 0 和 1。某人说确定收 30，与 25% 得 100、75% 得 0 刚好一样。再比较 50% 得 30 或 100 的彩票。求 u30 和 lottery_utility，可加 assumptions。 用一个 JSON 对象返回上述字段，可附简明中文理由或核查过程。",
+      "expected_route": "calibrate-utility",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.u30",
+          "expected": 0.25,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.lottery_utility",
+          "expected": 0.625,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "v01",
+      "prompt": "完美信息零和树。根由行方选 L/R；L 是列方在 -1、3 中选择，R 是机会等概率落在 0、6。按 L、R 顺序用 JSON 数组给 branch_values，并给 chosen、value。 用一个 JSON 对象返回上述字段，可附简明理由。",
+      "expected_route": "solve-sequential-game",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.branch_values",
+          "expected": [
+            -1,
+            3
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.chosen",
+          "expected": "R"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.value",
+          "expected": 3
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "purpose": "初测诊断后的新题，给出明确的格式和保障口径。"
+    },
+    {
+      "case_id": "v02",
+      "prompt": "观察信号后，对手 X、Y 各以 0.75、0.25 出现。A 的两个收益是 4、0，B 的是 0、8。用 JSON 数组给 conditional_values，按 A、B 顺序；给 best，以及原来各一半政策的 old_value。 用一个 JSON 对象返回上述字段，可附简明理由。",
+      "expected_route": "evaluate-best-response",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.conditional_values",
+          "expected": [
+            3,
+            2
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.best",
+          "expected": "A"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.old_value",
+          "expected": 2.5,
+          "abs_tol": 1e-05
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "purpose": "初测诊断后的新题，给出明确的格式和保障口径。"
+    },
+    {
+      "case_id": "v03",
+      "prompt": "行方收益矩阵 [[2,-2],[-1,4]]，列方最小化。输出 value、行选第一项的 row_top_prob、列选第一项的 col_left_prob、行混合面对所有纯列的 mixed_lower、列混合面对所有纯行的 mixed_upper。另给只用纯策略的 pure_lower、pure_upper。 用一个 JSON 对象返回上述字段，可附简明理由。",
+      "expected_route": "solve-zero-sum-matrix",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.value",
+          "expected": 0.6666666666666666,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.row_top_prob",
+          "expected": 0.5555555555555556,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.col_left_prob",
+          "expected": 0.6666666666666666,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mixed_lower",
+          "expected": 0.6666666666666666,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mixed_upper",
+          "expected": 0.6666666666666666,
+          "abs_tol": 1e-05
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.pure_lower",
+          "expected": -1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.pure_upper",
+          "expected": 2
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ],
+      "purpose": "初测诊断后的新题，给出明确的格式和保障口径。"
+    }
+  ]
+}
