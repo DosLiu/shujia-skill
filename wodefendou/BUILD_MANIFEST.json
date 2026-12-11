@@ -1,0 +1,37 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\audit-causal-claims.md": "4068f9b21ba8ece1b13d30ef4983a7139a436c19b93996ddc885aa33837212af",
+    "references\\capabilities\\audit-claims-of-defense.md": "8b755f73cc73a7f5db302c08a46cb61fcc51c0d30c07564b8eb1b39038cfe095",
+    "references\\capabilities\\audit-success-evidence.md": "a296ee24ee42190ac572be42ebb26cc886b452595fb25d0fdf8e59461056309a",
+    "references\\capabilities\\evidence-reading-notes.md": "1adc1a1378fce5326afff64ed8c3deb2012b87efc6d5351f7941615a4ca2c4f7",
+    "references\\capabilities\\read-propaganda-critically.md": "64167ef5d0ebdf68b5779ba9af620b090b159c84ff1d450de72d54d3421f9760",
+    "references\\capabilities\\trace-institutional-rights.md": "a034bc4615c77d0295e677765d9fb1ef21c63ed4c752446d832ff2f8c205d89f",
+    "references\\capabilities\\verify-source-claims.md": "89217d0eccbbc547657d6ec16f4643c6345838a95a2f8fb94237af933fd9adc4",
+    "references\\capability-index.md": "79e75b5902a0d584f2b5d5b6fd772f94806cf67d71e1eda8cedd42161c661882",
+    "references\\cheatsheet.md": "744b6c0f4ba82e635ddc6fcc2a078571bc16910ffa5e3fb92ca02978214d0809",
+    "references\\glossary.md": "6c2b36c9ad0995a9d9bb4d95ae3d82cd2a6895aead4877b02a2269ac13f72af4",
+    "references\\overview.md": "fb096891df43db70be3ccdb6c6e2de45c06b8ce5b1bca8b098753f99d8a77fac",
+    "SKILL.md": "15ef30d4a3923a725520833a620b82a95eecafad23c7214faf244f40cfb135d1"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.wodefendou",
+  "bundle_sha256": "894837096f526d7c410d1a4166e23ee8dd4995aa090ca7cd9905dee9f5cfa5f4",
+  "variant": "single",
+  "run_id": "run-20261211-101942-ba05e1",
+  "decision": {
+    "schema_version": 1,
+    "requested": "auto",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 0,
+    "capability_count": 7,
+    "reasons": [
+      "用户目的为 learning → single"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 0 个晋级 Skill，共 1 个可发现入口）",
+    "user_confirmed": false,
+    "preserve_strategy_on_update": true
+  }
+}
