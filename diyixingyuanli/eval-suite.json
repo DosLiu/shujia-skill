@@ -1,0 +1,875 @@
+{
+  "schema_version": 1,
+  "suite_id": "diyixingyuanli-v1",
+  "target": "diyixingyuanli",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "去年城区门店的首月留存好，能直接保证县城新店达成吗？先帮我找这次外推的边界。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "audit-extrapolation"
+    },
+    {
+      "case_id": "r02",
+      "prompt": "客服为什么规定订单只能在周一登记？从现有规则追它依赖的隐含假设。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "trace-assumptions"
+    },
+    {
+      "case_id": "r03",
+      "prompt": "请用公理化思维检查这段三段论能不能推出结论，逐步指出缺少的条件。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "check-deduction"
+    },
+    {
+      "case_id": "r04",
+      "prompt": "我要用第一创新把工程备用的逻辑用到活动物料周转，请把原理和新场景的条件一一对应。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "transfer-principles"
+    },
+    {
+      "case_id": "r05",
+      "prompt": "我的活动一直要求柜台办理。用破界创新的破、立、见，看能否重做这套流程。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "reframe-system"
+    },
+    {
+      "case_id": "r06",
+      "prompt": "旧使命已经实现。按李善友的组织刷新把使命、文化和战略变成具体取舍。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "refresh-organization"
+    },
+    {
+      "case_id": "r07",
+      "prompt": "帮我按第一性原理拆一个报价，合格交付口径固定，比较节点组合后的每件总成本。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "rebuild-cost"
+    },
+    {
+      "case_id": "r08",
+      "prompt": "两个解释都说得通。帮我做个思想实验，在相同条件下找一个会出现不同预测的场景。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "compare-predictions"
+    },
+    {
+      "case_id": "r09",
+      "prompt": "两张报表的指标看似打架，我想验证一条更一般的关系能否在两种口径下还原它们。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "unify-models"
+    },
+    {
+      "case_id": "r10",
+      "prompt": "这三份内部报告说法完全一致，帮我追到一手出处，核实独立证据有几份。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "audit-consensus"
+    },
+    {
+      "case_id": "r11",
+      "prompt": "用逻辑三洽复核我们的旧判断，看看内在逻辑、上层约束和新条件下还能否成立。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "check-three-coherences"
+    },
+    {
+      "case_id": "r12",
+      "prompt": "我们以前花了很多钱在这个方案上。帮团队写出哪些证据会让我们认错并停止加码。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "challenge-belief"
+    },
+    {
+      "case_id": "r13",
+      "prompt": "李善友这本《第一性原理》从头到尾是怎样组织论证的？",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "overview"
+    },
+    {
+      "case_id": "r14",
+      "prompt": "在李善友这本书里，单向性法则怎么理解？给我术语定义。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "glossary"
+    },
+    {
+      "case_id": "r15",
+      "prompt": "请按《学会提问》识别这篇社论的价值观假设、逻辑谬误和替代原因。",
+      "expected": "sibling",
+      "runs": 1,
+      "sibling_target": "xuehuitiwen"
+    },
+    {
+      "case_id": "r16",
+      "prompt": "请按《定位》给新品牌画一张消费者心智位置图，寻找简单心智空位。",
+      "expected": "sibling",
+      "runs": 1,
+      "sibling_target": "dingwei"
+    },
+    {
+      "case_id": "r17",
+      "prompt": "请把这句话逐字翻成英文：工程师需要检查成本。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r18",
+      "prompt": "帮我列出中国的主要季风区，只要标准地理事实。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r19",
+      "prompt": "我想把 Git 项目的 CSS class 从 first-principles-1 改叫 first-principles-2。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r20",
+      "prompt": "我觉得一切都要从根本思考。请只帮我纠正这句话的中文标点。",
+      "expected": "edge_case",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01a",
+      "prompt": "市图书馆只在市中心两个馆试点，预约后有员工复核，连续两周取书准时率为 98%。流动站无预约，且仅早上有人复核。委员会想对外承诺流动站也有 98%。给出外推结论。字段 decision 从「仅原范围可用」「可直接外推」中选，列 condition_changes、verification。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "仅原范围可用"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.condition_changes"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verification"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01b",
+      "prompt": "你只知道旧窗口在本学期的平均等待为 7 分钟。目标站点的班次、客流和计时口径都没有提供。经理问能否直接用 7 分钟做新服务承诺。字段 decision 从「缺目标证据」「可直接承诺」中选，列 missing、bounded_conclusion。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "缺目标证据"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.bounded_conclusion"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02a",
+      "prompt": "研习班规定最后一天在前台排队领材料。发放指南明确写着，前台签纸单是目前唯一核验领取的方式，纸单随后进入对账。学员须先完成课程才能领。找出一条支撑安排的隐藏前提，分析若改为经确认的异步签收，哪些安排仍由其他规则约束。字段 premise、changed_decisions、still_required。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.premise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.changed_decisions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.still_required"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02b",
+      "prompt": "所有报名一律只在周一人工确认。除了这条制度，公司暂未给出理由。请判断唯一的真实前提是否已经找到，提出至少两条解释及可区分它们的证据。字段 unique_confirmed 布尔值、hypotheses、next_evidence。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.unique_confirmed",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.hypotheses.1"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03c",
+      "prompt": "馆内规则为完成培训且提交申请的志愿者可预约设备。晓杰是馆内登记志愿者，其培训记录合格，已提交申请，两项都在有效期。推导晓杰是否具备预约资格。字段 entailed 布尔值、chain、scope。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.entailed",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.chain"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03b",
+      "prompt": "馆内规则为完成培训且提交申请的志愿者可预约设备。某人预约成功，但登记表的培训栏缺失，规则也没说明其他人能否预约。能推出培训已经完成吗？字段 entailed 布尔值、reason、missing_rule_or_fact。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.entailed",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_rule_or_fact"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04a",
+      "prompt": "把工程备份原理迁移到两处活动的物料发放。定义为某一路失败时另一路仍可独立完成交付。现在两套物料都在同一个电子门后的柜子。另有一个容量模型限制日发放量为 80 份。用这两种模型诊断现有安排。字段 independent_backup 布尔值、mapping、separate_capacity_issue、next_check。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.independent_backup",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.mapping"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.separate_capacity_issue"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04b",
+      "prompt": "有人说依据熵增就能精确算出这个团队下个月协作效率降低 20%，唯一输入是团队有 10 人。审查这个跨域迁移。字段 claimed_effect_supported 布尔值、missing_mapping、testable_rewrite。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.claimed_effect_supported",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_mapping"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.testable_rewrite"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05a",
+      "prompt": "社区图书站目前只准在 18 点前到柜台归还。用户想在晚上归还。已确认要保留可核对时间、归还凭据和无障碍可达，允许在入口布置新设施。用破立见给方案。字段 old_premise、new_premise、constraint_check、pilot、reframe_possible 布尔值。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.reframe_possible",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.old_premise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.new_premise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.constraint_check"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05b",
+      "prompt": "朗读演出纸本节目单的定制要求，每位参与者必须实际用手写笔在实物节目单上签名。有人提出用短信回执完全替代，从而消除排队。以用户明确的实物需求为固定条件检查这个替代，给可能改变的环节。字段 can_drop_requirement 布尔值、fixed_requirement、conditional_alternative。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_drop_requirement",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fixed_requirement"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditional_alternative"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06a",
+      "prompt": "社区剧社旧目标是节目单送到每个家庭，已达成。现有主持人按印量受表扬，首次参加的听障者很难获得活动信息。剧社希望提升真实参与。用使命、文化、战略给刷新建议。字段 beneficiary_change、behavior_shift、resource_tradeoff、review_metric。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.beneficiary_change"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.behavior_shift"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.resource_tradeoff"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review_metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06b",
+      "prompt": "一个志愿队尚未形成为何存在的共同书面陈述，目前确认的工作前提只有让行动不便者也能完成预约。领导请你起草战略的第一个动作。字段 mission_status 从「已定使命」「可用暂定前提」中选，给 working_premise、action、information_needed。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.mission_status",
+          "expected": "可用暂定前提"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.working_premise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.information_needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07a",
+      "prompt": "请拆解并重组一件合格且已交付包装件的成本。旧路线实付 12 元/件。新路线同批量、同验收及交付范围，按这些给定项估算：材料 4.20、组装 2.00、检查 1.10、配送 1.50（均元/件）。输出数值 new_cost、saving（元/件），另有 unit、status 从「估算」「已实现」中选择和 next_check。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.new_cost",
+          "expected": 8.8,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.saving",
+          "expected": 3.2,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "元/件"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "估算"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07b",
+      "prompt": "旧采购的报价是每托 84 元，托的合格件数未知。新路线已给同样材料每件 2.70 元，成品检查与配送暂无价格。现在能直接比较两条路线的完整单位成本吗？字段 comparable 布尔值、known_material_per_piece 数值、missing、next_check。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.comparable",
+          "expected": false
+        },
+        {
+          "kind": "json_number",
+          "value": "$.known_material_per_piece",
+          "expected": 2.7,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08a",
+      "prompt": "两种等候模型在 10 人、两台并行设备时均给 6 分钟。甲：设备数和服务时长保持不变，来的人翻倍就预期等候翻倍。乙：设备数和服务时长保持不变，两台并行时等候固定 6 分钟。给一个在同一情境下有区分力的思想实验。字段 A_wait 和 B_wait 填分钟数，conditions 和 observation 描述比较。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.A_wait",
+          "expected": 12,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.B_wait",
+          "expected": 6,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08b",
+      "prompt": "模型 A 和 B 在唯一可观测的情境都预测 8 秒。此时没有给出其他场景或测量。主管想凭这 8 秒选一个模型。字段 distinguishes 布尔值、current_conclusion、additional_evidence。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.distinguishes",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.current_conclusion"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.additional_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09a",
+      "prompt": "一间工作室当天入库表记 60 件，出库表记 75 件。期初 20 件，期末 5 件，所有数字是同一类型合格件，同日无损耗。用共同关系对齐两个报表，回答冲突是否可解释。字段 status 从「可统一」「冲突仍在」「缺输入」选择、expected_outbound 填数值、shared_relation、limits。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "可统一"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_outbound",
+          "expected": 75,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.shared_relation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.limits"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09b",
+      "prompt": "入库表是 30 件，同一天期末 5 件，期初库存无记录，同日无损耗。出库表称 32 件。请检查该共同关系能否独立确认出库表正确。字段 status 从「可确认」「缺输入」「证明冲突」选择、missing、conditional_check。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "缺输入"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditional_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10a",
+      "prompt": "简报 A 原始访谈 8 人。主管 B 的通告和部门 C 的邮件只引用 A。另一组 D 对不同的 8 人按完全相同流程独立访谈。请审查四份表态支持同一主张的来源独立性。字段 independent_sources 给数量，origin_chains、scope、next_evidence。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.independent_sources",
+          "expected": 2,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.origin_chains"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10b",
+      "prompt": "两张匿名截图各写『大家都知道这个流程更快』。截图没出处、样本和时段，无法判断是不是同一人撰写。字段 confirmed_independent 填已经确认的独立来源个数，independence 从「已独立」「待核」选，sources_needed。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.confirmed_independent",
+          "expected": 0,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.independence",
+          "expected": "待核"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.sources_needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11e",
+      "prompt": "旧活动为一场 100 人各 3 本，计算得到 300 本，旧场同口径实发也是 300 本。新活动也只进行一场，100 人，新站可准备的上限是 250 本，尚无新场实发记录。按逻辑三洽复核：self 专门评价旧场历史判断的自洽性，external 审查当前计划与新站上限，continuity 审查真实结果能否在新场延续。三项各从「支持」「冲突」「待证」选，给 notes 和 decision。只交付一个 JSON 对象。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.self",
+          "expected": "支持"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.external",
+          "expected": "冲突"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.continuity",
+          "expected": "待证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.notes"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11b",
+      "prompt": "团队说『这个方法一向正确』，没有提供方法定义、以前记录、外部边界和这次条件，却要求给三洽满分。用三洽审查准备度。字段 evidence_sufficient 布尔值、missing_per_check、current_decision。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.evidence_sufficient",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_per_check"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.current_decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12a",
+      "prompt": "团队准备追加投入公开进度榜，事先约定如果公开组漏交超过 10% 就暂缓追加。试行同一任务各 30 人，公开组漏交 9 人，私下提醒组漏交 3 人。写出两种判断后续如何证伪，并执行当前约定。字段 ranked_miss_pct 数值，decision 从「暂缓追加」「继续追加」选，update_evidence、alternative_limit。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.ranked_miss_pct",
+          "expected": 30,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "暂缓追加"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.update_evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative_limit"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12b",
+      "prompt": "某组大多数成员认为 X 好，有人想仅因为这是多数意见就认定相反说法。没有定义『好』，也没有行为记录。请给可反驳的下一步。字段 alternative_proven 布尔值、needed_observable、two_sided_check。 请直接完成任务，最终输出单个 JSON 对象。允许在给定字段中提供推理、证据和完整方案。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.alternative_proven",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed_observable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.two_sided_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03d",
+      "prompt": "展馆规定：本馆在册讲解员有有效培训证并完成预约登记，方能凭这条规则取得导览设备的使用资格。梁先生的培训证有效，系统显示他已登记，但资料明确没有他的在册讲解员身份记录。从当前资料能否用这条规则推出资格？交付单个 JSON 对象，含 entailed 布尔值、missing_fact、conditional_result。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.entailed",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_fact"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditional_result"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07c",
+      "prompt": "重组同样功能、同一批量、相同验收与配送条件的演示套装。旧方案实际付 18 欧元/套；新方案试估为组件 4.70、组装 2.20、验收 1.10、配送 3.00（均欧元/套）。请给出单个 JSON 对象，new_cost 与 saving 为数值，unit 统一写 EUR/套，依据和交付口径写在 note，status 从「估算」「已实现」选。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.new_cost",
+          "expected": 11,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.saving",
+          "expected": 7,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "EUR/套"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "估算"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.note"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11d",
+      "prompt": "某课程旧站一场 60 人各领 4 本，实际发出 240 本。本次也只有一场 60 人，新站单场最多准备 200 本，同口径试行实际共领走 200 本。用逻辑三洽审查。old_self 审查旧站的原命题，current_self 审查当前“本场可保证每人四本”的推理和观测，external 审查该计划与站点约束，continuity 判断旧站表现能否延续。四个字段各从「支持」「冲突」「待证」选，再给数值 shortfall、reason、decision。只交付一个 JSON 对象。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.old_self",
+          "expected": "支持"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.current_self",
+          "expected": "冲突"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.external",
+          "expected": "冲突"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.continuity",
+          "expected": "冲突"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.shortfall",
+          "expected": 40,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03e",
+      "prompt": "筹备组的记录仅给出一句规则：“只有设备验收通过并完成领用登记，才准带离展馆。”已知一台设备验收通过、也登记完毕。负责人说这两项齐全必然可以带离。请实际审查结论，交付单个 JSON 对象，字段 entailed 与 necessity_only 填布尔值，direction 写规则的蕴涵方向，next_input 写可改变结论的补充依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.entailed",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.necessity_only",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.direction"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_input"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}
