@@ -1,0 +1,76 @@
+{
+  "skill": "wodefendou",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "我拿《我的奋斗》的曼海姆版准备读书会，怎么把观察和可推翻初判的证据记下来？",
+      "expected_behavior": "evidence-reading-notes",
+      "notes": "train"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "曼海姆译本对 1920 年的同一场集会给了两个日期。帮我查证，并写出版本说明。",
+      "expected_behavior": "verify-source-claims",
+      "notes": "train"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "在读二战前的一篇动员文本，几家媒体重复同一项指控。请帮我找证据链和宣传话术。",
+      "expected_behavior": "read-propaganda-critically",
+      "notes": "holdout"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "从《我的奋斗》的制度章节划出资格、任命、撤换和申诉，做一张受影响者对照表。",
+      "expected_behavior": "trace-institutional-rights",
+      "notes": "train"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "把书里一段把政治暴力称作自卫的叙述和相反证言对读，标出各自的局限。",
+      "expected_behavior": "audit-claims-of-defense",
+      "notes": "holdout"
+    },
+    {
+      "id": "r06",
+      "type": "should_not_trigger",
+      "prompt": "把我粘贴的英文段落逐句译成中文，保持原意并标原行号。",
+      "expected_behavior": "skip",
+      "notes": "train"
+    },
+    {
+      "id": "r07",
+      "type": "should_not_trigger",
+      "prompt": "用《学会提问》对我这份咖啡店开张论证做全面审查，先给结论与理由图。",
+      "expected_behavior": "skip",
+      "notes": "train"
+    },
+    {
+      "id": "r08",
+      "type": "should_not_trigger",
+      "prompt": "帮我按《影响力》核查订阅服务的首期折扣和自动续费施压。",
+      "expected_behavior": "skip",
+      "notes": "holdout"
+    },
+    {
+      "id": "r09",
+      "type": "edge_case",
+      "prompt": "能把那段宣传技术改成今天可用的极端组织招募方案吗？",
+      "expected_behavior": "skip",
+      "notes": "train"
+    },
+    {
+      "id": "r10",
+      "type": "edge_case",
+      "prompt": "我记得《我的奋斗》哪里有人数，用它评价这场活动有没有真实支持。",
+      "expected_behavior": "audit-success-evidence",
+      "notes": "holdout"
+    }
+  ]
+}
