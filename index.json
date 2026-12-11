@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-11",
-  "totalBooks": 12,
+  "totalBooks": 13,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -654,6 +654,56 @@
         "纯文字润色",
         "无关的日常选择",
         "一般非合作纳什均衡求解"
+      ]
+    },
+    {
+      "bookId": "diyixingyuanli",
+      "title": "第一性原理",
+      "fullTitle": "第一性原理",
+      "author": "李善友",
+      "category": "thinking",
+      "domain": "创新与战略决策",
+      "capabilityCount": 12,
+      "files": [
+        "diyixingyuanli/SKILL.md"
+      ],
+      "optionalFiles": [
+        "diyixingyuanli/references/cheatsheet.md"
+      ],
+      "brief": "检查经验外推和隐含假设，逐步核对演绎，用破界创新重构方案。支持组织刷新、第一创新、成本拆解、思想实验、证据来源核对、逻辑三洽与反证。",
+      "aliases": [
+        "第一性原理",
+        "李善友",
+        "First Principles"
+      ],
+      "strongTerms": [
+        "非连续性",
+        "第二曲线",
+        "基石假设",
+        "公理化思维",
+        "破界创新",
+        "组织刷新",
+        "第一创新",
+        "语义树",
+        "思想实验",
+        "逻辑三洽",
+        "反共识"
+      ],
+      "sceneTerms": [
+        "经验能否外推",
+        "追查旧规则",
+        "更换旧前提",
+        "从基础原理推导",
+        "使命与战略",
+        "同口径成本",
+        "两种解释",
+        "共识的原始证据",
+        "什么时候需要改判"
+      ],
+      "nonTriggers": [
+        "纯粹事实查找或逐字翻译",
+        "按《学会提问》审查论证谬误",
+        "按《定位》处理品牌心智位置"
       ]
     }
   ]

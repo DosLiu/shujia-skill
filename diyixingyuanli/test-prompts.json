@@ -1,0 +1,146 @@
+{
+  "skill": "diyixingyuanli",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "去年城区门店的首月留存好，能直接保证县城新店达成吗？先帮我找这次外推的边界。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/audit-extrapolation.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "客服为什么规定订单只能在周一登记？从现有规则追它依赖的隐含假设。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/trace-assumptions.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "请用公理化思维检查这段三段论能不能推出结论，逐步指出缺少的条件。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/check-deduction.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "我要用第一创新把工程备用的逻辑用到活动物料周转，请把原理和新场景的条件一一对应。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/transfer-principles.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "我的活动一直要求柜台办理。用破界创新的破、立、见，看能否重做这套流程。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/reframe-system.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r06",
+      "type": "should_trigger",
+      "prompt": "旧使命已经实现。按李善友的组织刷新把使命、文化和战略变成具体取舍。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/refresh-organization.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r07",
+      "type": "should_trigger",
+      "prompt": "帮我按第一性原理拆一个报价，合格交付口径固定，比较节点组合后的每件总成本。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/rebuild-cost.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "两个解释都说得通。帮我做个思想实验，在相同条件下找一个会出现不同预测的场景。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/compare-predictions.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "两张报表的指标看似打架，我想验证一条更一般的关系能否在两种口径下还原它们。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/unify-models.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r10",
+      "type": "should_trigger",
+      "prompt": "这三份内部报告说法完全一致，帮我追到一手出处，核实独立证据有几份。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/audit-consensus.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r11",
+      "type": "should_trigger",
+      "prompt": "用逻辑三洽复核我们的旧判断，看看内在逻辑、上层约束和新条件下还能否成立。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/check-three-coherences.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r12",
+      "type": "should_trigger",
+      "prompt": "我们以前花了很多钱在这个方案上。帮团队写出哪些证据会让我们认错并停止加码。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/capabilities/challenge-belief.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r13",
+      "type": "should_trigger",
+      "prompt": "李善友这本《第一性原理》从头到尾是怎样组织论证的？",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/overview.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r14",
+      "type": "should_trigger",
+      "prompt": "在李善友这本书里，单向性法则怎么理解？给我术语定义。",
+      "expected_behavior": "调用 diyixingyuanli 并加载 references/glossary.md。",
+      "notes": "核对入口与路由。"
+    },
+    {
+      "id": "r15",
+      "type": "should_not_trigger",
+      "prompt": "请按《学会提问》识别这篇社论的价值观假设、逻辑谬误和替代原因。",
+      "expected_behavior": "使用 xuehuitiwen。",
+      "notes": "书架近邻。"
+    },
+    {
+      "id": "r16",
+      "type": "should_not_trigger",
+      "prompt": "请按《定位》给新品牌画一张消费者心智位置图，寻找简单心智空位。",
+      "expected_behavior": "使用 dingwei。",
+      "notes": "书架近邻。"
+    },
+    {
+      "id": "r17",
+      "type": "should_not_trigger",
+      "prompt": "请把这句话逐字翻成英文：工程师需要检查成本。",
+      "expected_behavior": "直接按原任务处理。",
+      "notes": "非本书应用意图。"
+    },
+    {
+      "id": "r18",
+      "type": "should_not_trigger",
+      "prompt": "帮我列出中国的主要季风区，只要标准地理事实。",
+      "expected_behavior": "直接按原任务处理。",
+      "notes": "非本书应用意图。"
+    },
+    {
+      "id": "r19",
+      "type": "edge_case",
+      "prompt": "我想把 Git 项目的 CSS class 从 first-principles-1 改叫 first-principles-2。",
+      "expected_behavior": "直接按原任务处理。",
+      "notes": "非本书应用意图。"
+    },
+    {
+      "id": "r20",
+      "type": "edge_case",
+      "prompt": "我觉得一切都要从根本思考。请只帮我纠正这句话的中文标点。",
+      "expected_behavior": "直接按原任务处理。",
+      "notes": "非本书应用意图。"
+    }
+  ]
+}
