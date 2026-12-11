@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
-  "updatedAt": "2026-12-07",
-  "totalBooks": 11,
+  "updatedAt": "2026-12-11",
+  "totalBooks": 12,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -599,6 +599,61 @@
       ],
       "nonTriggers": [
         "纯品牌公益形象片或代理团队治理（优先看一个广告人的自白）"
+      ]
+    },
+    {
+      "bookId": "boyilun",
+      "title": "博弈论与经济行为",
+      "fullTitle": "博弈论与经济行为",
+      "author": "[美] 约翰·冯·诺伊曼 / 奥斯卡·摩根斯顿",
+      "category": "thinking",
+      "domain": "博弈论与经济决策",
+      "capabilityCount": 20,
+      "files": [
+        "boyilun/SKILL.md"
+      ],
+      "optionalFiles": [
+        "boyilun/references/cheatsheet.md",
+        "boyilun/DIGEST.md"
+      ],
+      "brief": "从信息树、正规型和零和矩阵求保障，再用联盟价值、占优和稳定集分析表决、市场和议价。",
+      "aliases": [
+        "博弈论与经济行为",
+        "Theory of Games and Economic Behavior",
+        "冯·诺伊曼",
+        "摩根斯顿",
+        "von Neumann",
+        "Morgenstern"
+      ],
+      "strongTerms": [
+        "极小极大",
+        "零和博弈",
+        "鞍点",
+        "混合策略",
+        "信息集",
+        "特征函数",
+        "联盟占优",
+        "稳定集",
+        "最小获胜联盟",
+        "可转移效用",
+        "minimax"
+      ],
+      "sceneTerms": [
+        "竞争报价",
+        "谁和谁能结盟",
+        "改投对方",
+        "股东表决",
+        "退出保障",
+        "交易量",
+        "保留价",
+        "联合采购",
+        "分配方案",
+        "支付粒度"
+      ],
+      "nonTriggers": [
+        "纯文字润色",
+        "无关的日常选择",
+        "一般非合作纳什均衡求解"
       ]
     }
   ]
