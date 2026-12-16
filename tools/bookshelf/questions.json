@@ -1,0 +1,73 @@
+{
+  "dingwei": {
+    "scene": "隔壁开了大书城。",
+    "question": "读者为什么还愿意拐进这条巷子？",
+    "card": "find-a-defensible-gap"
+  },
+  "jieshi": {
+    "scene": "门口有张闲桌子。",
+    "question": "怎么让街坊下回还想来坐坐？",
+    "card": "community-shop-revisit"
+  },
+  "guanggaorendezibai": {
+    "scene": "夜里十一点才打烊。",
+    "question": "橱窗上写什么，能让晚下班的人停步？",
+    "card": "write-headline-and-body-copy"
+  },
+  "yiqiecongguanggaokaishi": {
+    "scene": "两家咖啡馆都在发书券。",
+    "question": "哪家的券带来了订单？",
+    "card": "response-tracking"
+  },
+  "xuehuitiwen": {
+    "scene": "换海报那周赶上暑假。",
+    "question": "报名翻倍，该算谁的功劳？",
+    "card": "compare-rival-causes"
+  },
+  "yinbaodian": {
+    "scene": "读书会场场满座。",
+    "question": "第一场的读者，后来回来了多少？",
+    "card": "split-uptake-retention"
+  },
+  "yingxiangli": {
+    "scene": "周六确实只剩两席。",
+    "question": "怎么说清楚，又不催人？",
+    "card": "present-real-scarcity"
+  },
+  "zhujue": {
+    "scene": "店员把最后一本书留给了自己。",
+    "question": "这件小事怎么拍？",
+    "card": "everyday-story-angle"
+  },
+  "jingtoudeyufa": {
+    "scene": "从中景切到手的特写。",
+    "question": "翻书的动作怎么接得上？",
+    "card": "match-action-overlap"
+  },
+  "wodefendou": {
+    "scene": "历史读书会上，三份旧报转载同一篇稿。",
+    "question": "算几条证据？",
+    "card": "read-propaganda-critically",
+    "note": "批判研读"
+  },
+  "qianyishi": {
+    "scene": "明晚头一回主持。",
+    "question": "今晚能找朋友试讲哪一小段？",
+    "card": "rehearse-low-risk-fears"
+  },
+  "diyixingyuanli": {
+    "scene": "借书得交押金。",
+    "question": "这条老规矩背后藏着什么假设？",
+    "card": "trace-assumptions"
+  },
+  "boyilun": {
+    "scene": "三位股东各有 4、3、2 票，过半通过。",
+    "question": "谁能联手拍板？",
+    "card": "analyze-voting"
+  },
+  "qianyishizhimen": {
+    "scene": "舍不得停掉夜读，又想早点回家。",
+    "question": "怎么兼顾？",
+    "card": "reconcile-complementary-poles"
+  }
+}
