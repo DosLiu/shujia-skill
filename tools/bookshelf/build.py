@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from markdown_it import MarkdownIt
 
 import cover
+import printwork
 
 
 HERE = Path(__file__).resolve().parent
@@ -91,11 +92,24 @@ def cell(value):
     return re.sub(r"([\\|\[\]*_~\x60])", r"\\\1", escape(" ".join(value.split())))
 
 
-def row(book):
+def row(book, icon=""):
     question = f"{cell(book.scene)}[{cell(book.question)}]({quote(book.target)})"
-    title = f"[《{cell(book.title)}》]({quote(book.skill)})"
     note = f"（{cell(book.note)}）" if book.note else ""
+    if icon:
+        title = f"[{icon}{cell(book.title)}]({quote(book.skill)})"
+        return f"| {title}　<sub>{book.count}&nbsp;张{note}</sub> | {question} |"
+    title = f"[《{cell(book.title)}》]({quote(book.skill)})"
     return f"| {question} | {title}{note} | {book.count} |"
+
+
+def catalog(books, github):
+    if github:
+        header = "| 书目 | 今天碰上的事 |\n| :--- | :--- |"
+        rows = [row(b, printwork.book_icon(i)) for i, b in enumerate(books)]
+    else:
+        header = "| 今天碰上的事 | 翻哪本书 | 卡片数 |\n| --- | --- | ---: |"
+        rows = [row(b) for b in books]
+    return "\n".join([header, *rows])
 
 
 def number(n):
@@ -108,10 +122,10 @@ def number(n):
     return (digits[tens] if tens > 1 else "") + "十" + (digits[units] if units else "")
 
 
-def render_readme(books, total, repo):
+def render_readme(books, total, repo, *, github=False):
     fields = {
         "repo": repo, "books": str(len(books)), "number": number(len(books)),
-        "cards": str(total), "catalog": "\n".join(row(b) for b in books.values()),
+        "cards": str(total), "catalog": catalog(books.values(), github),
     }
     for key, book in books.items():
         fields["path:" + key] = book.skill.removesuffix("/SKILL.md")
@@ -183,9 +197,10 @@ def generate(root):
     readme = render_readme(books, total, repo)
     ordered = list(books.values())
     files = {
-        "README.md": readme,
         "assets/shujia-cover.svg": cover.cover(ordered, total, name.split("/")[0]),
+        "assets/readme/mobile.svg": cover.narrow_cover(ordered, total, name.split("/")[0]),
         "docs/index.html": preview(root, readme, ordered, repo, base),
+        **printwork.edition(render_readme(books, total, repo, github=True)),
     }
     if json.dumps(index) != original:
         files["index.json"] = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
@@ -204,7 +219,7 @@ def main():
             continue
         changed.append(name)
         if not args.check:
-            path.parent.mkdir(exist_ok=True)
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
     if changed:
         print("需更新：" if args.check else "已更新：", ", ".join(changed))

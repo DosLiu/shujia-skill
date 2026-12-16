@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" width="180" height="100">
+<title>试读一页</title>
+<rect width="180" height="100" fill="#f8f5ec"/>
+
+<text x="90" y="33" fill="#ac3820" font-size="25" font-family="Georgia, Times New Roman, serif" text-anchor="middle" font-style="italic">01</text>
+<text x="90" y="70" fill="#1d5950" font-size="29" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" font-weight="bold" text-anchor="middle" text-rendering="geometricPrecision">试读一页</text>
+<path d="M28 89H180" stroke="#262722" stroke-width="1.5"/>
+</svg>

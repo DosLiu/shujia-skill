@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 56" width="840" height="56">
+<title>书末</title>
+<path d="M0 28h368m104 0h368" stroke="#b8a685"/>
+<path d="M372 28l4-3 4 3-4 3zM460 28l4-3 4 3-4 3z" fill="#b8a685"/>
+<g stroke="#1d5950" stroke-width="2" stroke-linejoin="round">
+<path d="M420 44q-12-6-28-3V13q15-4 28 4 13-8 28-4v28q-16-3-28 3Z" fill="#1d5950"/>
+<path d="M420 42q-10-8-24-5V9q15-2 24 6 9-8 24-6v28q-14-3-24 5ZM420 15v26" fill="#f8f5ec"/>
+</g>
+<path d="M430 9l7-1v18l-3.5-3-3.5 4Z" fill="#ac3820"/>
+</svg>

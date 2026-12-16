@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 28" width="30" height="28">
+<title>书目</title>
+<path d="M4 1h16v26H4q-4 0-4-4V5q0-4 4-4Z" fill="#e0aa55"/>
+<path d="M4 1v21" stroke="#000" opacity=".22"/>
+<path d="M7 7h10m-10 2h10M7 17h10" stroke="#2d2b23"/>
+<path d="M4 22h15v3.5H4q-3.5-1.75 0-3.5Z" fill="#fff3d0" stroke="#5a4d38" stroke-width=".4"/>
+</svg>

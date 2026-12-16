@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 390" width="1140" height="390">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 350" width="1140" height="350">
 <title>书架 · 14 本书　·　288 张能力卡</title>
-<rect width="1140" height="390" fill="#f8f5ec"/>
+<rect width="1140" height="350" fill="#f8f5ec"/>
 <g fill="#262722" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">
 <path d="M60 41h18v24l-9-6-9 6z" fill="#ac3820"/>
 <text x="91" y="59" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2.8">SHUJIA-SKILL</text>
@@ -159,6 +159,6 @@
 
 <text y="-18" font-family="Georgia,serif" font-size="11">14</text>
 </g></g></g>
-<path d="M60 347h1020" stroke="#262722" stroke-width="4"/>
+<path d="M60 348h1020" stroke="#262722" stroke-width="4"/>
 </g>
 </svg>

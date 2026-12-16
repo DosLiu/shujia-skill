@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 
 import build
 import cover
+import printwork
 
 
 class BookshelfTests(unittest.TestCase):
@@ -71,6 +72,43 @@ class BookshelfTests(unittest.TestCase):
         self.assertEqual(len(doc.select("td")), 3)
         self.assertEqual(doc.select("td")[1].get_text(), "《" + book.title + "》")
         ElementTree.fromstring(cover.cover([book], 2, "test"))
+        table = build.catalog([book], github=True)
+        doc = BeautifulSoup(build.MARKDOWN.render(table), "html.parser")
+        self.assertEqual(len(doc.select("td")), 2)
+        self.assertEqual(doc.select_one("td a").get_text(), book.title)
+
+    def test_github_links_and_artwork_follow_the_collection(self):
+        for n in (14, 15, 100):
+            with self.subTest(n=n):
+                keys = ["xuehuitiwen", "yinbaodian", "jieshi", "zhujue"]
+                keys.extend(str(i) for i in range(4, n))
+                books = {key: build.Book(f"书 {key}", f"{key}/SKILL.md", 2,
+                                         "场景。", "怎么办？", f"{key}/card.md", "")
+                         for key in keys}
+                source = build.render_readme(books, n*2, "https://example.org/test", github=True)
+                files = printwork.edition(source)
+                doc = BeautifulSoup(build.MARKDOWN.render(files.pop("README.md")), "html.parser")
+                labels = [h.get_text(strip=True) for h in doc.select("h2")]
+                links = doc.select('p[align="center"] a[href^="#"]')
+                self.assertEqual([a["href"] for a in links],
+                                 ["#" + label.lower().replace(" ", "-") for label in labels])
+                self.assertTrue(all(a.img["alt"] for a in links))
+                self.assertIn("一间书店的" + build.number(n) + "个问题", labels)
+                self.assertEqual([a["href"] for a in doc.select("td a")],
+                                 [p for b in books.values() for p in (b.skill, b.target)])
+                ordered = list(books.values())
+                files["assets/shujia-cover.svg"] = cover.cover(ordered, n*2, "A & B")
+                files["assets/readme/mobile.svg"] = cover.narrow_cover(ordered, n*2, "A & B")
+                for img in doc.select("img, source"):
+                    self.assertIn(img.get("src") or img["srcset"], files)
+                for svg in files.values():
+                    ElementTree.fromstring(svg)
+                for name in ("assets/shujia-cover.svg", "assets/readme/mobile.svg"):
+                    self.assertIn(f"{n} 本书　·　{n*2} 张能力卡", files[name])
+                    self.assertIn(f"《书 {keys[-1]}》", files[name])
+                    self.assertIn("#" + cover.binding(n-1)[0], files[name])
+                icon = doc.select("td img")[-1]["src"]
+                self.assertIn("#" + cover.binding(n-1)[0], files[icon])
 
     def test_large_collection_keeps_every_book_reachable(self):
         for n in (14, 15, 100):

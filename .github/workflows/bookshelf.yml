@@ -40,7 +40,7 @@ jobs:
           python tools/bookshelf/build.py --check
       - name: 只提交有改动的生成文件与索引计数
         run: |
-          git add -- README.md assets/shujia-cover.svg docs/index.html index.json
+          git add -- README.md assets/shujia-cover.svg assets/readme/ docs/index.html index.json
           if git diff --cached --quiet; then
             echo "书架已是最新。"
             exit 0

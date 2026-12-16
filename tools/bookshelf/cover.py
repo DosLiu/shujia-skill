@@ -18,6 +18,11 @@ LIMIT = len(STYLES)
 SERIF = "Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif"
 
 
+def binding(position):
+    """Keep each book's cloth and ink in sync across the shelf and directory."""
+    return STYLES[position % LIMIT][2:]
+
+
 def vertical(text, y, size, step):
     # Explicit positions also work in viewers without SVG writing-mode support.
     return "".join(
@@ -38,7 +43,8 @@ def spines(books, start, base=""):
 </linearGradient></defs>''']
     x = 0
     for i, book in enumerate(books):
-        w, h, cloth, ink = STYLES[i]
+        w, h = STYLES[i][:2]
+        cloth, ink = binding(start + i)
         lean = i == LIMIT - 1
         if lean:
             x += 44
@@ -69,9 +75,9 @@ def spines(books, start, base=""):
 def cover(books, total, owner):
     start = max(0, len(books) - LIMIT)
     count = f"{len(books)} 本书　·　{total} 张能力卡"
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 390" width="1140" height="390">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 350" width="1140" height="350">
 <title>书架 · {count}</title>
-<rect width="1140" height="390" fill="#f8f5ec"/>
+<rect width="1140" height="350" fill="#f8f5ec"/>
 <g fill="#262722" font-family="{SERIF}">
 <path d="M60 41h18v24l-9-6-9 6z" fill="#ac3820"/>
 <text x="91" y="59" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2.8">SHUJIA-SKILL</text>
@@ -80,7 +86,28 @@ def cover(books, total, owner):
 <text x="60" y="234" font-size="106" letter-spacing="12" font-weight="bold">书架</text>
 <text x="60" y="292" font-size="21" letter-spacing="1" fill="#ac3820">带个问题来，借个办法走。</text>
 <g transform="translate(419 103)">{spines(books[start:], start)}</g>
-<path d="M60 347h1020" stroke="#262722" stroke-width="4"/>
+<path d="M60 348h1020" stroke="#262722" stroke-width="4"/>
+</g>
+</svg>
+'''
+
+
+def narrow_cover(books, total, owner):
+    """Stack the masthead above the books on phones so the spines stay legible."""
+    start = max(0, len(books) - LIMIT)
+    count = f"{len(books)} 本书　·　{total} 张能力卡"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450">
+<title>书架 · {count}</title>
+<rect width="720" height="450" fill="#f8f5ec"/>
+<g fill="#262722" font-family="{SERIF}">
+<path d="M28 26h20v28l-10-7-10 7z" fill="#ac3820"/>
+<text x="64" y="48" font-family="monospace" font-size="21" font-weight="bold" letter-spacing="2">SHUJIA-SKILL</text>
+<text x="692" y="48" font-size="21" text-anchor="end">{escape(owner)}　/　{count}</text>
+<path d="M28 72h664" stroke="#262722"/>
+<text x="28" y="166" font-size="84" letter-spacing="7" font-weight="bold">书架</text>
+<text x="698" y="151" text-anchor="end" font-size="29" letter-spacing="1" fill="#ac3820">带个问题来，借个办法走。</text>
+<g transform="translate(28 204)">{spines(books[start:], start)}</g>
+<path d="M28 448h664" stroke="#262722" stroke-width="4"/>
 </g>
 </svg>
 '''

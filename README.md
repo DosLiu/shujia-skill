@@ -1,22 +1,18 @@
 <!-- 由 tools/bookshelf/build.py 生成。正文改 story.md，逐书提问改 questions.json。 -->
 
-# ![书架 · shujia-skill ｜ 带个问题来，借个办法走。](assets/shujia-cover.svg)
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的十四个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
 
-<p align="center">
-  <a href="#第-21-把椅子">试读一页</a>　·　<a href="#把书架交给-ai-助手">快速上手</a>　·　<a href="#一间书店的十四个问题">按问题找书</a>　·　<a href="#翻到卡片背面">查出处</a>
-</p>
+**书架**把 **14 本书**里的方法蒸馏成 **288 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
 
-**书架**把 [14 本书][index] 里的方法蒸馏成 **288 张能力卡**。一本书，一个独立的 Skill。碰上难题，你可以自己翻卡，也可以让 AI 助手照着卡上的步骤做一遍。
-
-## 第 21 把椅子
+## <img src="assets/readme/chapter-01.svg" width="46" alt="" align="middle">第 21 把椅子
 
 你和朋友合开了一家书店。店里有 20 把椅子，周六的读书会连续两场满座。
 
-散场后，朋友发来两张大合照，外加一条购物链接。
+散场后，朋友发来两张合照和一条购物链接。
 
-> **折叠椅，20 把包邮。下单吗？**
+<picture><source media="(max-width: 600px)" srcset="assets/readme/order-small.svg"><img src="assets/readme/order.svg" alt="折叠椅，20 把包邮。下单吗？" width="100%" align="middle"></picture>
 
-你照着[《学会提问》的方法][assumption]，试着找个反例。假如每周恰好只有 20 个人想来，拍出来的合照也会一模一样。
+你翻开[《学会提问》][assumption]，试着找个反例。假如每周正好有 20 个人想来，合照也会一模一样。
 
 **「有没有人想来，没报上名？」** 你问。
 
@@ -42,9 +38,9 @@
 
 </details>
 
-## 把书架交给 AI 助手
+## <img src="assets/readme/chapter-02.svg" width="46" alt="" align="middle">把书架交给 AI 助手
 
-自己读，直接点[书目](#一间书店的十四个问题)就行。想让助手试做上面的例子，可以用 Git 取回全部方法、索引和评测，跳过原书 PDF。
+自己读，直接翻到[书目](#一间书店的十四个问题)。想让助手试试上面这道题，先用 Git 取回方法、索引和评测，跳过原书 PDF。
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/DosLiu/shujia-skill.git
@@ -64,36 +60,41 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 算算一场能接待几人。保留原来的承诺，写一条我能发给合伙人的回复。
 ```
 
-**想不起书名也行。** 把第一行换成下面这句，再写你自己的难题。
+<details>
+<summary><strong>手头有个问题，想让助手自己挑书？</strong></summary>
+
+把提示词的第一行换成下面这句，再写你自己的难题。
 
 > 先读 [`index.json`][index]，根据我的问题挑一本书。检查 `nonTriggers` 列出的例外，再打开 `files` 指向的 `SKILL.md`，按表选卡。没有合适的书就直说。
 
 单独取用一本书时，把 `SKILL.md` 和同级的 `references/` 一起保留。比如《借势》和《主角》各有自己的入口，分别放在 `jinqiangdashu/jieshi/` 和 `jinqiangdashu/zhujue/`。
 
-## 一间书店的十四个问题
+</details>
 
-点**问题**看卡片，点**书名**看整本书的用法。
+## <img src="assets/readme/chapter-03.svg" width="46" alt="" align="middle">一间书店的十四个问题
 
-| 今天碰上的事 | 翻哪本书 | 卡片数 |
-| --- | --- | ---: |
-| 隔壁开了大书城。[读者为什么还愿意拐进这条巷子？](dingwei/references/capabilities/find-a-defensible-gap.md) | [《定位》](dingwei/SKILL.md) | 21 |
-| 门口有张闲桌子。[怎么让街坊下回还想来坐坐？](jinqiangdashu/jieshi/references/capabilities/community-shop-revisit.md) | [《借势》](jinqiangdashu/jieshi/SKILL.md) | 38 |
-| 夜里十一点才打烊。[橱窗上写什么，能让晚下班的人停步？](guanggaorendezibai/references/capabilities/write-headline-and-body-copy.md) | [《一个广告人的自白》](guanggaorendezibai/SKILL.md) | 19 |
-| 两家咖啡馆都在发书券。[哪家的券带来了订单？](yiqiecongguanggaokaishi/references/capabilities/response-tracking.md) | [《一切从广告开始》](yiqiecongguanggaokaishi/SKILL.md) | 19 |
-| 换海报那周赶上暑假。[报名翻倍，该算谁的功劳？](xuehuitiwen/references/capabilities/compare-rival-causes.md) | [《学会提问》](xuehuitiwen/SKILL.md) | 19 |
-| 读书会场场满座。[第一场的读者，后来回来了多少？](yinbaodian/references/capabilities/split-uptake-retention.md) | [《引爆点》](yinbaodian/SKILL.md) | 17 |
-| 周六确实只剩两席。[怎么说清楚，又不催人？](yingxiangli/references/capabilities/present-real-scarcity.md) | [《影响力》](yingxiangli/SKILL.md) | 27 |
-| 店员把最后一本书留给了自己。[这件小事怎么拍？](jinqiangdashu/zhujue/references/capabilities/everyday-story-angle.md) | [《主角》](jinqiangdashu/zhujue/SKILL.md) | 26 |
-| 从中景切到手的特写。[翻书的动作怎么接得上？](jingtoudeyufa/references/capabilities/match-action-overlap.md) | [《镜头的语法》](jingtoudeyufa/SKILL.md) | 25 |
-| 历史读书会上，三份旧报转载同一篇稿。[算几条证据？](wodefendou/references/capabilities/read-propaganda-critically.md) | [《我的奋斗》](wodefendou/SKILL.md)（批判研读） | 7 |
-| 明晚头一回主持。[今晚能找朋友试讲哪一小段？](qianyishi/references/capabilities/rehearse-low-risk-fears.md) | [《潜意识》](qianyishi/SKILL.md) | 16 |
-| 借书得交押金。[这条老规矩背后藏着什么假设？](diyixingyuanli/references/capabilities/trace-assumptions.md) | [《第一性原理》](diyixingyuanli/SKILL.md) | 12 |
-| 三位股东各有 4、3、2 票，过半通过。[谁能联手拍板？](boyilun/references/capabilities/analyze-voting.md) | [《博弈论与经济行为》](boyilun/SKILL.md) | 20 |
-| 舍不得停掉夜读，又想早点回家。[怎么兼顾？](qianyishizhimen/references/capabilities/reconcile-complementary-poles.md) | [《潜意识之门》](qianyishizhimen/SKILL.md) | 22 |
+点**书名**看整本书的用法，点**问题**直接翻到那张卡。
+
+| 书目 | 今天碰上的事 |
+| :--- | :--- |
+| [<img src="assets/readme/cloth-01.svg" width="25" align="middle" alt="">定位](dingwei/SKILL.md)　<sub>21&nbsp;张</sub> | 隔壁开了大书城。[读者为什么还愿意拐进这条巷子？](dingwei/references/capabilities/find-a-defensible-gap.md) |
+| [<img src="assets/readme/cloth-02.svg" width="25" align="middle" alt="">借势](jinqiangdashu/jieshi/SKILL.md)　<sub>38&nbsp;张</sub> | 门口有张闲桌子。[怎么让街坊下回还想来坐坐？](jinqiangdashu/jieshi/references/capabilities/community-shop-revisit.md) |
+| [<img src="assets/readme/cloth-03.svg" width="25" align="middle" alt="">一个广告人的自白](guanggaorendezibai/SKILL.md)　<sub>19&nbsp;张</sub> | 夜里十一点才打烊。[橱窗上写什么，能让晚下班的人停步？](guanggaorendezibai/references/capabilities/write-headline-and-body-copy.md) |
+| [<img src="assets/readme/cloth-04.svg" width="25" align="middle" alt="">一切从广告开始](yiqiecongguanggaokaishi/SKILL.md)　<sub>19&nbsp;张</sub> | 两家咖啡馆都在发书券。[哪家的券带来了订单？](yiqiecongguanggaokaishi/references/capabilities/response-tracking.md) |
+| [<img src="assets/readme/cloth-05.svg" width="25" align="middle" alt="">学会提问](xuehuitiwen/SKILL.md)　<sub>19&nbsp;张</sub> | 换海报那周赶上暑假。[报名翻倍，该算谁的功劳？](xuehuitiwen/references/capabilities/compare-rival-causes.md) |
+| [<img src="assets/readme/cloth-06.svg" width="25" align="middle" alt="">引爆点](yinbaodian/SKILL.md)　<sub>17&nbsp;张</sub> | 读书会场场满座。[第一场的读者，后来回来了多少？](yinbaodian/references/capabilities/split-uptake-retention.md) |
+| [<img src="assets/readme/cloth-07.svg" width="25" align="middle" alt="">影响力](yingxiangli/SKILL.md)　<sub>27&nbsp;张</sub> | 周六确实只剩两席。[怎么说清楚，又不催人？](yingxiangli/references/capabilities/present-real-scarcity.md) |
+| [<img src="assets/readme/cloth-08.svg" width="25" align="middle" alt="">主角](jinqiangdashu/zhujue/SKILL.md)　<sub>26&nbsp;张</sub> | 店员把最后一本书留给了自己。[这件小事怎么拍？](jinqiangdashu/zhujue/references/capabilities/everyday-story-angle.md) |
+| [<img src="assets/readme/cloth-09.svg" width="25" align="middle" alt="">镜头的语法](jingtoudeyufa/SKILL.md)　<sub>25&nbsp;张</sub> | 从中景切到手的特写。[翻书的动作怎么接得上？](jingtoudeyufa/references/capabilities/match-action-overlap.md) |
+| [<img src="assets/readme/cloth-10.svg" width="25" align="middle" alt="">我的奋斗](wodefendou/SKILL.md)　<sub>7&nbsp;张（批判研读）</sub> | 历史读书会上，三份旧报转载同一篇稿。[算几条证据？](wodefendou/references/capabilities/read-propaganda-critically.md) |
+| [<img src="assets/readme/cloth-11.svg" width="25" align="middle" alt="">潜意识](qianyishi/SKILL.md)　<sub>16&nbsp;张</sub> | 明晚头一回主持。[今晚能找朋友试讲哪一小段？](qianyishi/references/capabilities/rehearse-low-risk-fears.md) |
+| [<img src="assets/readme/cloth-12.svg" width="25" align="middle" alt="">第一性原理](diyixingyuanli/SKILL.md)　<sub>12&nbsp;张</sub> | 借书得交押金。[这条老规矩背后藏着什么假设？](diyixingyuanli/references/capabilities/trace-assumptions.md) |
+| [<img src="assets/readme/cloth-13.svg" width="25" align="middle" alt="">博弈论与经济行为](boyilun/SKILL.md)　<sub>20&nbsp;张</sub> | 三位股东各有 4、3、2 票，过半通过。[谁能联手拍板？](boyilun/references/capabilities/analyze-voting.md) |
+| [<img src="assets/readme/cloth-14.svg" width="25" align="middle" alt="">潜意识之门](qianyishizhimen/SKILL.md)　<sub>22&nbsp;张</sub> | 舍不得停掉夜读，又想早点回家。[怎么兼顾？](qianyishizhimen/references/capabilities/reconcile-complementary-poles.md) |
 
 《潜意识》和《潜意识之门》的练习限于自愿的日常反思。《我的奋斗》仅供历史批判研读、史料校勘与宣传识读。
 
-## 翻到卡片背面
+## <img src="assets/readme/chapter-04.svg" width="46" alt="" align="middle">翻到卡片背面
 
 开头的书店是虚构的。沿着[第一张卡][assumption]翻回《学会提问》第 11 版第 6 章，你会看到一个关于汽车的问题。去年的车很可靠，换了年款还能照样推断吗？
 
@@ -117,7 +118,7 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 
 </details>
 
----
+<img src="assets/readme/end.svg" width="100%" alt="">
 
 <p align="center">
   <em>「周日我能来。要自己带椅子吗？」</em><br>
