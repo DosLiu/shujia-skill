@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>书架 · shujia-skill ｜ README 试读</title>
+<style>
+:root{--paper:#f8f5ec;--ink:#262722;--rule:#d9d4c6;--red:#ac3820;--green:#1d5950;--serif:Georgia,"Songti SC","Noto Serif CJK SC",SimSun,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.9 var(--sans);text-rendering:optimizeLegibility}
+::selection{background:#edcd9f;color:#2b271c}
+a{color:var(--green);text-decoration:underline;text-decoration-color:#56978b88;text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover{color:var(--red);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #bd482c;outline-offset:4px}
+header{width:min(1020px,90%);margin:auto}
+.imprint{display:flex;align-items:center;justify-content:space-between;padding:27px 0 12px;border-bottom:1px solid var(--ink);font:600 13px/1.25 var(--mono)}
+.imprint a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:400}
+.imprint a:hover{color:var(--red)}
+.brand{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.19em}
+.brand i{display:inline-block;width:18px;height:23px;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%)}
+.hero{display:grid;grid-template-columns:35% 65%;align-items:end;margin-top:32px;border-bottom:4px solid var(--ink)}
+.mast{padding-bottom:clamp(22px,3.2vw,45px)}
+h1{font:bold clamp(60px,8.8vw,106px)/1.06 var(--serif);letter-spacing:.11em;margin:0 0 20px -.05em}
+.motto{font:500 clamp(16px,1.7vw,21px)/1.45 var(--serif);letter-spacing:.045em;color:var(--red);-webkit-text-stroke:.35px}
+.shelf{position:relative}
+.row svg{display:block;width:100%;overflow:visible}
+.shelf a{text-decoration:none}
+.spine{transition:transform .18s ease}
+.shelf a:hover .spine,.shelf a:focus .spine{transform:translateY(-12px)}
+.shelf .next{position:absolute;right:0;bottom:100%;background:var(--paper);border:1px solid var(--rule);color:var(--green);font-size:12px}
+.shelf .next:hover{background:#eae7da}
+.hero:has(.next){margin-top:54px}
+nav{display:flex;align-items:center;justify-content:space-evenly;border-bottom:1px solid var(--ink)}
+nav a{padding:14px 8px;color:var(--ink);text-decoration:none;font:600 15px/1.2 var(--sans);letter-spacing:.035em}
+nav small,h2:before{font:italic 16px/1.2 Georgia,serif;color:var(--red);margin-right:11px;letter-spacing:.04em}
+main{width:min(838px,86%);margin:34px auto 0}
+.intro{font-size:17px}
+p{margin:.86em 0}
+h2{border-top:1px solid var(--rule);margin:50px 0 21px;padding-top:24px;font:bold 29px/1.38 var(--serif);letter-spacing:.04em;scroll-margin-top:20px}
+h2:before{content:attr(data-num);margin-right:18px;vertical-align:.08em;font-size:22px}
+h2:first-of-type{margin-top:30px}
+strong{font-weight:650}
+blockquote{margin:22px 0;padding:5px 0 5px 22px;border-left:3px solid var(--red);color:#8a301f;font:600 20px/1.65 var(--serif)}
+blockquote p{margin:0}
+h2:nth-of-type(2)~blockquote{color:inherit;font:inherit}
+details{margin:24px 0;border-block:1px solid #c8c1b0;padding:0 22px;background:#f0ebe0}
+details[open]{padding-bottom:12px}
+summary{padding:15px 0;color:var(--green);cursor:pointer;font-size:15px;line-height:1.6;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary:after{content:"+";color:var(--red);font:400 24px/1 var(--mono)}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--red)}
+details[open] summary{border-bottom:1px dotted #c8c1b0}
+details[open] summary:after{content:"−"}
+table{width:100%;margin:21px 0;border-spacing:0;border-collapse:collapse;font-size:15px;line-height:1.72;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
+th{border-block:1px solid var(--ink);background:#eae7da;font-size:13px;letter-spacing:.06em}
+td:first-child,th:first-child{padding-left:14px}
+td:last-child,th:last-child{padding-right:14px}
+tbody tr:hover{background:#f0ecdf}
+table.catalog td:nth-child(2) a{color:var(--ink);text-decoration:none;font-weight:600}
+table.catalog td:nth-child(2) a:hover{color:var(--red);text-decoration:underline}
+table.catalog td:last-child{font-family:var(--mono);color:var(--red)}
+table.catalog + p{color:#615d50;font-size:14px}
+table.minutes{max-width:460px}
+code{padding:.15em .33em;font: .92em var(--mono);border-radius:3px;background:#79746216;overflow-wrap:anywhere}
+pre{overflow-x:auto;line-height:1.8;margin:0;padding:9px 22px 20px}
+pre code{padding:0;background:none;word-break:normal;overflow-wrap:normal;font:14px/1.85 var(--mono),var(--sans)}
+.snippet{margin:18px 0 22px;border-radius:4px;background:#173b34;color:#fffbea}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 19px 0 22px;font:500 13px/1.4 var(--mono),var(--sans);letter-spacing:.04em;color:#c5dcc9}
+button{padding:5px 11px;font:13px/1.1 var(--sans);background:transparent;border:1px solid #e8ecd455;color:inherit;border-radius:3px;cursor:pointer}
+button:hover{background:#ffffff18;color:#fff}
+li{padding:.35em 0}
+li::marker{color:var(--red)}
+ul{padding-left:1.2em}
+hr{margin:51px 0 28px;border:none;border-top:3px double var(--ink)}
+.signoff{font:600 21px/1.8 var(--serif);padding:4px 0 48px}
+.signoff em{font-style:normal}
+.signoff sub{font:400 14px var(--sans);color:var(--red)}
+@media(max-width:820px){
+ .hero{grid-template-columns:34% 66%}
+ h1{font-size:8vw}
+ .motto{font-size:1.95vw;letter-spacing:0}
+ main{width:89%}
+ .catalog td:nth-child(2){width:30%}
+}
+@media(max-width:660px){
+ body{font-size:15px;line-height:1.82}
+ .imprint{padding:17px 0 10px;font-size:11px}
+ .imprint a{font-size:11px}
+ .brand{gap:8px}
+ .brand i{width:13px;height:18px}
+ .hero{display:block;margin-top:21px}
+ .mast{padding:0 0 15px;display:flex;justify-content:space-between;align-items:center}
+ h1{margin:0;font-size:clamp(38px,10.5vw,58px);letter-spacing:.065em}
+ .motto{font-size:clamp(14px,3.9vw,19px)}
+ .hero:has(.next){margin-top:21px}
+ .shelf:has(.next){margin-top:32px}
+ nav{justify-content:space-between}
+ nav a{font-size:13px;padding:10px 2px;letter-spacing:0}
+ nav small{display:none}
+ main{margin-top:22px;width:90%}
+ .intro{font-size:15px}
+ h2,h2:first-of-type{font-size:23px;padding-top:18px;margin:27px 0 17px}
+ h2:before{font-size:17px;margin-right:10px}
+ blockquote{font-size:18px;padding:2px 0 2px 14px}
+ details{padding-inline:14px}
+ summary{font-size:14px}
+ td,th,td:first-child,th:first-child,td:last-child,th:last-child{padding:9px 5px}
+ td{font-size:14px}
+ .catalog thead{display:none}
+ .catalog tbody,.catalog{display:block}
+ .catalog{border-top:1px solid var(--ink)}
+ .catalog tbody tr{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;border-bottom:1px solid var(--rule);padding:13px 0}
+ .catalog tbody td{display:block;padding:0;border:0}
+ .catalog tbody td:first-child{grid-area:2/1/3/3}
+ .catalog tbody td:nth-child(2){width:auto;margin-left:-.43em}
+ .catalog tbody td:last-child{font-size:12px;align-self:center}
+ .catalog tbody td:last-child:after{content:" 张卡"}
+ .snippet{border-radius:3px}
+ .bar{padding:11px 14px 0}
+ pre{padding:10px 14px 16px;line-height:1.55}
+ pre code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+ .signoff{font-size:18px;padding-bottom:27px}
+}
+@media(prefers-reduced-motion:reduce){.spine{transition:none}}
+@media print{body{background:white;color:black}header,main{width:100%}main{font-size:12px}nav,button{display:none}h2,summary{break-after:avoid}tr,pre{break-inside:avoid}.snippet{background:none;color:inherit}pre code{white-space:pre-wrap;overflow-wrap:anywhere}.bar{color:inherit}}
+</style>
+<header>
+<div class="imprint"><div class="brand"><i aria-hidden="true"></i>shujia-skill</div><a href="https://github.com/DosLiu/shujia-skill" target="_blank" rel="noopener">DosLiu / GitHub ↗</a></div>
+<div class="hero">
+<div class="mast"><h1>书架</h1><div class="motto">带个问题来，借个办法走。</div></div>
+<div class="shelf" role="group" aria-label="按书名打开 Skill"><div class="row" ><svg viewBox="0 0 665 242" aria-label="书目 1 至 14"><defs><linearGradient id="cloth-0">
+<stop stop-color="#000" stop-opacity=".18"/>
+<stop offset=".14" stop-color="#000" stop-opacity="0"/>
+<stop offset=".5" stop-color="#fff" stop-opacity=".075"/>
+<stop offset=".85" stop-color="#000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000" stop-opacity=".2"/>
+</linearGradient></defs>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/dingwei/SKILL.md" target="_blank" rel="noopener" aria-label="《定位》 · 21 张能力卡">
+<g transform="translate(22.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《定位》 · 21 张能力卡</title>
+<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="#184e44"/>
+<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="url(#cloth-0)"/>
+<path d="M-22.5 -181h45 M-22.5 -9h45" stroke="#fff3cf" opacity=".75"/>
+<text y="-160.0" font-size="17.0">定</text><text y="-141.0" font-size="17.0">位</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">01</text>
+<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/jieshi/SKILL.md" target="_blank" rel="noopener" aria-label="《借势》 · 38 张能力卡">
+<g transform="translate(64.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《借势》 · 38 张能力卡</title>
+<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="#ab3d22"/>
+<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="url(#cloth-0)"/>
+<path d="M-18.5 -164h37 M-18.5 -9h37" stroke="#fff3cf" opacity=".75"/>
+<text y="-143.0" font-size="17.0">借</text><text y="-124.0" font-size="17.0">势</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">02</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/guanggaorendezibai/SKILL.md" target="_blank" rel="noopener" aria-label="《一个广告人的自白》 · 19 张能力卡">
+<g transform="translate(109.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
+<title>《一个广告人的自白》 · 19 张能力卡</title>
+<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="#e5d4ad"/>
+<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="url(#cloth-0)"/>
+<path d="M-25.0 -213h50 M-25.0 -9h50" stroke="#2d2b23" opacity=".75"/>
+<text y="-192.0" font-size="17.0">一</text><text y="-173.0" font-size="17.0">个</text><text y="-154.0" font-size="17.0">广</text><text y="-135.0" font-size="17.0">告</text><text y="-116.0" font-size="17.0">人</text><text y="-97.0" font-size="17.0">的</text><text y="-78.0" font-size="17.0">自</text><text y="-59.0" font-size="17.0">白</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">03</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/yiqiecongguanggaokaishi/SKILL.md" target="_blank" rel="noopener" aria-label="《一切从广告开始》 · 19 张能力卡">
+<g transform="translate(156.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《一切从广告开始》 · 19 张能力卡</title>
+<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="#303e4f"/>
+<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="url(#cloth-0)"/>
+<path d="M-21.0 -215h42 M-21.0 -9h42" stroke="#fff3cf" opacity=".75"/>
+<text y="-194.0" font-size="17.0">一</text><text y="-175.0" font-size="17.0">切</text><text y="-156.0" font-size="17.0">从</text><text y="-137.0" font-size="17.0">广</text><text y="-118.0" font-size="17.0">告</text><text y="-99.0" font-size="17.0">开</text><text y="-80.0" font-size="17.0">始</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">04</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/SKILL.md" target="_blank" rel="noopener" aria-label="《学会提问》 · 19 张能力卡">
+<g transform="translate(200.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
+<title>《学会提问》 · 19 张能力卡</title>
+<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="#e0aa55"/>
+<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="url(#cloth-0)"/>
+<path d="M-22.5 -186h45 M-22.5 -9h45" stroke="#2d2b23" opacity=".75"/>
+<text y="-165.0" font-size="17.0">学</text><text y="-146.0" font-size="17.0">会</text><text y="-127.0" font-size="17.0">提</text><text y="-108.0" font-size="17.0">问</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">05</text>
+<circle cy="-22" r="10" stroke="#2d2b23" fill="none"/>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/yinbaodian/SKILL.md" target="_blank" rel="noopener" aria-label="《引爆点》 · 17 张能力卡">
+<g transform="translate(245.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《引爆点》 · 17 张能力卡</title>
+<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="#8a2d23"/>
+<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="url(#cloth-0)"/>
+<path d="M-21.0 -196h42 M-21.0 -9h42" stroke="#fff3cf" opacity=".75"/>
+<text y="-175.0" font-size="17.0">引</text><text y="-156.0" font-size="17.0">爆</text><text y="-137.0" font-size="17.0">点</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">06</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/yingxiangli/SKILL.md" target="_blank" rel="noopener" aria-label="《影响力》 · 27 张能力卡">
+<g transform="translate(286.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
+<title>《影响力》 · 27 张能力卡</title>
+<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="#c8c8ac"/>
+<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="url(#cloth-0)"/>
+<path d="M-19.0 -179h38 M-19.0 -9h38" stroke="#2d2b23" opacity=".75"/>
+<text y="-158.0" font-size="17.0">影</text><text y="-139.0" font-size="17.0">响</text><text y="-120.0" font-size="17.0">力</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">07</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/zhujue/SKILL.md" target="_blank" rel="noopener" aria-label="《主角》 · 26 张能力卡">
+<g transform="translate(328.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《主角》 · 26 张能力卡</title>
+<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="#1e4b4b"/>
+<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="url(#cloth-0)"/>
+<path d="M-17.0 -167h34 M-17.0 -9h34" stroke="#fff3cf" opacity=".75"/>
+<text y="-146.0" font-size="17.0">主</text><text y="-127.0" font-size="17.0">角</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">08</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/jingtoudeyufa/SKILL.md" target="_blank" rel="noopener" aria-label="《镜头的语法》 · 25 张能力卡">
+<g transform="translate(370.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《镜头的语法》 · 25 张能力卡</title>
+<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="#303c46"/>
+<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="url(#cloth-0)"/>
+<path d="M-24.5 -198h49 M-24.5 -9h49" stroke="#fff3cf" opacity=".75"/>
+<text y="-177.0" font-size="17.0">镜</text><text y="-158.0" font-size="17.0">头</text><text y="-139.0" font-size="17.0">的</text><text y="-120.0" font-size="17.0">语</text><text y="-101.0" font-size="17.0">法</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">09</text>
+<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/wodefendou/SKILL.md" target="_blank" rel="noopener" aria-label="《我的奋斗》批判研读 · 7 张能力卡">
+<g transform="translate(416.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《我的奋斗》批判研读 · 7 张能力卡</title>
+<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="#ae4c2d"/>
+<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="url(#cloth-0)"/>
+<path d="M-20.5 -181h41 M-20.5 -9h41" stroke="#fff3cf" opacity=".75"/>
+<text y="-160.0" font-size="17.0">我</text><text y="-141.0" font-size="17.0">的</text><text y="-122.0" font-size="17.0">奋</text><text y="-103.0" font-size="17.0">斗</text>
+<text y="-80.0" font-size="11.0">批</text><text y="-67.0" font-size="11.0">判</text><text y="-54.0" font-size="11.0">研</text><text y="-41.0" font-size="11.0">读</text>
+<text y="-18" font-family="Georgia,serif" font-size="11">10</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishi/SKILL.md" target="_blank" rel="noopener" aria-label="《潜意识》 · 16 张能力卡">
+<g transform="translate(457.5 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
+<title>《潜意识》 · 16 张能力卡</title>
+<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="#c1b497"/>
+<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="url(#cloth-0)"/>
+<path d="M-19.5 -188h39 M-19.5 -9h39" stroke="#2d2b23" opacity=".75"/>
+<text y="-167.0" font-size="17.0">潜</text><text y="-148.0" font-size="17.0">意</text><text y="-129.0" font-size="17.0">识</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">11</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/diyixingyuanli/SKILL.md" target="_blank" rel="noopener" aria-label="《第一性原理》 · 12 张能力卡">
+<g transform="translate(500.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《第一性原理》 · 12 张能力卡</title>
+<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="#426455"/>
+<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="url(#cloth-0)"/>
+<path d="M-22.0 -206h44 M-22.0 -9h44" stroke="#fff3cf" opacity=".75"/>
+<text y="-185.0" font-size="17.0">第</text><text y="-166.0" font-size="17.0">一</text><text y="-147.0" font-size="17.0">性</text><text y="-128.0" font-size="17.0">原</text><text y="-109.0" font-size="17.0">理</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">12</text>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/boyilun/SKILL.md" target="_blank" rel="noopener" aria-label="《博弈论与经济行为》 · 20 张能力卡">
+<g transform="translate(548.0 242) rotate(0)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《博弈论与经济行为》 · 20 张能力卡</title>
+<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="#213d50"/>
+<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="url(#cloth-0)"/>
+<path d="M-25.0 -225h50 M-25.0 -9h50" stroke="#fff3cf" opacity=".75"/>
+<text y="-204.0" font-size="17.0">博</text><text y="-185.0" font-size="17.0">弈</text><text y="-166.0" font-size="17.0">论</text><text y="-147.0" font-size="17.0">与</text><text y="-128.0" font-size="17.0">经</text><text y="-109.0" font-size="17.0">济</text><text y="-90.0" font-size="17.0">行</text><text y="-71.0" font-size="17.0">为</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">13</text>
+<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
+</g></g></a>
+<a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishizhimen/SKILL.md" target="_blank" rel="noopener" aria-label="《潜意识之门》 · 22 张能力卡">
+<g transform="translate(638.5 238) rotate(-12)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《潜意识之门》 · 22 张能力卡</title>
+<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="#8c3732"/>
+<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="url(#cloth-0)"/>
+<path d="M-20.5 -194h41 M-20.5 -9h41" stroke="#fff3cf" opacity=".75"/>
+<text y="-173.0" font-size="17.0">潜</text><text y="-154.0" font-size="17.0">意</text><text y="-135.0" font-size="17.0">识</text><text y="-116.0" font-size="17.0">之</text><text y="-97.0" font-size="17.0">门</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">14</text>
+</g></g></a></svg></div></div>
+</div>
+<nav aria-label="页内目录"><a href="#第-21-把椅子"><small>01</small>试读一页</a><a href="#把书架交给-ai-助手"><small>02</small>快速上手</a><a href="#一间书店的十四个问题"><small>03</small>按问题找书</a><a href="#翻到卡片背面"><small>04</small>查出处</a></nav>
+</header>
+<main>
+<div class="intro"><p><strong>书架</strong>把 <a href="https://github.com/DosLiu/shujia-skill/blob/main/index.json" rel="noopener" target="_blank">14 本书</a> 里的方法蒸馏成 <strong>288 张能力卡</strong>。一本书，一个独立的 Skill。碰上难题，你可以自己翻卡，也可以让 AI 助手照着卡上的步骤做一遍。</p></div>
+<!-- 由 tools/bookshelf/build.py 生成。正文改 story.md，逐书提问改 questions.json。 -->
+
+
+
+<h2 data-num="01" id="第-21-把椅子">第 21 把椅子</h2>
+<p>你和朋友合开了一家书店。店里有 20 把椅子，周六的读书会连续两场满座。</p>
+<p>散场后，朋友发来两张大合照，外加一条购物链接。</p>
+<blockquote>
+<p><strong>折叠椅，20 把包邮。下单吗？</strong></p>
+</blockquote>
+<p>你照着<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/capabilities/test-descriptive-assumptions.md" rel="noopener" target="_blank">《学会提问》的方法</a>，试着找个反例。假如每周恰好只有 20 个人想来，拍出来的合照也会一模一样。</p>
+<p><strong>「有没有人想来，没报上名？」</strong> 你问。</p>
+<details>
+<summary><strong>点开朋友发来的候补名单</strong></summary>
+<p>下周六，20 人报名成功，另有 20 人候补。</p>
+<p>再翻《引爆点》，这次要核对的是<a href="https://github.com/DosLiu/shujia-skill/blob/main/yinbaodian/references/capabilities/protect-scaling-promises.md" rel="noopener" target="_blank">人多一倍，原来的承诺还能不能兑现</a>。你找到了报名页上的一行小字。</p>
+<blockquote>
+<p>每个人都有 3 分钟，读一段自己喜欢的文字。</p>
+</blockquote>
+<p>场地每次能用 90 分钟。开场和讨论占 30 分钟，留给朗读的只有 60 分钟。</p>
+<table class="minutes">
+<thead>
+<tr>
+<th style="text-align:right">到场人数</th>
+<th style="text-align:right">朗读</th>
+<th style="text-align:right">全场用时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">20 人</td>
+<td style="text-align:right">60 分钟</td>
+<td style="text-align:right">90 分钟</td>
+</tr>
+<tr>
+<td style="text-align:right">40 人</td>
+<td style="text-align:right">120 分钟</td>
+<td style="text-align:right">150 分钟</td>
+</tr>
+</tbody>
+</table>
+<p><strong>购物车里还缺一个小时。</strong></p>
+<p>你按住语音键，回了一句「椅子先别买。问问候补的朋友，周日再开一场，有几位能来？」</p>
+</details>
+<h2 data-num="02" id="把书架交给-ai-助手">把书架交给 AI 助手</h2>
+<p>自己读，直接点<a href="#%E4%B8%80%E9%97%B4%E4%B9%A6%E5%BA%97%E7%9A%84%E5%8D%81%E5%9B%9B%E4%B8%AA%E9%97%AE%E9%A2%98">书目</a>就行。想让助手试做上面的例子，可以用 Git 取回全部方法、索引和评测，跳过原书 PDF。</p>
+<div class="snippet"><div class="bar">Git<button aria-label="复制Git" type="button">复制</button></div><pre><code class="language-sh">git clone --depth 1 --filter=blob:none --sparse https://github.com/DosLiu/shujia-skill.git
+cd shujia-skill
+git sparse-checkout set --no-cone '/*' '!*.pdf'
+</code></pre></div>
+<p>用能读取本地文件的 AI 助手打开 <code>shujia-skill</code> 目录，发给它这段话。</p>
+<div class="snippet"><div class="bar">提示词<button aria-label="复制提示词" type="button">复制</button></div><pre><code class="language-text">先读 yinbaodian/SKILL.md，按任务选一张能力卡，告诉我选了哪张。
+
+书店读书会已报满 20 人，还有 20 人候补。场地每次能用 90 分钟，
+开场和讨论共 30 分钟。我们答应每个人都有 3 分钟朗读。
+合伙人想再买 20 把椅子，下一场就让 40 人一起参加。
+
+算算一场能接待几人。保留原来的承诺，写一条我能发给合伙人的回复。
+</code></pre></div>
+<p><strong>想不起书名也行。</strong> 把第一行换成下面这句，再写你自己的难题。</p>
+<blockquote>
+<p>先读 <a href="https://github.com/DosLiu/shujia-skill/blob/main/index.json" rel="noopener" target="_blank"><code>index.json</code></a>，根据我的问题挑一本书。检查 <code>nonTriggers</code> 列出的例外，再打开 <code>files</code> 指向的 <code>SKILL.md</code>，按表选卡。没有合适的书就直说。</p>
+</blockquote>
+<p>单独取用一本书时，把 <code>SKILL.md</code> 和同级的 <code>references/</code> 一起保留。比如《借势》和《主角》各有自己的入口，分别放在 <code>jinqiangdashu/jieshi/</code> 和 <code>jinqiangdashu/zhujue/</code>。</p>
+<h2 data-num="03" id="一间书店的十四个问题">一间书店的十四个问题</h2>
+<p>点<strong>问题</strong>看卡片，点<strong>书名</strong>看整本书的用法。</p>
+<table class="catalog">
+<thead>
+<tr>
+<th>今天碰上的事</th>
+<th>翻哪本书</th>
+<th style="text-align:right">卡片数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>隔壁开了大书城。<a href="https://github.com/DosLiu/shujia-skill/blob/main/dingwei/references/capabilities/find-a-defensible-gap.md" rel="noopener" target="_blank">读者为什么还愿意拐进这条巷子？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/dingwei/SKILL.md" rel="noopener" target="_blank">《定位》</a></td>
+<td style="text-align:right">21</td>
+</tr>
+<tr>
+<td>门口有张闲桌子。<a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/jieshi/references/capabilities/community-shop-revisit.md" rel="noopener" target="_blank">怎么让街坊下回还想来坐坐？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/jieshi/SKILL.md" rel="noopener" target="_blank">《借势》</a></td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>夜里十一点才打烊。<a href="https://github.com/DosLiu/shujia-skill/blob/main/guanggaorendezibai/references/capabilities/write-headline-and-body-copy.md" rel="noopener" target="_blank">橱窗上写什么，能让晚下班的人停步？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/guanggaorendezibai/SKILL.md" rel="noopener" target="_blank">《一个广告人的自白》</a></td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>两家咖啡馆都在发书券。<a href="https://github.com/DosLiu/shujia-skill/blob/main/yiqiecongguanggaokaishi/references/capabilities/response-tracking.md" rel="noopener" target="_blank">哪家的券带来了订单？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/yiqiecongguanggaokaishi/SKILL.md" rel="noopener" target="_blank">《一切从广告开始》</a></td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>换海报那周赶上暑假。<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/capabilities/compare-rival-causes.md" rel="noopener" target="_blank">报名翻倍，该算谁的功劳？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/SKILL.md" rel="noopener" target="_blank">《学会提问》</a></td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>读书会场场满座。<a href="https://github.com/DosLiu/shujia-skill/blob/main/yinbaodian/references/capabilities/split-uptake-retention.md" rel="noopener" target="_blank">第一场的读者，后来回来了多少？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/yinbaodian/SKILL.md" rel="noopener" target="_blank">《引爆点》</a></td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>周六确实只剩两席。<a href="https://github.com/DosLiu/shujia-skill/blob/main/yingxiangli/references/capabilities/present-real-scarcity.md" rel="noopener" target="_blank">怎么说清楚，又不催人？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/yingxiangli/SKILL.md" rel="noopener" target="_blank">《影响力》</a></td>
+<td style="text-align:right">27</td>
+</tr>
+<tr>
+<td>店员把最后一本书留给了自己。<a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/zhujue/references/capabilities/everyday-story-angle.md" rel="noopener" target="_blank">这件小事怎么拍？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/jinqiangdashu/zhujue/SKILL.md" rel="noopener" target="_blank">《主角》</a></td>
+<td style="text-align:right">26</td>
+</tr>
+<tr>
+<td>从中景切到手的特写。<a href="https://github.com/DosLiu/shujia-skill/blob/main/jingtoudeyufa/references/capabilities/match-action-overlap.md" rel="noopener" target="_blank">翻书的动作怎么接得上？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/jingtoudeyufa/SKILL.md" rel="noopener" target="_blank">《镜头的语法》</a></td>
+<td style="text-align:right">25</td>
+</tr>
+<tr>
+<td>历史读书会上，三份旧报转载同一篇稿。<a href="https://github.com/DosLiu/shujia-skill/blob/main/wodefendou/references/capabilities/read-propaganda-critically.md" rel="noopener" target="_blank">算几条证据？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/wodefendou/SKILL.md" rel="noopener" target="_blank">《我的奋斗》</a>（批判研读）</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>明晚头一回主持。<a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishi/references/capabilities/rehearse-low-risk-fears.md" rel="noopener" target="_blank">今晚能找朋友试讲哪一小段？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishi/SKILL.md" rel="noopener" target="_blank">《潜意识》</a></td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>借书得交押金。<a href="https://github.com/DosLiu/shujia-skill/blob/main/diyixingyuanli/references/capabilities/trace-assumptions.md" rel="noopener" target="_blank">这条老规矩背后藏着什么假设？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/diyixingyuanli/SKILL.md" rel="noopener" target="_blank">《第一性原理》</a></td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>三位股东各有 4、3、2 票，过半通过。<a href="https://github.com/DosLiu/shujia-skill/blob/main/boyilun/references/capabilities/analyze-voting.md" rel="noopener" target="_blank">谁能联手拍板？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/boyilun/SKILL.md" rel="noopener" target="_blank">《博弈论与经济行为》</a></td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>舍不得停掉夜读，又想早点回家。<a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishizhimen/references/capabilities/reconcile-complementary-poles.md" rel="noopener" target="_blank">怎么兼顾？</a></td>
+<td><a href="https://github.com/DosLiu/shujia-skill/blob/main/qianyishizhimen/SKILL.md" rel="noopener" target="_blank">《潜意识之门》</a></td>
+<td style="text-align:right">22</td>
+</tr>
+</tbody>
+</table>
+<p>《潜意识》和《潜意识之门》的练习限于自愿的日常反思。《我的奋斗》仅供历史批判研读、史料校勘与宣传识读。</p>
+<h2 data-num="04" id="翻到卡片背面">翻到卡片背面</h2>
+<p>开头的书店是虚构的。沿着<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/capabilities/test-descriptive-assumptions.md" rel="noopener" target="_blank">第一张卡</a>翻回《学会提问》第 11 版第 6 章，你会看到一个关于汽车的问题。去年的车很可靠，换了年款还能照样推断吗？</p>
+<p>每张卡都有六个部分。赶时间可以先读 <code>E</code> 和 <code>B</code>，想追到书里就从 <code>R</code> 开始。</p>
+<table>
+<thead>
+<tr>
+<th>想知道什么</th>
+<th>从哪里读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>书里怎么说，怎样理解？</td>
+<td><code>R</code> 原书依据 → <code>I</code> 方法解释</td>
+</tr>
+<tr>
+<td>原来用在哪儿，我这次能用吗？</td>
+<td><code>A1</code> 示例 → <code>A2</code> 适用场景</td>
+</tr>
+<tr>
+<td>现在怎么做，什么情况下该停？</td>
+<td><code>E</code> 执行步骤 → <code>B</code> 适用边界</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary><strong>顺着《学会提问》查到原书、测试题和评测记录</strong></summary>
+<ul>
+<li><strong>读书</strong>　看<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/overview.md" rel="noopener" target="_blank">全书导读</a>或<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/DIGEST.md" rel="noopener" target="_blank">精华与应用</a>，遇到生词查<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/glossary.md" rel="noopener" target="_blank">术语与反例</a>。</li>
+<li><strong>做事</strong>　从<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/cheatsheet.md" rel="noopener" target="_blank">一句话速查</a>挑方法，或在<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/references/capability-index.md" rel="noopener" target="_blank">完整索引</a>里按问题找卡。助手从 <a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/SKILL.md" rel="noopener" target="_blank"><code>SKILL.md</code></a> 进入，通常先读一张，任务明确跨领域时最多读两张。</li>
+<li><strong>查证</strong>　看<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/coverage-audit.md" rel="noopener" target="_blank">覆盖审计</a>和<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/needs-review.md" rel="noopener" target="_blank">待核查项</a>，分清哪些方法已做成卡，哪些说法还缺材料。</li>
+<li><strong>看效果</strong>　对照<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/test-prompts.json" rel="noopener" target="_blank">测试题</a>和<a href="https://github.com/DosLiu/shujia-skill/blob/main/xuehuitiwen/test-results.md" rel="noopener" target="_blank">评测记录</a>。在《学会提问》的 38 道合成题中，用卡组和对照组都交齐了答案，匿名评审分别通过了 38 份和 34 份。这个结果只描述这批题。</li>
+</ul>
+<p>各书附带的精华、审计和待核查材料略有不同。</p>
+</details>
+<hr/>
+<p align="center" class="signoff">
+<em>「周日我能来。要自己带椅子吗？」</em><br/>
+<sub>—— 第 21 位读者</sub>
+</p>
+
+
+</main>
+<script>
+const next = document.querySelector('.shelf .next')
+if (next) {
+  const rows = document.querySelectorAll('.shelf .row')
+  let current = 0
+  next.addEventListener('click', () => {
+    rows[current].hidden = true
+    current = (current + 1) % rows.length
+    rows[current].hidden = false
+    next.textContent = '换一层 · ' + (current + 1) + ' / ' + rows.length
+  })
+}
+for(const button of document.querySelectorAll('.snippet button')){
+  button.addEventListener('click',async()=>{
+    const code=button.closest('.snippet').querySelector('code')
+    try{
+      await navigator.clipboard.writeText(code.textContent)
+      button.textContent='已复制'
+    }catch(e){
+      const range=document.createRange()
+      range.selectNodeContents(code)
+      const selection=getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      button.textContent='已选中，请复制'
+    }
+    setTimeout(()=>button.textContent='复制',2200)
+  })
+}
+</script>
+</html>
