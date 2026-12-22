@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-22",
-  "totalBooks": 15,
+  "totalBooks": 16,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -808,6 +808,61 @@
         "品牌心智定位、品牌命名与延伸",
         "纯文字润色或翻译",
         "通用编程、系统排障或百科事实查询"
+      ]
+    },
+    {
+      "bookId": "hasabisigugeAIzhinao",
+      "title": "哈萨比斯：谷歌AI之脑",
+      "fullTitle": "哈萨比斯：谷歌AI之脑",
+      "author": "塞巴斯蒂安·马拉比（Sebastian Mallaby）",
+      "category": "thinking",
+      "domain": "AI 研发、产品与组织决策",
+      "capabilityCount": 14,
+      "files": [
+        "hasabisigugeAIzhinao/SKILL.md"
+      ],
+      "optionalFiles": [
+        "hasabisigugeAIzhinao/references/cheatsheet.md"
+      ],
+      "brief": "从 DeepMind 的研究、产品与治理案例中提取可执行方法。把难题排成里程碑，检验关键假设，校准评测，决定是否改道，并核对试点、上线和监督的实际条件。",
+      "aliases": [
+        "哈萨比斯：谷歌AI之脑",
+        "哈萨比斯谷歌AI之脑",
+        "哈萨比斯",
+        "The Infinity Machine",
+        "塞巴斯蒂安·马拉比",
+        "Sebastian Mallaby",
+        "Demis Hassabis"
+      ],
+      "strongTerms": [
+        "研发里程碑",
+        "关键假设实验",
+        "外部盲评",
+        "评测口径",
+        "研究改道",
+        "并行实验收敛",
+        "上线评审",
+        "监督压力测试",
+        "AlphaFold",
+        "DeepMind"
+      ],
+      "sceneTerms": [
+        "用小实验决定是否追加研发资源",
+        "衡量学习路线的反馈条件",
+        "复查研究项目去留",
+        "合并使用共同基线的实验",
+        "恢复独立反馈",
+        "比较研发合作与决策权",
+        "定位一线流程瓶颈",
+        "按收益和风险评审发布",
+        "检查停用决策的执行权",
+        "用少量示例定输出格式",
+        "用时间线核查争议叙述"
+      ],
+      "nonTriggers": [
+        "普通百科查找或逐字翻译",
+        "常规代码修改、格式化或运维执行",
+        "没有研发、评估、上线或治理判断的日常操作"
       ]
     }
   ]
