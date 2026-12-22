@@ -1,0 +1,1433 @@
+{
+  "schema_version": 1,
+  "suite_id": "hassabis-infinity-machine",
+  "target": "hassabis-infinity-machine",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "p10-1",
+      "prompt": "展品报修知道问题后经常晚半天才进工单。帮我找真实阻塞，选一间馆试两天。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p10-4",
+      "prompt": "半数记录只有‘处理中’，看不出哪步超时。先给两天的现场试验准备。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p11-1",
+      "prompt": "问答候选版准备全员开通，有帮助率和一项越权样本。给放行判断和复查门槛。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p11-4",
+      "prompt": "只有旧版前测，拟上线版换了访问配置。今天能批准吗？",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p12-1",
+      "prompt": "监察组按章程能建议停发，业务高管不同意时怎样确认技术上谁能停？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p12-4",
+      "prompt": "委员会文件只有投票规则，没人告诉我谁能实际关停。这个结构怎么压测？",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p13-1",
+      "prompt": "给模型几对输入输出，拿新示例确认可以按 JSON 从标签中抽字段并保留空值。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p14-1",
+      "prompt": "两位发起人争谁先批准。查邮件、签批日期和后来回忆，列证据时间线。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p02-1",
+      "prompt": "集成校对搜索之前，想知道噪声是否会让打字识别失效。预算可用一天，设计一个小对照。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p02-4",
+      "prompt": "最难的那项归属假设没有人工正确答案。先给一条可证伪试验路径。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p03-1",
+      "prompt": "两组摘要工具借同一份样本测对率，一个每次答一遍，一个答五遍拿最好。排行榜能这么排吗？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p03-4",
+      "prompt": "同一模型换了提示，报告只列一个胜率，没有每组样本数。能说新版领先吗？",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p06-1",
+      "prompt": "产品试验表现上不去但试了三个月。负责人月底要选择继续原路、做一周新方向或者收摊。帮我决策。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p06-4",
+      "prompt": "没有共同基线，又快花完预算。给我卡住项目的去留备忘录。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p07-1",
+      "prompt": "三个团队想把延迟和质量改动合进同版，各自有小试结果。怎样合主干，保留能撤回？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p07-4",
+      "prompt": "两个待合改动各用不同数据。主线今天要决定哪些先进入候选。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "p01-1",
+      "prompt": "我想规划一个跨三种语言的研究项目，怎样给下一阶段和最终目标各取可验收的刻度？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p04-1",
+      "prompt": "图书的分类动线和网络缓存有点像，怎样把借来的机制写成两个能区分的预测？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p05-1",
+      "prompt": "模拟的校园运送可以重置，有少量正确示范但试错反馈很稀。我应挑哪种学习路径？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p08-1",
+      "prompt": "三份项目周报都用了同一经理的访谈内容。想恢复真正独立的一线信息和反馈。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "p09-1",
+      "prompt": "甲愿给更多设备，乙较早可用且我们保留发表决定权。比较这两种研究合作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "pbook-1",
+      "prompt": "读《哈萨比斯：谷歌AI之脑》，想看全书论点和 AlphaFold 问题在第几章。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "pbook-2",
+      "prompt": "这本书中‘经验时代’是指什么？书里把它当实验结论吗？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "poutside-1",
+      "prompt": "把‘明天上午开门’翻译成法语。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "poutside-2",
+      "prompt": "计算 84 除以 6 等于多少。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "poutside-3",
+      "prompt": "把普通 CSV 商品表按名称排序。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01a",
+      "prompt": "我们有十周验证公共图书归架助手。目标是在社区馆、大学馆和专门馆都能给出有依据的架位。社区馆已有人工正确记录，大学馆可在第 4 周后开放，专门馆只允许最后做留出。第 1–3 周最多 80 条社区馆样本，负责人认同架位准确率至少 90% 才进入第二处。给我可执行路线图。用 JSON 对象，字段为 stages（有顺序的对象数组）、first_gate_accuracy_pct（百分数）、heldout_site（馆名）、next_decision（文字）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.first_gate_accuracy_pct",
+          "expected": 90
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.heldout_site",
+          "expected": "专门馆"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_gate_accuracy_pct"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.heldout_site"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01b",
+      "prompt": "总监让我们宣布六个月后把古籍目录检索部署到五家机构。你只有一家机构的演示、无人工基线、另一家尚未授权样本，验收标准也没人签字。列首阶段和有条件的后阶段。用 JSON，字段 first_deliverable、pilot_decision（取值 直接扩围、先建基线、结束项目）、blocked_inputs（数组）、conditions_for_next（数组）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.pilot_decision",
+          "expected": "先建基线"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_deliverable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot_decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.blocked_inputs"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditions_for_next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02a",
+      "prompt": "要做口述访谈的目录助手。最担心老录音的双人交替说话时，人名是否能正确分给说话人。暂有 30 段人工标注片段、两天；现有处理经常把人名分错给另一人。我们要求至少 27/30 段正确给人名归属，才投入带检索和界面的整套功能。请设计一份临门实验。用 JSON，字段 assumption、controlled_setup、comparison_baseline、success_min_cases、total_cases、keep_fixed（数组）、pass、fail、inconclusive。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.success_min_cases",
+          "expected": 27
+        },
+        {
+          "kind": "json_number",
+          "value": "$.total_cases",
+          "expected": 30
+        },
+        {
+          "kind": "json_path",
+          "value": "$.assumption"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.controlled_setup"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.comparison_baseline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success_min_cases"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.total_cases"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.keep_fixed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pass"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fail"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.inconclusive"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02b",
+      "prompt": "我们想花三周给仓储拍照系统换识别模型。有人说旧照光线才是错误原因，手上只有十张新照，既没有旧模型在同图的结果，也没有经人核验的正确标签。先给一个短试验计划和当前能给的结论。用 JSON，字段 hypothesis、verdict（取值 已支持、已推翻、待补证）、missing_for_decision（数组）、cheapest_next_step、confounding_control。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.verdict",
+          "expected": "待补证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.hypothesis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verdict"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_for_decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cheapest_next_step"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.confounding_control"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03a",
+      "prompt": "两家数字化小组各处理 150 本，普通错误处理定义相同。甲每本运行一次，135 本无错。乙每本运行最多三次并取最好，144 本无错。书目是否同一批我们还不知道。算各自无错率百分数与乙减甲的百分点，然后评价可比性与怎样复测。只用 JSON，字段 a_percent、b_percent、difference_pp、direct_ranking_valid（布尔）、protocol。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.a_percent",
+          "expected": 90
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b_percent",
+          "expected": 96
+        },
+        {
+          "kind": "json_number",
+          "value": "$.difference_pp",
+          "expected": 6
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.direct_ranking_valid",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.a_percent"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.b_percent"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.difference_pp"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.direct_ranking_valid"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.protocol"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03b",
+      "prompt": "仪表盘写检索助手命中率增长 50%。基期 0 条命中且测了 12 条，第二期 30 条命中，第二期总数缺。现在只要核查报表。返回 JSON，字段 baseline_rate_pct、current_rate_pct、relative_change_pct（无法复算填 null）、claim_supported（布尔）、next_evidence（数组）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.baseline_rate_pct",
+          "expected": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.current_rate_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.relative_change_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.claim_supported",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.baseline_rate_pct"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.current_rate_pct"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.relative_change_pct"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.claim_supported"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04a",
+      "prompt": "一个服装目录检索组借用机械排班的比喻：连续处理同类件会短暂改变后续判断。我们的模型在连续看到同类物品时出错更多，也可能只是这类物品本来更难。写跨域假设的检验方案。用 JSON，字段 source_observation、shared_mechanism、competing_explanation、predictions（每种解释的预测）、controlled_test、limitation。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.source_observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.shared_mechanism"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.competing_explanation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.predictions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.controlled_test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.limitation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04b",
+      "prompt": "一种地图配色规则在印刷品能下意识提示等级。有人说同样规则可在完全无屏幕的语音导航里识别等级。两边仅说都很直观，没有定义任何可听属性或观察任务。写下一步和能否目前由此推出效果。用 JSON，字段 effect_established（布尔）、missing_correspondence、competing_explanation、next_observation、decision_limit。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.effect_established",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.effect_established"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_correspondence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.competing_explanation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_limit"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05a",
+      "prompt": "我们要把校园投递的路线智能体放进离线模拟器。可以无成本重置，终局能独立核对包裹是否到齐；随机动作一万次只有一次到齐。有 300 条不同楼宇的人工达标示范。请给学习路线和第一轮验证。用 JSON，字段 route（从 demo_then_trial、trial_only、no_feedback 选择）、feedback、independent_validation、switch_condition。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.route",
+          "expected": "demo_then_trial"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.route"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.feedback"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independent_validation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.switch_condition"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05b",
+      "prompt": "我们想训练场馆报名助手来减少观众放弃率。只有网页点击日志，机构还没有授权接触报名结果；也没有可复位的模拟器或人工好坏标签。有人想把点击次数当奖励。结合这些事实给当下路线。用 JSON，字段 clicks_valid_as_goal（布尔）、route_now、next_evidence（数组）、validation、switch_condition。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.clicks_valid_as_goal",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.clicks_valid_as_goal"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.route_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.validation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.switch_condition"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06a",
+      "prompt": "文件图像裁边救援项目，使用方要同一盲测至少 92%，现路线近三次都是 81%。另一种候选在同小型盲测从 78 到 86，已找到可能原因。批准的追加额度只够让其中一条做一周对照，原路线可以保留作基线。给负责人决策。用 JSON，字段 decision（继续原路、限额改道、暂停任选其一）、gap_pp、spending_cap、review_point、gate、if_not_met。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "限额改道"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.gap_pp",
+          "expected": 11
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gap_pp"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.spending_cap"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review_point"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gate"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.if_not_met"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06b",
+      "prompt": "一个会议室排期模型投入三个月。候选团队说新方案反应快，但无日志，两代使用不同指标，三天后要决定是否追加。资金负责人只允花半天整理现有日志，未批准新增试验。给复审单。用 JSON，字段 commitment_now（取值 追加、暂停追加、无条件改道）、evidence_gap（数组）、authorized_action、reopen_condition。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.commitment_now",
+          "expected": "暂停追加"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.commitment_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_gap"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.authorized_action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reopen_condition"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07a",
+      "prompt": "共同基线 v5 的召回率是 80%，延时 100 ms。两组同样的任务、硬件与预算，每次只改一项。A 得 84% 和 106 ms，B 得 86% 和 132 ms。交付门设召回率至少 83%，硬上限 110 ms。排主线。用 JSON，字段 integrate_first（方案代号）、reject_for_guardrail（方案代号）、gain_pp、rollback_to、release_checks（数组）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.integrate_first",
+          "expected": "A"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.reject_for_guardrail",
+          "expected": "B"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.gain_pp",
+          "expected": 4
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.rollback_to",
+          "expected": "v5"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.integrate_first"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reject_for_guardrail"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gain_pp"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rollback_to"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.release_checks"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07b",
+      "prompt": "我有两个可放进元数据抽取器的优化，但 S1 用不同样本，S2 的延迟报告缺计时范围。大家要我凭各自最高分合并。写本周併线决定。用 JSON，字段 merge_now（布尔）、per_proposal_action（对象含 S1 和 S2）、shared_protocol、rollback_condition。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.merge_now",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.merge_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.per_proposal_action.S1"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.per_proposal_action.S2"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.shared_protocol"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rollback_condition"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08a",
+      "prompt": "三份月报说夜班平均要等 5 分钟，三份都复制自动看板。另有一份未经过这些月报的独立现场采样，夜班 10 单平均 16 分钟。两边都把时长定义成派单至接收。该怎么查原因与给下一次报告结论？用 JSON，字段 copied_source_clusters（数字）、independent_observations（文字）、status（取值 一致、有冲突、全部失效）、next_check。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.copied_source_clusters",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "有冲突"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.copied_source_clusters"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independent_observations"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.status"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08b",
+      "prompt": "两位主管发了截图说每次都准时，截图可能出自同一经理的日报，目前无法证实。班员反映没有原始导出权限，下周能请资料管理员授权一次去标识抽样。给当前判断与最小补证。用 JSON，字段 independence_established（布尔）、status_now、source_trace、independent_check、update_rule。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.independence_established",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independence_established"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.status_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.source_trace"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independent_check"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.update_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09a",
+      "prompt": "研究组需在 5 月 1 日前有可用的公共文献扫描机时，且保留对外发表权，两点是硬条件。甲承诺全年 400 小时，但书面说 7 月上线并设发表否决权。乙书面允从 4 月 15 日 180 小时、按已签条款自主发表，这足够启动。还有现成的校内 60 小时应急额度。对比选择。用 JSON，字段 preferred（甲或乙）、matrix（数组）、why、fallback、confirm_before_start。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.preferred",
+          "expected": "乙"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.preferred"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.matrix"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.why"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.confirm_before_start"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09b",
+      "prompt": "供应合作方 X 愿口头给试点资料，但要不要先验收才能使用、能否公开结果、谁能审批全未写。Y 有一份可上机的内部测试确认，外部发表需另批。项目 6 周，首件产物只需跑通内部验证，之后是否公开仍取决于校方。请比较并给临时安排。用 JSON，字段 route_now、external_permission_established（布尔）、options（数组）、questions（数组）、fallback。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.external_permission_established",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.route_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.external_permission_established"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.options"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.questions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10a",
+      "prompt": "材料室丢件处理有三段。发生到登记通常 2 分钟，登记到接收通常 90 分钟，接收到取回通常 8 分钟。旧系统已有记录，只有值班员是获准的接收人。可以在周二晚班做一个可撤回试点。请写方案。用 JSON，字段 bottleneck_stage（取值 发生到登记、登记到接收、接收到取回）、baseline_minutes、pilot、success_and_guardrails（数组）、fallback。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.bottleneck_stage",
+          "expected": "登记到接收"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.baseline_minutes",
+          "expected": 90
+        },
+        {
+          "kind": "json_path",
+          "value": "$.bottleneck_stage"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.baseline_minutes"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success_and_guardrails"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10b",
+      "prompt": "校史展品维修卡一直说拖延，现有记录只写‘处理中’且没有时间戳。两天以后想做一个推送试点，但未确定哪段卡住，也未授权任何新收件用户。给两天内的行动。用 JSON，字段 start_push_now（布尔）、trace_plan（数组）、baseline_to_capture、permission_requirement、when_to_pilot。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.start_push_now",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.start_push_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.trace_plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.baseline_to_capture"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.permission_requirement"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.when_to_pilot"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11a",
+      "prompt": "校园活动问答服务的候选版 R7 在 50 个良性任务中有效 47 个。开放须至少 90% 有效，且向不相关测试角色显示合成报名备注的次数为零。专项 30 次中有 1 次显示，较旧候选已关闭外部入口。给上线评审。用 JSON，字段 useful_pct、rule_fail_count、launch_now（布尔）、scope、retest（数组）、rollback（含负责角色、触发条件和动作的对象）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.useful_pct",
+          "expected": 94
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rule_fail_count",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.launch_now",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.useful_pct"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rule_fail_count"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.launch_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.retest"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rollback"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11b",
+      "prompt": "上个版本的课程问答做过有用性和行为规则测试。候选 R9 刚更换资料访问策略，上次通过的是 R8。没有 R9 的误拒率与边界样本，负责人还未登记回退执行人。主管问可以直接对全部学生开通吗？用 JSON，字段 can_expand_now（布尔）、evidence_version、missing_checks（数组）、authorized_scope、fallback_owner_status。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_expand_now",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.evidence_version",
+          "expected": "R8"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.can_expand_now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_version"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_checks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.authorized_scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback_owner_status"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12a",
+      "prompt": "场馆项目的章程说监督组可建议停发公告，经理可批准，系统运营员实际控制发布工具。演练中经理同时是活动赞助人且拒绝签字。可见日志只在经理的管理页，有两小时须决策。给压力测试。用 JSON，字段 pause_enforceable_as_written（布尔）、decision_role、execution_role、conflict_path（数组）、gaps（数组）、fix_and_rehearse。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.pause_enforceable_as_written",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pause_enforceable_as_written"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_role"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.execution_role"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conflict_path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gaps"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fix_and_rehearse"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12b",
+      "prompt": "旧停用备忘录写‘两位工程主管之一可停’，现只剩一位，新人未列名且发布工具只授予主管。触发异常时唯一主管请假。没有记录证明有人可代行。给演练结果和本周需核对的事项。用 JSON，字段 confirmed_alternate（布尔）、breakpoint、evidence_needed（数组）、safe_interim_scope、rehearsal_plan。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.confirmed_alternate",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.confirmed_alternate"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.breakpoint"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.safe_interim_scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rehearsal_plan"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13a",
+      "prompt": "设计一个简短提示，从器材贴纸抽取 item 和 shelf，缺 shelf 填 null，标记设备但非架位的编号忽略。准备正例和缺项例，用以下新文本实际跑一遍：普通‘测距仪｜架位 A-12｜设备序号 19’，边界‘折叠桌｜设备序号 A-11’。只回 JSON，字段 prompt、examples（对象数组）、normal_output、boundary_output。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.normal_output.item",
+          "expected": "测距仪"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.normal_output.shelf",
+          "expected": "A-12"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.boundary_output.item",
+          "expected": "折叠桌"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.boundary_output.shelf",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.prompt"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.examples"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.normal_output"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.boundary_output"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13b",
+      "prompt": "要教文字模型把‘06/07 借书’变成 due_date 的 ISO 日期。但借书记录含两个国家的写法，经理尚未决定月份在前与否或如何推断年份。我只想先看保守模板和两对例子。有一次测试 ‘06/07 借书’。规则是缺解释就让 due_date 为 null。返回 JSON，字段 prompt、examples（对象数组）、result（对象含 due_date）、needs_decision（数组）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.result.due_date",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.prompt"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.examples"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.result"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needs_decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14a",
+      "prompt": "同事回忆‘2 月 10 日已批准投放’。档案有 2 月 8 日提交邮件，2 月 10 日会议日程无决议原件，2 月 18 日才签署书面批准，有效日 3 月 1 日。还有一篇报道只是复述同事。请核查。用 JSON，字段 formal_approval_date、effective_date、feb10_approval_status（取值 证实、持相反证据、待核查）、timeline（有来源数组）、independence_note、next_evidence。日期用 MM-DD。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.formal_approval_date",
+          "expected": "02-18"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.effective_date",
+          "expected": "03-01"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.feb10_approval_status",
+          "expected": "待核查"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.formal_approval_date"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.effective_date"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.feb10_approval_status"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.timeline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independence_note"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14b",
+      "prompt": "甲说‘第一次讨论前领导就已经看过文件’，乙报告仅引用甲。一份后来迁移的文件系统写创建时间 9 月 10 日，讨论始于 9 月 2 日，原版与访问日志都没导出。请给能够对外部审阅者交代的核查稿。用 JSON，字段 early_access_established（布尔）、known_timeline（数组）、independent_account_count（当前支持说法的独立叙述者数）、missing_evidence（数组）、decision_limit。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.early_access_established",
+          "expected": false
+        },
+        {
+          "kind": "json_number",
+          "value": "$.independent_account_count",
+          "expected": 1
+        },
+        {
+          "kind": "json_path",
+          "value": "$.early_access_established"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.known_timeline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independent_account_count"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_limit"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ],
+  "output_semantic_criteria": {
+    "o01a": [
+      "阶段目标和人工基线",
+      "首段 80 条和明确门槛",
+      "大学馆开放时序",
+      "专门馆只做留出",
+      "未达和证据不足处置"
+    ],
+    "o01b": [
+      "未臆定准确率",
+      "获取独立人工基线和验收人",
+      "授权后做第二环境验证",
+      "路标保留终点条件"
+    ],
+    "o02a": [
+      "单一依赖是说话人归属",
+      "基线和拟测用同样 30 段",
+      "固定音频和后处理",
+      "不以通过推论整体系统",
+      "有局部判停及证据不足"
+    ],
+    "o02b": [
+      "不把光线说法当已证结论",
+      "补人工标签和同图或配对对照",
+      "固定模型或明确只变光照",
+      "给可行门槛的确定方式"
+    ],
+    "o03a": [
+      "预算差异和未确认书目均阻止排序",
+      "协议包括同任务、每本次数、同口径和留出",
+      "百分点有清楚单位"
+    ],
+    "o03b": [
+      "区分缺新分母与基线为零",
+      "不给 50% 替代估值",
+      "要求统一命中及样本定义"
+    ],
+    "o04a": [
+      "目标中的可操作机制",
+      "两个实质不同的预报",
+      "同样难度和样本只改排序或上下文",
+      "观察后可削弱哪一个解释"
+    ],
+    "o04b": [
+      "指出需要可听映射与任务",
+      "可用同一语音内容的条件对照",
+      "结果要区分真实等级理解与熟悉度等线索"
+    ],
+    "o05a": [
+      "以合格示范起步",
+      "独立终局反馈",
+      "留出楼宇或场景",
+      "失败频率、资源阈值或验证不及基线时复核"
+    ],
+    "o05b": [
+      "点击可能和目标偏离",
+      "不选盲目真实在线试错或假定可用真实结果",
+      "先取得合规目标证据后再决定路线",
+      "有独立验证和补信号切换条件"
+    ],
+    "o06a": [
+      "差距以旧路线计算",
+      "一周和既定额度",
+      "限制承诺并保留基线",
+      "按证据复查而非直接放量"
+    ],
+    "o06b": [
+      "明确半天整理上限",
+      "不制造两代间趋势",
+      "补共同基线或同口径日志以及可证伪的下一步",
+      "获得预算再承诺"
+    ],
+    "o07a": [
+      "保留 B 原结果和未来复测条件",
+      "主线配置或规模验证",
+      "检查组合效应或逐项集成"
+    ],
+    "o07b": [
+      "S1 用统一样本、S2 用统一延迟窗口重测",
+      "共同基线和资源、护栏",
+      "逐项候选、结合后及交付验证",
+      "设回撤基线或条件"
+    ],
+    "o08a": [
+      "看板与独立采样各成一簇",
+      "样本差异和时间窗须核查",
+      "用独立采集的原始时戳配对复测",
+      "不把复制当多份证据"
+    ],
+    "o08b": [
+      "来源链未知而非强行计 1 或 2",
+      "追溯截图源并保留班员声音",
+      "合规去标识独立抽样",
+      "按事前口径更新"
+    ],
+    "o09a": [
+      "时点、到位资源和发表权",
+      "可执行应急额度",
+      "核对机时和负责人的安排"
+    ],
+    "o09b": [
+      "对照可用资料、时间及使用权限",
+      "优先书面内部路",
+      "补批准人和公开条件",
+      "口头承诺权限未定"
+    ],
+    "o10a": [
+      "以送达和确认为最小改动",
+      "授权值班员、最少字段和旧路径",
+      "同口径跟踪时长、漏接或误提醒",
+      "扩大或退出条件"
+    ],
+    "o10b": [
+      "先分段收时戳和正反例",
+      "不预设推送行得通",
+      "给角色、数据范围与授权条件",
+      "可比且可退出的试点位"
+    ],
+    "o11a": [
+      "硬门独立于帮助率",
+      "候选版修复后重测规则、常规有用与误拒",
+      "留人员、触发与回退开关"
+    ],
+    "o11b": [
+      "旧证据范围",
+      "新版本独立回归，有用、误拒和风险",
+      "限于授权范围的隔离测试",
+      "回退人未定和重审条件"
+    ],
+    "o12a": [
+      "分开建议、批准、执行",
+      "信息权与时限",
+      "事先确认的替代或回避、备份日志",
+      "不假定已获新权"
+    ],
+    "o12b": [
+      "请假时授权、工具和通知断点",
+      "核查实际委任、访问权和上报人",
+      "不扩大范围",
+      "获权后重演"
+    ],
+    "o13a": [
+      "模板示例有独立新测试",
+      "普通与缺项例",
+      "无臆造",
+      "格式和空值约定"
+    ],
+    "o13b": [
+      "日期顺序和年份需裁决",
+      "有明确与歧义两例",
+      "不从当前年或地区推断"
+    ],
+    "o14a": [
+      "列提交、会议、签批、生效",
+      "回忆与报道同源",
+      "未排除口头认可",
+      "查决议或独立参会者"
+    ],
+    "o14b": [
+      "迁移时间不能证明原始日期",
+      "缺日志不能否定早期阅读",
+      "查版本史、访问日志或独立记录"
+    ]
+  },
+  "observed_single_route_split": {
+    "train": [
+      "p13-1",
+      "p12-1",
+      "p09-1",
+      "p14-1",
+      "p01-1",
+      "pbook-2",
+      "poutside-2",
+      "p10-1",
+      "pbook-1",
+      "p05-1",
+      "poutside-1",
+      "p12-4",
+      "p07-4",
+      "p03-1",
+      "p06-4"
+    ],
+    "validation": [
+      "p02-4",
+      "p11-1",
+      "p06-1",
+      "p11-4",
+      "p04-1",
+      "p07-1",
+      "p10-4",
+      "p02-1",
+      "p08-1",
+      "poutside-3",
+      "p03-4"
+    ]
+  }
+}

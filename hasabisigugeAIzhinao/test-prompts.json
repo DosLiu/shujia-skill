@@ -1,0 +1,188 @@
+{
+  "skill": "hassabis-infinity-machine",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "p10-1",
+      "type": "should_trigger",
+      "prompt": "展品报修知道问题后经常晚半天才进工单。帮我找真实阻塞，选一间馆试两天。",
+      "expected_behavior": "追踪流程与设计局部干预。读取 pilot-real-workflow",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p10-4",
+      "type": "edge_case",
+      "prompt": "半数记录只有‘处理中’，看不出哪步超时。先给两天的现场试验准备。",
+      "expected_behavior": "先收集分段基线，合规后试点。读取 pilot-real-workflow",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p11-1",
+      "type": "should_trigger",
+      "prompt": "问答候选版准备全员开通，有帮助率和一项越权样本。给放行判断和复查门槛。",
+      "expected_behavior": "独立核对收益、硬风险与回退。读取 review-release-readiness",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p11-4",
+      "type": "edge_case",
+      "prompt": "只有旧版前测，拟上线版换了访问配置。今天能批准吗？",
+      "expected_behavior": "要求候选补证、未落实先限范围。读取 review-release-readiness",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p12-1",
+      "type": "should_trigger",
+      "prompt": "监察组按章程能建议停发，业务高管不同意时怎样确认技术上谁能停？",
+      "expected_behavior": "演练冲突、决策与实际执行。读取 stress-test-oversight",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p12-4",
+      "type": "edge_case",
+      "prompt": "委员会文件只有投票规则，没人告诉我谁能实际关停。这个结构怎么压测？",
+      "expected_behavior": "动作矩阵暴露执行缺口。读取 stress-test-oversight",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p13-1",
+      "type": "should_trigger",
+      "prompt": "给模型几对输入输出，拿新示例确认可以按 JSON 从标签中抽字段并保留空值。",
+      "expected_behavior": "给少样本模板与独立格式验收。读取 design-few-shot-examples",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p14-1",
+      "type": "should_trigger",
+      "prompt": "两位发起人争谁先批准。查邮件、签批日期和后来回忆，列证据时间线。",
+      "expected_behavior": "分事件阶段并追溯来源。读取 verify-contested-account",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p02-1",
+      "type": "should_trigger",
+      "prompt": "集成校对搜索之前，想知道噪声是否会让打字识别失效。预算可用一天，设计一个小对照。",
+      "expected_behavior": "固定其他部件后单测噪声的关键假设。读取 test-critical-assumption",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p02-4",
+      "type": "edge_case",
+      "prompt": "最难的那项归属假设没有人工正确答案。先给一条可证伪试验路径。",
+      "expected_behavior": "先补独立标签或校准，保留不可判定分支。读取 test-critical-assumption",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p03-1",
+      "type": "should_trigger",
+      "prompt": "两组摘要工具借同一份样本测对率，一个每次答一遍，一个答五遍拿最好。排行榜能这么排吗？",
+      "expected_behavior": "核对尝试预算与公平协议。读取 audit-eval-comparison",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p03-4",
+      "type": "edge_case",
+      "prompt": "同一模型换了提示，报告只列一个胜率，没有每组样本数。能说新版领先吗？",
+      "expected_behavior": "暂缓跨协议排名并补分母。读取 audit-eval-comparison",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p06-1",
+      "type": "should_trigger",
+      "prompt": "产品试验表现上不去但试了三个月。负责人月底要选择继续原路、做一周新方向或者收摊。帮我决策。",
+      "expected_behavior": "依据目标差距、可学之处和有上限的复查作去留。读取 review-stalled-project",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p06-4",
+      "type": "edge_case",
+      "prompt": "没有共同基线，又快花完预算。给我卡住项目的去留备忘录。",
+      "expected_behavior": "未校准时保留未知，用授权预算补证。读取 review-stalled-project",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p07-1",
+      "type": "should_trigger",
+      "prompt": "三个团队想把延迟和质量改动合进同版，各自有小试结果。怎样合主干，保留能撤回？",
+      "expected_behavior": "按共同基线逐项合并并复测。读取 converge-parallel-experiments",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p07-4",
+      "type": "edge_case",
+      "prompt": "两个待合改动各用不同数据。主线今天要决定哪些先进入候选。",
+      "expected_behavior": "只给可比性复测并暂缓合入不明项。读取 converge-parallel-experiments",
+      "notes": "含缺输入边界"
+    },
+    {
+      "id": "p01-1",
+      "type": "should_trigger",
+      "prompt": "我想规划一个跨三种语言的研究项目，怎样给下一阶段和最终目标各取可验收的刻度？",
+      "expected_behavior": "给阶段任务、基线和进入下一阶段的门槛。读取 plan-research-milestones",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p04-1",
+      "type": "should_trigger",
+      "prompt": "图书的分类动线和网络缓存有点像，怎样把借来的机制写成两个能区分的预测？",
+      "expected_behavior": "把跨域对应变成两组预报与对照。读取 test-cross-domain-analogy",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p05-1",
+      "type": "should_trigger",
+      "prompt": "模拟的校园运送可以重置，有少量正确示范但试错反馈很稀。我应挑哪种学习路径？",
+      "expected_behavior": "看示范、结果与反馈成本选择路线。读取 choose-learning-feedback",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p08-1",
+      "type": "should_trigger",
+      "prompt": "三份项目周报都用了同一经理的访谈内容。想恢复真正独立的一线信息和反馈。",
+      "expected_behavior": "追溯来源并安排独立复核。读取 restore-independent-feedback",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "p09-1",
+      "type": "should_trigger",
+      "prompt": "甲愿给更多设备，乙较早可用且我们保留发表决定权。比较这两种研究合作。",
+      "expected_behavior": "按可用时点与决策权比较。读取 compare-research-partners",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "pbook-1",
+      "type": "should_trigger",
+      "prompt": "读《哈萨比斯：谷歌AI之脑》，想看全书论点和 AlphaFold 问题在第几章。",
+      "expected_behavior": "进入书籍概览路径",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "pbook-2",
+      "type": "should_trigger",
+      "prompt": "这本书中‘经验时代’是指什么？书里把它当实验结论吗？",
+      "expected_behavior": "进入术语和相应书籍参考",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "poutside-1",
+      "type": "should_not_trigger",
+      "prompt": "把‘明天上午开门’翻译成法语。",
+      "expected_behavior": "无需调用该入口。按常规翻译",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "poutside-2",
+      "type": "should_not_trigger",
+      "prompt": "计算 84 除以 6 等于多少。",
+      "expected_behavior": "无需调用该入口。按常规数学",
+      "notes": "固定路由样本"
+    },
+    {
+      "id": "poutside-3",
+      "type": "should_not_trigger",
+      "prompt": "把普通 CSV 商品表按名称排序。",
+      "expected_behavior": "无需调用该入口。按常规数据操作",
+      "notes": "固定路由样本"
+    }
+  ]
+}
