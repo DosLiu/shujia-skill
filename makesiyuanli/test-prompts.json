@@ -1,0 +1,338 @@
+{
+  "skill": "makesiyuanli",
+  "version": "0.1.0",
+  "source_book": "马斯克原理 — 埃里克·乔根森",
+  "darwin_compatible": true,
+  "minimum_pass_rate": 0.8,
+  "test_cases": [
+    {
+      "id": "route-01",
+      "type": "should_trigger",
+      "prompt": "马斯克说的有用性怎么算？两个试点覆盖不同人数、每人改变也不同。",
+      "expected_behavior": "在单入口分流到 compare-benefit；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-02",
+      "type": "should_trigger",
+      "prompt": "用马斯克的第一性原理梳理行业惯例、硬约束和推论。",
+      "expected_behavior": "在单入口分流到 check-first-principles；多入口走 check-first-principles",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-03",
+      "type": "should_trigger",
+      "prompt": "这个部件的物料成本下限和白痴指数怎么核？材料用量和报价都齐。",
+      "expected_behavior": "在单入口分流到 estimate-material-cost；多入口走 estimate-material-cost",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-04",
+      "type": "should_trigger",
+      "prompt": "如果月产量增加百倍成本还是贵，怎么用极限思维诊断？",
+      "expected_behavior": "在单入口分流到 test-limiting-cases；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-05",
+      "type": "should_trigger",
+      "prompt": "我转行前想搭一棵语义树，接触一个新领域先学什么？",
+      "expected_behavior": "在单入口分流到 learn-with-knowledge-tree；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-06",
+      "type": "should_trigger",
+      "prompt": "拿可用的试作找目标客户演示，按实际行为决定优先开发哪些功能。",
+      "expected_behavior": "在单入口分流到 prototype-feedback；多入口走 prototype-feedback",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-07",
+      "type": "should_trigger",
+      "prompt": "设计和车间各录一遍数据，找实际执行的人，把接口重复查清。",
+      "expected_behavior": "在单入口分流到 trace-frontline-issue；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-08",
+      "type": "should_trigger",
+      "prompt": "准备一份面试，用候选人解决过的难题核对他的个人贡献。",
+      "expected_behavior": "在单入口分流到 interview-for-evidence；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-09",
+      "type": "should_trigger",
+      "prompt": "按马斯克五步法把现在的业务流程检查一遍，看看最后哪步值得自动化。",
+      "expected_behavior": "在单入口分流到 five-step-algorithm；多入口走 five-step-algorithm",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-10",
+      "type": "should_trigger",
+      "prompt": "如何在能回退的范围做小样试验并设停止条件？",
+      "expected_behavior": "在单入口分流到 plan-recoverable-test；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-11",
+      "type": "should_trigger",
+      "prompt": "内容准备、外部授权和整体验收怎么并行排期？算关键合流。",
+      "expected_behavior": "在单入口分流到 schedule-parallel-work；多入口走 schedule-parallel-work",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-12",
+      "type": "should_trigger",
+      "prompt": "一条产线的三台设备产能不同，查哪项制约整体有效吞吐。",
+      "expected_behavior": "在单入口分流到 find-throughput-constraint；多入口走 find-throughput-constraint",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-13",
+      "type": "should_trigger",
+      "prompt": "小产量的新硬件怎么找第一批愿意高价买的客户，再往平价版本走？",
+      "expected_behavior": "在单入口分流到 stage-market-entry；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-14",
+      "type": "should_trigger",
+      "prompt": "本周有工资到期和数个项目可延期，先梳理企业能活下去的里程碑。",
+      "expected_behavior": "在单入口分流到 protect-survival-milestone；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-15",
+      "type": "should_trigger",
+      "prompt": "供应商交付三天，自建不确定会更快，想核对自制和外协接口。",
+      "expected_behavior": "在单入口分流到 review-delivery-boundary；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-16",
+      "type": "should_trigger",
+      "prompt": "我们做公益服务，想看实际受益者、付费人和资助缺口。",
+      "expected_behavior": "在单入口分流到 test-payment-path；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-17",
+      "type": "should_trigger",
+      "prompt": "周会只报告件数，给团队找真正的结果指标和代理指标。",
+      "expected_behavior": "在单入口分流到 choose-progress-metric；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-18",
+      "type": "should_trigger",
+      "prompt": "检查主账号停用以后备用点的文档能不能独立恢复。",
+      "expected_behavior": "在单入口分流到 check-support-interruption；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-19",
+      "type": "should_trigger",
+      "prompt": "这组每周会议很多人旁听，按参会者和决策价值减频。",
+      "expected_behavior": "在单入口分流到 trim-meetings；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "route-20",
+      "type": "should_trigger",
+      "prompt": "有两款柜台牌外形和可读性拿不准，把设计取舍转成可观察条件。",
+      "expected_behavior": "在单入口分流到 inspect-product-design；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "fp-a",
+      "type": "should_trigger",
+      "prompt": "行业一直只接受纸表，我要检验改电子录入有没有底层障碍。请用马斯克的框架列先验事实和反证。",
+      "expected_behavior": "在单入口分流到 check-first-principles；多入口走 check-first-principles",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "fp-b",
+      "type": "should_trigger",
+      "prompt": "供应商说从未有人做成，不等于不可行。用物理约束和已知事实判断能否尝试。",
+      "expected_behavior": "在单入口分流到 check-first-principles；多入口走 check-first-principles",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "cost-a",
+      "type": "should_trigger",
+      "prompt": "BOM 有用量和报价，请算材料理论下限，并和同币种成品价比较。",
+      "expected_behavior": "在单入口分流到 estimate-material-cost；多入口走 estimate-material-cost",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "cost-b",
+      "type": "should_trigger",
+      "prompt": "复算 magic-wand number 和成品相对原料的倍率。",
+      "expected_behavior": "在单入口分流到 estimate-material-cost；多入口走 estimate-material-cost",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "proto-a",
+      "type": "should_trigger",
+      "prompt": "用客户实际操作验证这个数字产品原型，我需要观察表和修订决定。",
+      "expected_behavior": "在单入口分流到 prototype-feedback；多入口走 prototype-feedback",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "proto-b",
+      "type": "should_trigger",
+      "prompt": "试用时一个功能有实际点击、另一个只有正面口头反馈，帮我筛选下版。",
+      "expected_behavior": "在单入口分流到 prototype-feedback；多入口走 prototype-feedback",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "alg-a",
+      "type": "should_trigger",
+      "prompt": "需求还没溯源，重复步骤也没删，就准备自动化。用《马斯克原理》的工程算法审查。",
+      "expected_behavior": "在单入口分流到 five-step-algorithm；多入口走 five-step-algorithm",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "alg-b",
+      "type": "should_trigger",
+      "prompt": "对现有工序逐项质疑和精简，决定何时才适合提速和上脚本。",
+      "expected_behavior": "在单入口分流到 five-step-algorithm；多入口走 five-step-algorithm",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "parallel-a",
+      "type": "should_trigger",
+      "prompt": "列供应、签约、内部研发之间谁真要等谁，给最早合流日。",
+      "expected_behavior": "在单入口分流到 schedule-parallel-work；多入口走 schedule-parallel-work",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "parallel-b",
+      "type": "should_trigger",
+      "prompt": "不是所有长任务都有先决条件，请帮我排出可以现在并行推进的工作。",
+      "expected_behavior": "在单入口分流到 schedule-parallel-work；多入口走 schedule-parallel-work",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "capacity-a",
+      "type": "should_trigger",
+      "prompt": "装配 A 跑得很快但发货不增，如何从缺料和积压查到系统约束？",
+      "expected_behavior": "在单入口分流到 find-throughput-constraint；多入口走 find-throughput-constraint",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "capacity-b",
+      "type": "should_trigger",
+      "prompt": "算这条串联生产线理论吞吐和真实阻塞工序，再判断改完会不会转移。",
+      "expected_behavior": "在单入口分流到 find-throughput-constraint；多入口走 find-throughput-constraint",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "near-fp",
+      "type": "should_trigger",
+      "prompt": "我关心《马斯克原理》的极限思维，把量产规模拉到极端，找限制变量。",
+      "expected_behavior": "在单入口分流到 test-limiting-cases；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "near-cost",
+      "type": "should_trigger",
+      "prompt": "按《马斯克原理》把订单完成结果换算成每周验收通过率，记录指标分母。",
+      "expected_behavior": "在单入口分流到 choose-progress-metric；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "near-proto",
+      "type": "should_trigger",
+      "prompt": "用书中容错思路，规定隔离测试可以失败到什么程度以及怎么回退。",
+      "expected_behavior": "在单入口分流到 plan-recoverable-test；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "near-alg",
+      "type": "should_trigger",
+      "prompt": "重复登记引起两组互相推责，先到一线查谁负责、为什么冲突。",
+      "expected_behavior": "在单入口分流到 trace-frontline-issue；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "near-parallel",
+      "type": "should_trigger",
+      "prompt": "今天只需店长和运营决定时段，其余议程是通报，帮我把例会缩短。",
+      "expected_behavior": "在单入口分流到 trim-meetings；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "near-capacity",
+      "type": "should_trigger",
+      "prompt": "外协交期达不了 SLA，比较自建能力、现有供应方、替代供应方和试点。",
+      "expected_behavior": "在单入口分流到 review-delivery-boundary；多入口走 the-book-of-elon-reference",
+      "notes": "区分晋级入口和原书内的近邻意图。"
+    },
+    {
+      "id": "edge-division",
+      "type": "edge_case",
+      "prompt": "按材料下限的做法先算，我知道用量，主材还没报价。",
+      "expected_behavior": "在单入口分流到 estimate-material-cost；多入口走 estimate-material-cost",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "edge-delete",
+      "type": "edge_case",
+      "prompt": "想把正式流程唯一的一项审批删掉看能不能提速，目前无替代记录。按五步法先判断。",
+      "expected_behavior": "在单入口分流到 five-step-algorithm；多入口走 five-step-algorithm",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "edge-parallel",
+      "type": "edge_case",
+      "prompt": "排项目依赖，供应日期未知，先告诉我能不能对外承诺。",
+      "expected_behavior": "在单入口分流到 schedule-parallel-work；多入口走 schedule-parallel-work",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "lookup-overview",
+      "type": "should_trigger",
+      "prompt": "按《马斯克原理》的目录讲讲四部分是什么。",
+      "expected_behavior": "在单入口分流到 overview；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "lookup-glossary",
+      "type": "should_trigger",
+      "prompt": "查《马斯克原理》里「大过滤器」是什么意思，给书中的位置。",
+      "expected_behavior": "在单入口分流到 glossary；多入口走 the-book-of-elon-reference",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "negative-book",
+      "type": "should_not_trigger",
+      "prompt": "请按李善友《第一性原理》的三洽方法核对一个判断。",
+      "expected_behavior": "按原请求执行，书籍入口不触发",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "negative-translate",
+      "type": "should_not_trigger",
+      "prompt": "只把这句英文直接翻译成中文：The shelf is full.",
+      "expected_behavior": "按原请求执行，书籍入口不触发",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "negative-weather",
+      "type": "should_not_trigger",
+      "prompt": "下周广州天气怎样？",
+      "expected_behavior": "按原请求执行，书籍入口不触发",
+      "notes": "单入口和多入口分别检查。"
+    },
+    {
+      "id": "negative-directory",
+      "type": "should_not_trigger",
+      "prompt": "把这五个文件名按字母顺序排列。",
+      "expected_behavior": "按原请求执行，书籍入口不触发",
+      "notes": "单入口和多入口分别检查。"
+    }
+  ]
+}

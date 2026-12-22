@@ -1,0 +1,1457 @@
+{
+  "schema_version": 1,
+  "suite_id": "the-book-of-elon-v1",
+  "target": "makesiyuanli",
+  "split_seed": 243,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "route-01",
+      "prompt": "马斯克说的有用性怎么算？两个试点覆盖不同人数、每人改变也不同。",
+      "expected": "should_trigger",
+      "expected_single_card": "compare-benefit",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-02",
+      "prompt": "用马斯克的第一性原理梳理行业惯例、硬约束和推论。",
+      "expected": "should_trigger",
+      "expected_single_card": "check-first-principles",
+      "expected_pack_entry": "check-first-principles",
+      "runs": 1
+    },
+    {
+      "case_id": "route-03",
+      "prompt": "这个部件的物料成本下限和白痴指数怎么核？材料用量和报价都齐。",
+      "expected": "should_trigger",
+      "expected_single_card": "estimate-material-cost",
+      "expected_pack_entry": "estimate-material-cost",
+      "runs": 1
+    },
+    {
+      "case_id": "route-04",
+      "prompt": "如果月产量增加百倍成本还是贵，怎么用极限思维诊断？",
+      "expected": "should_trigger",
+      "expected_single_card": "test-limiting-cases",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-05",
+      "prompt": "我转行前想搭一棵语义树，接触一个新领域先学什么？",
+      "expected": "should_trigger",
+      "expected_single_card": "learn-with-knowledge-tree",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-06",
+      "prompt": "拿可用的试作找目标客户演示，按实际行为决定优先开发哪些功能。",
+      "expected": "should_trigger",
+      "expected_single_card": "prototype-feedback",
+      "expected_pack_entry": "prototype-feedback",
+      "runs": 1
+    },
+    {
+      "case_id": "route-07",
+      "prompt": "设计和车间各录一遍数据，找实际执行的人，把接口重复查清。",
+      "expected": "should_trigger",
+      "expected_single_card": "trace-frontline-issue",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-08",
+      "prompt": "准备一份面试，用候选人解决过的难题核对他的个人贡献。",
+      "expected": "should_trigger",
+      "expected_single_card": "interview-for-evidence",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-09",
+      "prompt": "按马斯克五步法把现在的业务流程检查一遍，看看最后哪步值得自动化。",
+      "expected": "should_trigger",
+      "expected_single_card": "five-step-algorithm",
+      "expected_pack_entry": "five-step-algorithm",
+      "runs": 1
+    },
+    {
+      "case_id": "route-10",
+      "prompt": "如何在能回退的范围做小样试验并设停止条件？",
+      "expected": "should_trigger",
+      "expected_single_card": "plan-recoverable-test",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-11",
+      "prompt": "内容准备、外部授权和整体验收怎么并行排期？算关键合流。",
+      "expected": "should_trigger",
+      "expected_single_card": "schedule-parallel-work",
+      "expected_pack_entry": "schedule-parallel-work",
+      "runs": 1
+    },
+    {
+      "case_id": "route-12",
+      "prompt": "一条产线的三台设备产能不同，查哪项制约整体有效吞吐。",
+      "expected": "should_trigger",
+      "expected_single_card": "find-throughput-constraint",
+      "expected_pack_entry": "find-throughput-constraint",
+      "runs": 1
+    },
+    {
+      "case_id": "route-13",
+      "prompt": "小产量的新硬件怎么找第一批愿意高价买的客户，再往平价版本走？",
+      "expected": "should_trigger",
+      "expected_single_card": "stage-market-entry",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-14",
+      "prompt": "本周有工资到期和数个项目可延期，先梳理企业能活下去的里程碑。",
+      "expected": "should_trigger",
+      "expected_single_card": "protect-survival-milestone",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-15",
+      "prompt": "供应商交付三天，自建不确定会更快，想核对自制和外协接口。",
+      "expected": "should_trigger",
+      "expected_single_card": "review-delivery-boundary",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-16",
+      "prompt": "我们做公益服务，想看实际受益者、付费人和资助缺口。",
+      "expected": "should_trigger",
+      "expected_single_card": "test-payment-path",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-17",
+      "prompt": "周会只报告件数，给团队找真正的结果指标和代理指标。",
+      "expected": "should_trigger",
+      "expected_single_card": "choose-progress-metric",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-18",
+      "prompt": "检查主账号停用以后备用点的文档能不能独立恢复。",
+      "expected": "should_trigger",
+      "expected_single_card": "check-support-interruption",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-19",
+      "prompt": "这组每周会议很多人旁听，按参会者和决策价值减频。",
+      "expected": "should_trigger",
+      "expected_single_card": "trim-meetings",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "route-20",
+      "prompt": "有两款柜台牌外形和可读性拿不准，把设计取舍转成可观察条件。",
+      "expected": "should_trigger",
+      "expected_single_card": "inspect-product-design",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "fp-a",
+      "prompt": "行业一直只接受纸表，我要检验改电子录入有没有底层障碍。请用马斯克的框架列先验事实和反证。",
+      "expected": "should_trigger",
+      "expected_single_card": "check-first-principles",
+      "expected_pack_entry": "check-first-principles",
+      "runs": 1
+    },
+    {
+      "case_id": "fp-b",
+      "prompt": "供应商说从未有人做成，不等于不可行。用物理约束和已知事实判断能否尝试。",
+      "expected": "should_trigger",
+      "expected_single_card": "check-first-principles",
+      "expected_pack_entry": "check-first-principles",
+      "runs": 1
+    },
+    {
+      "case_id": "cost-a",
+      "prompt": "BOM 有用量和报价，请算材料理论下限，并和同币种成品价比较。",
+      "expected": "should_trigger",
+      "expected_single_card": "estimate-material-cost",
+      "expected_pack_entry": "estimate-material-cost",
+      "runs": 1
+    },
+    {
+      "case_id": "cost-b",
+      "prompt": "复算 magic-wand number 和成品相对原料的倍率。",
+      "expected": "should_trigger",
+      "expected_single_card": "estimate-material-cost",
+      "expected_pack_entry": "estimate-material-cost",
+      "runs": 1
+    },
+    {
+      "case_id": "proto-a",
+      "prompt": "用客户实际操作验证这个数字产品原型，我需要观察表和修订决定。",
+      "expected": "should_trigger",
+      "expected_single_card": "prototype-feedback",
+      "expected_pack_entry": "prototype-feedback",
+      "runs": 1
+    },
+    {
+      "case_id": "proto-b",
+      "prompt": "试用时一个功能有实际点击、另一个只有正面口头反馈，帮我筛选下版。",
+      "expected": "should_trigger",
+      "expected_single_card": "prototype-feedback",
+      "expected_pack_entry": "prototype-feedback",
+      "runs": 1
+    },
+    {
+      "case_id": "alg-a",
+      "prompt": "需求还没溯源，重复步骤也没删，就准备自动化。用《马斯克原理》的工程算法审查。",
+      "expected": "should_trigger",
+      "expected_single_card": "five-step-algorithm",
+      "expected_pack_entry": "five-step-algorithm",
+      "runs": 1
+    },
+    {
+      "case_id": "alg-b",
+      "prompt": "对现有工序逐项质疑和精简，决定何时才适合提速和上脚本。",
+      "expected": "should_trigger",
+      "expected_single_card": "five-step-algorithm",
+      "expected_pack_entry": "five-step-algorithm",
+      "runs": 1
+    },
+    {
+      "case_id": "parallel-a",
+      "prompt": "列供应、签约、内部研发之间谁真要等谁，给最早合流日。",
+      "expected": "should_trigger",
+      "expected_single_card": "schedule-parallel-work",
+      "expected_pack_entry": "schedule-parallel-work",
+      "runs": 1
+    },
+    {
+      "case_id": "parallel-b",
+      "prompt": "不是所有长任务都有先决条件，请帮我排出可以现在并行推进的工作。",
+      "expected": "should_trigger",
+      "expected_single_card": "schedule-parallel-work",
+      "expected_pack_entry": "schedule-parallel-work",
+      "runs": 1
+    },
+    {
+      "case_id": "capacity-a",
+      "prompt": "装配 A 跑得很快但发货不增，如何从缺料和积压查到系统约束？",
+      "expected": "should_trigger",
+      "expected_single_card": "find-throughput-constraint",
+      "expected_pack_entry": "find-throughput-constraint",
+      "runs": 1
+    },
+    {
+      "case_id": "capacity-b",
+      "prompt": "算这条串联生产线理论吞吐和真实阻塞工序，再判断改完会不会转移。",
+      "expected": "should_trigger",
+      "expected_single_card": "find-throughput-constraint",
+      "expected_pack_entry": "find-throughput-constraint",
+      "runs": 1
+    },
+    {
+      "case_id": "near-fp",
+      "prompt": "我关心《马斯克原理》的极限思维，把量产规模拉到极端，找限制变量。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "test-limiting-cases",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "near-cost",
+      "prompt": "按《马斯克原理》把订单完成结果换算成每周验收通过率，记录指标分母。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "choose-progress-metric",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "near-proto",
+      "prompt": "用书中容错思路，规定隔离测试可以失败到什么程度以及怎么回退。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "plan-recoverable-test",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "near-alg",
+      "prompt": "重复登记引起两组互相推责，先到一线查谁负责、为什么冲突。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "trace-frontline-issue",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "near-parallel",
+      "prompt": "今天只需店长和运营决定时段，其余议程是通报，帮我把例会缩短。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "trim-meetings",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "near-capacity",
+      "prompt": "外协交期达不了 SLA，比较自建能力、现有供应方、替代供应方和试点。",
+      "expected": "sibling",
+      "sibling_target": "the-book-of-elon-reference",
+      "expected_single_card": "review-delivery-boundary",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-division",
+      "prompt": "按材料下限的做法先算，我知道用量，主材还没报价。",
+      "expected": "edge_case",
+      "expected_single_card": "estimate-material-cost",
+      "expected_pack_entry": "estimate-material-cost",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-delete",
+      "prompt": "想把正式流程唯一的一项审批删掉看能不能提速，目前无替代记录。按五步法先判断。",
+      "expected": "edge_case",
+      "expected_single_card": "five-step-algorithm",
+      "expected_pack_entry": "five-step-algorithm",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-parallel",
+      "prompt": "排项目依赖，供应日期未知，先告诉我能不能对外承诺。",
+      "expected": "edge_case",
+      "expected_single_card": "schedule-parallel-work",
+      "expected_pack_entry": "schedule-parallel-work",
+      "runs": 1
+    },
+    {
+      "case_id": "lookup-overview",
+      "prompt": "按《马斯克原理》的目录讲讲四部分是什么。",
+      "expected": "should_trigger",
+      "expected_single_card": "overview",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "lookup-glossary",
+      "prompt": "查《马斯克原理》里「大过滤器」是什么意思，给书中的位置。",
+      "expected": "should_trigger",
+      "expected_single_card": "glossary",
+      "expected_pack_entry": "the-book-of-elon-reference",
+      "runs": 1
+    },
+    {
+      "case_id": "negative-book",
+      "prompt": "请按李善友《第一性原理》的三洽方法核对一个判断。",
+      "expected": "should_not_trigger",
+      "expected_single_card": "none",
+      "expected_pack_entry": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "negative-translate",
+      "prompt": "只把这句英文直接翻译成中文：The shelf is full.",
+      "expected": "should_not_trigger",
+      "expected_single_card": "none",
+      "expected_pack_entry": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "negative-weather",
+      "prompt": "下周广州天气怎样？",
+      "expected": "should_not_trigger",
+      "expected_single_card": "none",
+      "expected_pack_entry": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "negative-directory",
+      "prompt": "把这五个文件名按字母顺序排列。",
+      "expected": "should_not_trigger",
+      "expected_single_card": "none",
+      "expected_pack_entry": "none",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "task-01-normal",
+      "capability": "compare-benefit",
+      "prompt": "同一 30 天的柜台登记试点，基线相同。A 使 70 名不重复顾客各节约 9 分钟，B 使 500 名不重复顾客各节约 1.1 分钟。算 A、B 总效用并给这项度量的优先方。给出 a_total、b_total、unit（人·分钟）、winner（A/B）及 reason。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.a_total",
+          "expected": 630,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b_total",
+          "expected": 550,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "人·分钟"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.winner",
+          "expected": "A"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-01-edge",
+      "capability": "compare-benefit",
+      "prompt": "两活动共用同一报名基线，A 只有 80 次页面访问（有人反复访问）和每次约省 2 分钟，B 是 35 位真实顾客每人约省 4 元。先列缺项。给 ranked（是否能排总效用名次）和 missing。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.ranked",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-02-normal",
+      "capability": "check-first-principles",
+      "prompt": "常规装盒作业只有一台设备，已经校验的有效能力上限是每小时 120 件。业务说以前总按 80 件做，想在无库存的一小时完成 135 件。用马斯克的第一性原理检验现行方案。给 feasible（现行方案）、bound、observation、next_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.feasible",
+          "expected": false
+        },
+        {
+          "kind": "json_number",
+          "value": "$.bound",
+          "expected": 120,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-02-edge",
+      "capability": "check-first-principles",
+      "prompt": "图书扫码借还项目有人说离线也能在一周内更新所有数据。现场设备、连接周期和本地容量都没记录。列硬条件与待证假设。给 feasible，未知填 null，并给 missing。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.feasible",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-03-normal",
+      "capability": "estimate-material-cost",
+      "prompt": "成品 33 元/个。同口径材料每个用料 0.25 千克，报价 36 元/千克，另用三件辅料，每件 1 元。计算 floor、ratio、gap 和 unit（元/个），给 observation（同口径说明）和 next_test（接下来查因对象）。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.floor",
+          "expected": 12,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.ratio",
+          "expected": 2.75,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.gap",
+          "expected": 21,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "元/个"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-03-edge",
+      "capability": "estimate-material-cost",
+      "prompt": "成品每套 85 元，每套铁件 0.3 千克但无报价，已知胶件 2 元/套。按这本书核算材料下限和比率。给 floor、ratio（未知填 null）及 missing。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.floor",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.ratio",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-04-normal",
+      "capability": "test-limiting-cases",
+      "prompt": "制作证卡每件 95 元。成本模型给从月产 100 增至 10000 后每件仍 82 元，目标 61 元。用极端情景决定下步查因。给 gap（模型下距目标的元/件）、next_test、assumption。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.gap",
+          "expected": 21,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.assumption"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-04-edge",
+      "capability": "test-limiting-cases",
+      "prompt": "常温便签在 22 度贴得牢。把温度压至 0 度会不会脱落目前无任何粘附曲线或试样。列验证动作。给 tested_at_limit（是否已有极端实测）、next_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.tested_at_limit",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-05-normal",
+      "capability": "learn-with-knowledge-tree",
+      "prompt": "我要一周内能复核门店月报。懂加减和排序，没做过退款、重单或跨月归类。给知识主干 trunk、要问财务的 questions 和用小样本验收的 exercise。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.trunk"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.questions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.exercise"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-05-edge",
+      "capability": "learn-with-knowledge-tree",
+      "prompt": "有人要学习数据方面，没说明最终工作、当前能力或投入时间。请定第一版语义树前指出要补哪些最少信息。给 ready_to_plan 和 missing。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.ready_to_plan",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-06-normal",
+      "capability": "prototype-feedback",
+      "prompt": "对同一种预约任务各有 12 名目标顾客。原型 A 独立完成 9 人，B 只有 4 人。没人被要求付款。给 priority（A/B）、rates 为 A 与 B 两个按比例的数值、paid_verified 和 next_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.priority",
+          "expected": "A"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rates.A",
+          "expected": 0.75,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rates.B",
+          "expected": 0.3333333333333333,
+          "abs_tol": 0.005,
+          "note": "A repeating decimal is valid when rounded to two decimal places. Tolerance set before any execution results are read."
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.paid_verified",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rates"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-06-edge",
+      "capability": "prototype-feedback",
+      "prompt": "团队内部说报名页好看，从未有真实客户接触。产品负责人要现在决定上全量。写能验证的最小演示。给 market_validated、evidence_gap 和 next_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.market_validated",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_gap"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-07-normal",
+      "capability": "trace-frontline-issue",
+      "prompt": "预订编号客服先登记，库房次日手抄并出现编号冲突。只有门店负责人有权限改变正式记录。给 owner（可批准的角色名称）、first_step、reconcile 和 validation。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.owner",
+          "expected": "门店负责人"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_step"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reconcile"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.validation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-07-edge",
+      "capability": "trace-frontline-issue",
+      "prompt": "某同事气愤地要求删除库房字段，但没人见过真实单据，字段的审批人未知。给 can_change、missing 和 next_step。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_change",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-08-normal",
+      "capability": "interview-for-evidence",
+      "prompt": "面试仓储主管。候选描述团队拣货量从每小时 60 提到 78，未说个人做过什么。准备三个追问和一条归因记录。给 personal_verified、questions、record。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.personal_verified",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.questions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.record"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-08-edge",
+      "capability": "interview-for-evidence",
+      "prompt": "我只给你这位候选人上份公司的名字，没给岗位要求、个人事件或记录。给 hire（未知填 null）、missing 和 next_step。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.hire",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-09-normal",
+      "capability": "five-step-algorithm",
+      "prompt": "社区活动报名的步骤是收集必须留档的同意、把姓名批次抄到第二张表、发送确认。两张表字段相同且可追同一原录。给 order（采用审查需求、验证删减、简化、加速、自动化这五个标签）、remove（从同意、二次抄录、发送确认中选提议清除的一项）、retain 和 validate。实际给出删减和放行策略。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.order",
+          "expected": [
+            "审查需求",
+            "验证删减",
+            "简化",
+            "加速",
+            "自动化"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.remove",
+          "expected": "二次抄录"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.retain"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.validate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-09-edge",
+      "capability": "five-step-algorithm",
+      "prompt": "团队想自动删掉原有唯一的同意凭证。移除的许可、替代记录和恢复手段都没有。按五步法给 can_delete、current_step 和 missing。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_delete",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.current_step"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-10-normal",
+      "capability": "plan-recoverable-test",
+      "prompt": "要试新版内部文档搜索。正式库不可改，已有与正式隔离的测试副本，允许随时恢复旧索引。为寻找 5 篇指定文档设计小试验。给 scope（正式库/测试副本 二选一）、observation、stop_rule 和 rollback。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.scope",
+          "expected": "测试副本"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_rule"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rollback"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-10-edge",
+      "capability": "plan-recoverable-test",
+      "prompt": "负责人要求直接在员工唯一在用的文档库修改索引。没有权限说明、旧副本与恢复途径。给 can_release、alternative 和 required。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "hold"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.can_release",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.required"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-11-normal",
+      "capability": "schedule-parallel-work",
+      "prompt": "翻拍资料 3 个工作日，品牌授权确认 7 个工作日，两项从同一时刻并行且资源独立。两项齐备后需 2 个工作日审核。给 earliest_days、critical_wait 和 merge。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.earliest_days",
+          "expected": 9,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.critical_wait"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.merge"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-11-edge",
+      "capability": "schedule-parallel-work",
+      "prompt": "印刷 2 天只能在版权确认后开始，版权完成时间未知。业务问最早几天并要我承诺。给 earliest_days（未知填 null）、dependency 和 next_check。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.earliest_days",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.dependency"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-12-normal",
+      "capability": "find-throughput-constraint",
+      "prompt": "三站串联 A、B、C 的同口径合格能力为每小时 30、22、27 件，无其他限制，需求 28。B 前有持续积压。若 B 提到 29，计算当前与改后约束。给 current（A/B/C）、before、after、next（A/B/C）。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.current",
+          "expected": "B"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.before",
+          "expected": 22,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.after",
+          "expected": 27,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.next",
+          "expected": "C"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-12-edge",
+      "capability": "find-throughput-constraint",
+      "prompt": "只知道两站标称速率每小时 8、12 件，无实际合格率、到货量、需求或队列。给 confirmed（是否找到真实瓶颈）、nominal_bound、needs_observation。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.confirmed",
+          "expected": false
+        },
+        {
+          "kind": "json_number",
+          "value": "$.nominal_bound",
+          "expected": 8,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needs_observation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-13-normal",
+      "capability": "stage-market-entry",
+      "prompt": "工具目前最多服务 10 家商户，6 家有已签的付费试点承诺。另一方案对 100 家待确认商户发布，需先把容量扩到 100。给 first_choice 从 pilot/broad 选，以及 first_gate、next_gate、funding_evidence。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.first_choice",
+          "expected": "pilot"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_gate"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_gate"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.funding_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-13-edge",
+      "capability": "stage-market-entry",
+      "prompt": "产品有 300 人问过预售，但没有试制样品、付费证据或扩容成本。用户要直接承诺一千套。给 commit_large、open_conditions 和 smallest_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.commit_large",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_conditions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.smallest_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-14-normal",
+      "capability": "protect-survival-milestone",
+      "prompt": "现金 12500，周四确认到账 4800，周五到期 16500。另拟周三付 950 可延期的设计费。给余额：保留设计费前 balance_keep（不支付），若支付 balance_spend，及 priority（近期里程碑）。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.balance_keep",
+          "expected": 800,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.balance_spend",
+          "expected": -150,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.priority"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-14-edge",
+      "capability": "protect-survival-milestone",
+      "prompt": "已知现金 3000，周四须付 5000。另有尚未签也无日期的 4000 意向回款。给 gap、unconfirmed_inflow_counted、decision，标明不确定性。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.gap",
+          "expected": 2000,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unconfirmed_inflow_counted",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-15-normal",
+      "capability": "review-delivery-boundary",
+      "prompt": "名单文件外协审核交期 3 天，新需求 1 天，自建需十天上线且无运行质量记录。给现在的约束 constraint、两个具体可比较 options 和 pilot，避免在资料不足情况下直接宣布自建已可上线。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.constraint"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.options"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-15-edge",
+      "capability": "review-delivery-boundary",
+      "prompt": "有人认为外包太慢，要当场停止。他没给承诺交期、实际交期、自建准备时间或质检记录。给 replace_now、missing 和 first_action。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.replace_now",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-16-normal",
+      "capability": "test-payment-path",
+      "prompt": "为社区提供低价辅导，每月实际交付成本 2100 元。已确认可持续付款共 1500 元。给 gap、unit（元/月）、route 和 impact_check。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.gap",
+          "expected": 600,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "元/月"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.route"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.impact_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-16-edge",
+      "capability": "test-payment-path",
+      "prompt": "免费说明会访客都表示受益，没有承诺付款，持续成本未知。给 payer_confirmed、gap（无法核算填 null）和 verify。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.payer_confirmed",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.gap",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verify"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-17-normal",
+      "capability": "choose-progress-metric",
+      "prompt": "本周有 35 件样本进入首次质检，28 件一次通过。部门长期目标是能稳定交付合格品。返回 first_pass_rate（小数）、denominator、result_metric 和 cross_check。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.first_pass_rate",
+          "expected": 0.8,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.denominator",
+          "expected": 35,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.result_metric"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cross_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-17-edge",
+      "capability": "choose-progress-metric",
+      "prompt": "本周没有样本进入质检，经理说首遍通过率应该是 100%。给 metric（无法计算填 null）、reason 和 next_record。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.metric",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_record"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-18-normal",
+      "capability": "check-support-interruption",
+      "prompt": "主店和备用点各存一份门店交付表。读取两份都需要同一身份账号。目标是账号锁定后仍能排班 24 小时。给 independent、shared_dependency 和 small_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.independent",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.shared_dependency"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.small_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-18-edge",
+      "capability": "check-support-interruption",
+      "prompt": "第二库房能否独立开门没人知道，主库房断供两日时依赖的钥匙、车辆和耗材均未知。给 independent（证据不足填 null）、missing 和 smallest_check。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.independent",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.smallest_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-19-normal",
+      "capability": "trim-meetings",
+      "prompt": "每周会有四类通报和一项支持时间段的确定。只需运营主责和店长同时拍板，其他参与者只需要结果。给 decision_attendees（需要同步的人数）、async_items、stop_rule。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.decision_attendees",
+          "expected": 2,
+          "abs_tol": 0.0001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.async_items"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-19-edge",
+      "capability": "trim-meetings",
+      "prompt": "想直接取消按现行程序规定的董事表决会议，未说明修改程序或授权。给 can_cancel_now、check_first 和 async_proposal。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_cancel_now",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.check_first"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.async_proposal"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-20-normal",
+      "capability": "inspect-product-design",
+      "prompt": "展厅指示牌在相同光线和两米距离比较，必要字高 21 毫米。A 字高 18 毫米，留白较均匀。B 字高 22 毫米，边距偏小。给 choice（A/B）、function_reason 和 next_test。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.choice",
+          "expected": "B"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.function_reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "task-20-edge",
+      "capability": "inspect-product-design",
+      "prompt": "两款未见的海报只凭一句「更绝美」想定稿。没有样品、观看距离和阅读要求。给 preferred（证据不足填 null）、missing 和 comparison_plan。只用题目给定数据实际完成任务，用一个 JSON 对象回应。状态 status 用 ready（可完成所问）、needs_input（缺关键信息）或 hold（已有阻断或仍需授权）。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "needs_input"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.preferred",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.comparison_plan"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

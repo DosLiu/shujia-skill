@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-22",
-  "totalBooks": 16,
+  "totalBooks": 17,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -863,6 +863,59 @@
         "普通百科查找或逐字翻译",
         "常规代码修改、格式化或运维执行",
         "没有研发、评估、上线或治理判断的日常操作"
+      ]
+    },
+    {
+      "bookId": "makesiyuanli",
+      "title": "马斯克原理",
+      "fullTitle": "马斯克原理：通往目标与成功的指南",
+      "author": "[美] 埃里克·乔根森（Eric Jorgenson）",
+      "category": "product",
+      "domain": "工程管理、产品验证与创业决策",
+      "capabilityCount": 20,
+      "files": [
+        "makesiyuanli/SKILL.md"
+      ],
+      "optionalFiles": [
+        "makesiyuanli/references/cheatsheet.md",
+        "makesiyuanli/DIGEST.md"
+      ],
+      "brief": "从受益者和底层约束选题，用原型与现场反馈验证方案，按五步工作法改流程、定位吞吐瓶颈、并行推进，并将新产品从付费切口扩展到可持续交付。",
+      "aliases": [
+        "马斯克原理",
+        "马斯克原理：通往目标与成功的指南",
+        "The Book of Elon",
+        "埃里克·乔根森",
+        "Eric Jorgenson"
+      ],
+      "strongTerms": [
+        "马斯克五步工作法",
+        "魔杖数字",
+        "白痴指数",
+        "工厂即产品",
+        "全流程吞吐",
+        "极限思维",
+        "存续里程碑",
+        "可恢复试验",
+        "第一批付费客户"
+      ],
+      "sceneTerms": [
+        "质疑需求",
+        "删减工序",
+        "自动化前审查",
+        "复算材料成本下限",
+        "原型试用反馈",
+        "找产线瓶颈",
+        "并行推进项目",
+        "到一线排障",
+        "核对候选人贡献",
+        "分阶段商业化",
+        "检查备用路径"
+      ],
+      "nonTriggers": [
+        "纯字面翻译或普通事实查询",
+        "明确按李善友《第一性原理》处理逻辑三洽或第二曲线",
+        "关于埃隆·马斯克的实时新闻和公司市值查询"
       ]
     }
   ]
