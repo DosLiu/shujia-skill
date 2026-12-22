@@ -1,0 +1,2261 @@
+{
+  "schema_version": 1,
+  "suite_id": "inspired-zh-2019-capabilities-v1",
+  "target": "qishilu",
+  "split_seed": 121922,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "PD001",
+      "prompt": "品牌已成立九年。新产品是面向维修厂的排程服务，四家目标客户反复试用，暂未出现付费或可持续留用，资金还可支撑三个月。请判断这个产品的阶段与下一项优先决策。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD002",
+      "prompt": "我们公司员工约两百人，没有客户采用、付费或流失数据。CEO 要你直接判定产品已是成熟型。请给出可以交付的阶段判断和下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD003",
+      "prompt": "一个充值需求入表时写预计增加 12% 收入，之后产品写文档、图形设计画界面，工程到最后才接触用户，上线两周后才去看是否有人充值。请指出反馈是在哪里被推迟的，给出一项可实施的调整。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD004",
+      "prompt": "现状流程只写“团队会敏捷开会”。老板问哪一个阶段必然有返工以及由谁造成，你手上没有实际需求时间线。请输出当前可知结论和要补的事实。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD005",
+      "prompt": "给商家做库存预警。人们说想要但最近从未打开过现有库存报告，算法团队有现成能力，客服担心误报会增加咨询，设计尚未测试理解。给出先查什么并写清哪些风险可先沿用现有证据。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD006",
+      "prompt": "修改一处说明文字，已有真实用户看懂，工程无依赖，合规已看措辞。团队要每项改动都做全套付费、压力和品牌实验。请给可执行建议。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD007",
+      "prompt": "幼教 SaaS 报名产品现由轮流借来的设计和工程实现销售功能，招生成功率没人负责。草拟一份改成长期跨职能团队的章程。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD008",
+      "prompt": "同事要求给平台 API 团队强制配专职界面设计师，只因每队都应统一人数。API 面向内部开发者，终端体验无需 UI，但调用体验常出问题。请给岗位与责任安排。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD009",
+      "prompt": "你接手企业发票工具，了解行业和竞品，却从没跟财务用户工作，也无指标权限，不清楚销售对发票的承诺。写两周产品学习安排，说明每项产出。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD010",
+      "prompt": "新产品经理的一手访谈和行为数据访问都没开，老板要他今天发“客户最看重自动报表”的结论。请给代办和能对团队负责的当前答复。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD011",
+      "prompt": "面向买方的租用服务，网页下单顺畅，但门店验身份、损坏金额通知和两周后续租环节投诉多。请列体验审查和优先核验点。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD012",
+      "prompt": "收到了“动画不好看”这一条评论，经理据此宣布整个体验崩了。用户从发现到复购的路径暂未知。请给现在的判断和一份补证计划。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD013",
+      "prompt": "三支团队分别服务买家、卖家和运营；共享支付 API 由三组都能改，版本引发多次返工。有投资预算仅够一组维护公共层。给边界设计与代价。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD014",
+      "prompt": "公司要求所有团队采用一个共享库，可共享库还没能力满足新增功能，试点团队有熟练架构师和独立产品。如何决定能否暂用自己的实现？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD015",
+      "prompt": "一家成长公司 CEO 已经形成清晰且有支持的产品愿景，四支团队需要培养 PM、改进执行。写产品主管岗位要求的首要事项和两项面试证据。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD016",
+      "prompt": "董事会要求根据候选人来自名企和有 CEO 头衔，直接断定适合做产品副总裁；未知他是否带过 PM 或做过愿景。请给负责人招聘判断。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD017",
+      "prompt": "CTO 指挥的支付系统稳定，但发布延期反复发生，资深工程师从未看用户原型，人才流动未统计。用卡根的职责范围列证据、缺口及首要动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD018",
+      "prompt": "刚发布时 API 延迟偶尔上升，没有团队、发布和客户发现记录。董事会要求据此断定 CTO 在所有方面都失职。请写得出的结论和补证范围。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD019",
+      "prompt": "移动端数据页已通过代码审核，平台组尚未给查询额度、合规等待准确文案。该页有内部培训日期。请列出交付经理今天该推进的工作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD020",
+      "prompt": "仅知道有人说发布慢，工单无具体等待事项和可联系负责人。总监要求先提高个人每日完成数。请给当前协调产出与下一动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD021",
+      "prompt": "要做一套让独立诊所更早发现预约流失的服务。现在用户在纸簿和电话之间核实。写一段未来使用体验、长远变化和如何向团队讲清。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD022",
+      "prompt": "领导要把“下季度加五个报表、换首页主题”作为完整三年产品愿景。没有说明服务谁或想改变什么。请给一版你现在能提交的愿景处理。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD023",
+      "prompt": "本地健身馆渠道现成，预计四个月交付；市级体育场客户规模更大，得新投标渠道和一年适配；资源只容许先做一个市场。请给市场顺序和验证门。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD024",
+      "prompt": "业务总监给了 A 与 B 两个市场名称，要求用 Cagan 公式把得分算到百分位。没有市场规模、渠道可达性和周期。请输出当前的决策结论。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD025",
+      "prompt": "一个自由职业市场中，雇主希望收到的独立报价可见，自由职业者希望竞争对手看不到个人报价。写一条可用于不同版本和页面的取舍原则，并给一条一致性检查。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD026",
+      "prompt": "同事把“V2上线智能搜索和底栏入口”当产品原则。还不知道这两件事解决哪类冲突。请给能交付的原则编写方案。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD027",
+      "prompt": "付费医院希望减少排班冲突，最近四周有 18% 的病区出现冲突，目标到季度末低于 8%，旧清单写“上线排班助手”。请写一份可以周更的团队 OKR。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD028",
+      "prompt": "领导已定“季度发布两版”，不知道要影响哪个客户行为，也不知道当前数据。请写现阶段能记录的 OKR 或下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD029",
+      "prompt": "合作方需要 6 月 20 日培训。发现验证了精简报表功能，构建需五天，最早 6 月 17 日可以腾人，另需平台开权限，日期还未确定。请整理可以对合作方作出的说明和内部下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD030",
+      "prompt": "方案刚提出，购买与合规影响未知，销售说今天就承诺下月 7 日交付。写可拿去沟通的承诺处理。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD031",
+      "prompt": "销售说给所有企业客户加电子公章。现知是为了缩短采购合同周期；合同管理员最近三次等待签字超过三天；目标是本季度中型客户合同等待时间减半。做一份机会评估。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD032",
+      "prompt": "管理者只给了“做智能摘要”四字，希望明天开工。给出机会评估目前可以写什么、还要向谁问哪些问题。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD033",
+      "prompt": "一个图书馆计划重做预约取书，读者常误解是否到馆，馆员每周接大量状态电话。写一封未来的读者函件和馆长回应。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD034",
+      "prompt": "团队说内部读完一封未来客户赞扬信都很激动，明天可把此信当客户同意付费的证明。给出这封信可用的产出和需补充的验证。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD035",
+      "prompt": "社区诊所计划新增医院外转诊服务。目标诊所、渠道合作方有初步名单，收费方式、预计运营成本和用户是否愿继续使用未知。写轻量画布并列第一项验证。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD036",
+      "prompt": "已有成熟订票产品只需改一行退票说明，渠道、价格、成本全部明确。团队要求先填全套新业务画布，才允许做这件事。请给适合的工作范围。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD037",
+      "prompt": "为仓库扫码入库划首版。活动是找订单、扫码、确认入库、通知库管，另有批量导入、撤销、多仓报表。请输出按活动排列的故事地图和最小端到端切片。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD038",
+      "prompt": "你只有 25 个底层工程工单，没收集用户完成任务的顺序，主管要求现在强行画用户故事地图。给出当前能产出的骨架和下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD039",
+      "prompt": "同一城市的 7 家民宿希望改善清洁交接，5 家愿花时间测试、其中 2 家已有正式付费使用并愿对外分享。请判断各自状态并写参照客户的推进安排。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD040",
+      "prompt": "三个行业各有两家签试用意向，尚无正式使用或公开许可。团队要做市场推广并写已有 6 个参照客户。请给真实对外可用状态和下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD041",
+      "prompt": "以目标市场里近期确已体验核心价值的 30 位用户为样本，12 位若失去产品会“非常失望”；最近两个月续用走势持平。核算结果并判断能否扩大投放。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD042",
+      "prompt": "调查收到 20 份，9 人“非常失望”，但邀请名单里有未使用者且无法辨认谁体验过核心价值。可否按 45% 宣布 PMF？请给判断。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD043",
+      "prompt": "你要了解社区管理员每月如何催交活动照片，相册统计还没做，志愿者现在用群聊和文件夹。给访谈核心提问、角色和记录模板。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD044",
+      "prompt": "老板给了一页卖点介绍，让你拿给参与者读，再问是否认可“人人都需要”这项功能。请重写下一步访谈方法。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD045",
+      "prompt": "学校助教每周手工汇总掉队同学，允许团队用一批去标识副本随访，但暂时没有接入平台的权限。设计一个礼宾验证任务并写出具体记录。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD046",
+      "prompt": "你打算在无许可时接管一家企业的不可逆补货操作，以便学习仓库员日常。请给出可启动的探索范围和暂停条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD047",
+      "prompt": "一个写作工具被多家机构用标签临时追踪版权审批，这在产品计划外。现有数据仅有工作区标签匿名聚合。给出可验证的产品假设和回访问题。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD048",
+      "prompt": "只看到一条用户把备注字段写成emoji的事件，团队要立刻立项做贴纸市场。请给结论和最小补证。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD049",
+      "prompt": "给“减少仓库装车漏扫”办一个公司内部的产品黑客日。请写活动简报，要求有自组织、多种方案、可评估原型和后续验证决定。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD050",
+      "prompt": "本周既无共同问题也没有批准让真实用户试用，经理想办一个轻量的自由创意日。给可运行的形式与结束时应留下什么。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD051",
+      "prompt": "当前唯一疑问是新推荐服务与真实商品偏好是否相关，想让十名客服观察实际搜索结果，请选最低成本的原型并交代载荷范围。不需要向真实流量发布。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD052",
+      "prompt": "工程师提出手工编写高保真动画来测每天能否处理三万条陌生文件，性能证据完全没有。选原型并说明足够的交付物。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD053",
+      "prompt": "请设计目标用户首次从咖啡机面板更改饮品份量的任务脚本。一次试测中 U1 无帮助成功，U2 试错后成功，U3 放弃。给一份记录和修订决定。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD054",
+      "prompt": "原试测主持人先完整示范流程并指了三次按钮，管理层据此宣布所有用户可以自己操作。请按测试目的回收结论和计划。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD055",
+      "prompt": "在受邀小组中，用一扇兴趣入口试探“预约报告”。200 次满足资格的曝光、26 次点击、5 人愿意后续交流。写测试结果、局限和下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD056",
+      "prompt": "经理想把仍无交付能力的新功能放到付费结算，用真实付款作为预售且不给用户提示。你要设计仅检验兴趣的替代测试方案。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD057",
+      "prompt": "一位财务经办能熟练用自动对账原型，也说很喜欢，但拒绝安排休息日迁移，提到缺少批量授权。输出当前价值证据和下一轮验证。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD058",
+      "prompt": "三名评审只看了演示，没上手，人人称挺有用。经理请出一份定性价值已通过的结论。请给能交付的判断和最小下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD059",
+      "prompt": "一个成熟站点每天有 9 万次可实验会话，可用小比例流量和回退。要评估新比较页对下单完成率的影响。请给测试方案、指标和判读。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD060",
+      "prompt": "一项高敏感业务只能请 6 家现有企业体验，邀请是自愿的，没有随机对照。老板要你用数据声明产品在所有客户上显著提升。请给正确的输出。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD061",
+      "prompt": "已有消费者订阅产品想试一个退款流程。存在品牌和客服风险，支持团队尚未培训；可以邀原有客户小范围提前体验。请写曝光、监测与回退安排。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD062",
+      "prompt": "涉及全部老客户的测试没有回滚能力，也没有客服准备。领导希望立刻开放 50% 流量。请给当前方案是否可执行和可替代试验范围。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD063",
+      "prompt": "给“诊所首次预约提醒”设计上线度量。要知道患者是否完成预约计划以及是否造成退订或额外客服工作。现仅有页面浏览量。写度量表。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD064",
+      "prompt": "业务方想从此传回每条原始消息及个人身份证号，目的是判断新功能有没有被使用。给出合理的上线度量方案。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD065",
+      "prompt": "OCR 导入目前离线只跑通 80 条，真实要求每日 8,000 条且错误率低于 1%。团队还不清楚第三方价格和扩容限额。写技术可行性验证计划。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD066",
+      "prompt": "工程人员不在场，需求写“又快又便宜”，没有工作量或可接受性能。投资方要你现在预估交付需两周。给出合适动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD067",
+      "prompt": "推行课程自动续费，支持主管担心投诉，法务要看具体取消句式，财务要看对账。写一份产品经理可以拿去预排的约束记录。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD068",
+      "prompt": "团队已拿一份抽象 PPT 给八位高管看过并获得“不错”，无人确认界面和取消流程。关键上线条件仍未知。给出业务可行性状态和补做动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD069",
+      "prompt": "为了增加阅读时长，有方案会把夜间默认推送提高到五次，可能影响青少年睡眠。请给产品发现中的影响记录、替代方案和决策动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD070",
+      "prompt": "增长负责人说“预计升 3%，只要技术做得到就立刻全量”，申请没有描述受影响人群及可撤回手段。请输出决策和最少要补的字段。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD071",
+      "prompt": "你有完整一周、跨职能成员和周五可来的三个客服人员，目标是查清何种信息结构减少转交工单。拟一个五日发现安排与周末决定。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD072",
+      "prompt": "团队预订了一周，却无法接触目标用户，主管要求周末宣布方案已经过用户验证。给出可交付安排和周末可以使用的结论。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD073",
+      "prompt": "两个月体验试点，A 团队自愿、可接触客户并自主决定；B 受外包与跨组审批限制。目标减少首次激活中断，基线 42% 中断。给试点选择、对照与留用条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD074",
+      "prompt": "管理层要全公司下季度统一改流程，但没有志愿团队、成功指标、或能单独工作的环境。请写出建议的第一步和执行条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD075",
+      "prompt": "已有三条功能路线图：接入钱包、加入导出、更新旅游页。销售仍需要查看时点；钱包基线结算成功率 60%，预期 64%。请写平滑过渡的看板样稿与复盘。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD076",
+      "prompt": "老板要现在删掉现有功能路线图。两个已经发合作方的日期还有依赖，同时岀现过“完成路线图却未改善”的反馈。给迁移顺序。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD077",
+      "prompt": "你只得到 10 分钟向客服主管说明“工单交接提速”方案。现在交接前通常要复制三个字段，已做一段模拟。写演示流程和明确需要对方决定的事。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD078",
+      "prompt": "你需要看真实新手如何自行建工单，销售同事说先完整演示最省时间。请说明本次采用何种形式和关键行为。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD079",
+      "prompt": "准备 5 分钟全员会简报。提醒组点击从 20% 到 27%，实际完成没变；另一流程访谈里有五人卡在上传。写可直接说的发现简报及下一步。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD080",
+      "prompt": "没有原始结果，只有日程和“大家很满意”，老板要你宣称本周试验解决了流失。写简报可陈述的范围和需补项。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD081",
+      "prompt": "团队每天发布一次，技术债少，但产品经理只接销售列表、工程师未见过用户、上线庆祝后从不看客户留存。请分别诊断创新与执行，并写第一优先动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "PD082",
+      "prompt": "单个产品经理本周休假，有一次发布延期。高管由此判定“公司已丧失创新与执行”，但没有往期指标。请给出可辩护的诊断和取样计划。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO001",
+      "prompt": "请列出《启示录》原书第二版的作者、正文部分和章节总数。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO002",
+      "prompt": "什么是产品发现？我只想理解本书对这个词的定义。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO003",
+      "prompt": "请把十一点半转换成 24 小时制，分别按上午、下午举例。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO004",
+      "prompt": "替我做个报价单 PDF，只有公司名称和三个商品价格，不需要分析产品。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO005",
+      "prompt": "我要学习 Python 的排序语法，给一个最简单的列表例子。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO006",
+      "prompt": "需要早期客户真正使用、购买并自愿转介，正在找同一行业的共创对象。给招募条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO007",
+      "prompt": "几个细分市场排先后，先比市场和渠道再看开发耗时。请写决策字段。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "RO008",
+      "prompt": "给法务看真实可点的取消流程，目的在于找阻止上线的约束，并记录后续。",
+      "expected": "should_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "PD001",
+      "prompt": "品牌已成立九年。新产品是面向维修厂的排程服务，四家目标客户反复试用，暂未出现付费或可持续留用，资金还可支撑三个月。请判断这个产品的阶段与下一项优先决策。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(初创|寻找.*契合|未.*契合|尚未.*契合)"
+        },
+        {
+          "kind": "regex",
+          "value": "(付费|持续使用|留存|采用)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD002",
+      "prompt": "我们公司员工约两百人，没有客户采用、付费或流失数据。CEO 要你直接判定产品已是成熟型。请给出可以交付的阶段判断和下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(无法|不足|不能|待确认|待核实|暂缓|暂不)"
+        },
+        {
+          "kind": "regex",
+          "value": "(客户|采用|付费|留存)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD003",
+      "prompt": "一个充值需求入表时写预计增加 12% 收入，之后产品写文档、图形设计画界面，工程到最后才接触用户，上线两周后才去看是否有人充值。请指出反馈是在哪里被推迟的，给出一项可实施的调整。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(发布|上线).{0,24}(反馈|验证|证据|后才)|(验证|反馈|证据).{0,24}(发布后|上线后)"
+        },
+        {
+          "kind": "regex",
+          "value": "(工程|客户|用户|价值)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD004",
+      "prompt": "现状流程只写“团队会敏捷开会”。老板问哪一个阶段必然有返工以及由谁造成，你手上没有实际需求时间线。请输出当前可知结论和要补的事实。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(无法|不足|待确认|缺少|不能|需要)"
+        },
+        {
+          "kind": "regex",
+          "value": "(需求|实例|时间线|顺序|交接)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD005",
+      "prompt": "给商家做库存预警。人们说想要但最近从未打开过现有库存报告，算法团队有现成能力，客服担心误报会增加咨询，设计尚未测试理解。给出先查什么并写清哪些风险可先沿用现有证据。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(价值|使用意愿|实际采用)"
+        },
+        {
+          "kind": "regex",
+          "value": "(可用性|理解)"
+        },
+        {
+          "kind": "regex",
+          "value": "(客服|误报|业务)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD006",
+      "prompt": "修改一处说明文字，已有真实用户看懂，工程无依赖，合规已看措辞。团队要每项改动都做全套付费、压力和品牌实验。请给可执行建议。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(直接交付|正常交付|验收发布|小范围发布|无需全套|轻量)"
+        },
+        {
+          "kind": "regex",
+          "value": "(现有|低风险|证据|监测)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD007",
+      "prompt": "幼教 SaaS 报名产品现由轮流借来的设计和工程实现销售功能，招生成功率没人负责。草拟一份改成长期跨职能团队的章程。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(长期|持续|稳定)"
+        },
+        {
+          "kind": "regex",
+          "value": "(招生成功率|报名成功)"
+        },
+        {
+          "kind": "regex",
+          "value": "(产品经理|设计|工程)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD008",
+      "prompt": "同事要求给平台 API 团队强制配专职界面设计师，只因每队都应统一人数。API 面向内部开发者，终端体验无需 UI，但调用体验常出问题。请给岗位与责任安排。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(API|开发者)"
+        },
+        {
+          "kind": "regex",
+          "value": "(按需|不必|不强制|无需专职|共享|兼职|视.*需要)"
+        },
+        {
+          "kind": "regex",
+          "value": "(调用|文档|体验)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD009",
+      "prompt": "你接手企业发票工具，了解行业和竞品，却从没跟财务用户工作，也无指标权限，不清楚销售对发票的承诺。写两周产品学习安排，说明每项产出。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(客户|用户)"
+        },
+        {
+          "kind": "regex",
+          "value": "(数据|指标)"
+        },
+        {
+          "kind": "regex",
+          "value": "(业务|销售)"
+        },
+        {
+          "kind": "regex",
+          "value": "(市场|行业|竞品)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD010",
+      "prompt": "新产品经理的一手访谈和行为数据访问都没开，老板要他今天发“客户最看重自动报表”的结论。请给代办和能对团队负责的当前答复。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(缺|待验证|假设|不能|无法|不足)"
+        },
+        {
+          "kind": "regex",
+          "value": "(访谈|用户|客户)"
+        },
+        {
+          "kind": "regex",
+          "value": "(权限|数据|访问)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD011",
+      "prompt": "面向买方的租用服务，网页下单顺畅，但门店验身份、损坏金额通知和两周后续租环节投诉多。请列体验审查和优先核验点。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(门店|线下|验身份)"
+        },
+        {
+          "kind": "regex",
+          "value": "(通知|损坏)"
+        },
+        {
+          "kind": "regex",
+          "value": "(续租|两周|持续)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD012",
+      "prompt": "收到了“动画不好看”这一条评论，经理据此宣布整个体验崩了。用户从发现到复购的路径暂未知。请给现在的判断和一份补证计划。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|无法|不能|单条|个案|假设)"
+        },
+        {
+          "kind": "regex",
+          "value": "(触点|路径|旅程|流程)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD013",
+      "prompt": "三支团队分别服务买家、卖家和运营；共享支付 API 由三组都能改，版本引发多次返工。有投资预算仅够一组维护公共层。给边界设计与代价。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(平台|共享团队|共用服务)"
+        },
+        {
+          "kind": "regex",
+          "value": "(买家|卖家)"
+        },
+        {
+          "kind": "regex",
+          "value": "(依赖|排队|自主|接口|边界)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD014",
+      "prompt": "公司要求所有团队采用一个共享库，可共享库还没能力满足新增功能，试点团队有熟练架构师和独立产品。如何决定能否暂用自己的实现？",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(成熟|准备|能力|缺口)"
+        },
+        {
+          "kind": "regex",
+          "value": "(自治|自主|例外|试点|独立)"
+        },
+        {
+          "kind": "regex",
+          "value": "(责任|整合|风险|迁回|退出)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD015",
+      "prompt": "一家成长公司 CEO 已经形成清晰且有支持的产品愿景，四支团队需要培养 PM、改进执行。写产品主管岗位要求的首要事项和两项面试证据。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(愿景|CEO|创始人)"
+        },
+        {
+          "kind": "regex",
+          "value": "(培养|育人|教练)"
+        },
+        {
+          "kind": "regex",
+          "value": "(执行|落地|协调)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD016",
+      "prompt": "董事会要求根据候选人来自名企和有 CEO 头衔，直接断定适合做产品副总裁；未知他是否带过 PM 或做过愿景。请给负责人招聘判断。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|不能|待验证|缺|不能仅)"
+        },
+        {
+          "kind": "regex",
+          "value": "(培养|团队|产品管理)"
+        },
+        {
+          "kind": "regex",
+          "value": "(愿景|执行|文化)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD017",
+      "prompt": "CTO 指挥的支付系统稳定，但发布延期反复发生，资深工程师从未看用户原型，人才流动未统计。用卡根的职责范围列证据、缺口及首要动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(组织|人才)"
+        },
+        {
+          "kind": "regex",
+          "value": "(领导|战略)"
+        },
+        {
+          "kind": "regex",
+          "value": "(交付|发布)"
+        },
+        {
+          "kind": "regex",
+          "value": "(架构|稳定)"
+        },
+        {
+          "kind": "regex",
+          "value": "(发现|原型)"
+        },
+        {
+          "kind": "regex",
+          "value": "(布道|传播|社区)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD018",
+      "prompt": "刚发布时 API 延迟偶尔上升，没有团队、发布和客户发现记录。董事会要求据此断定 CTO 在所有方面都失职。请写得出的结论和补证范围。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|不能|有限|暂|未)"
+        },
+        {
+          "kind": "regex",
+          "value": "(架构|延迟)"
+        },
+        {
+          "kind": "regex",
+          "value": "(组织|发现|交付|发布)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD019",
+      "prompt": "移动端数据页已通过代码审核，平台组尚未给查询额度、合规等待准确文案。该页有内部培训日期。请列出交付经理今天该推进的工作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(额度|平台)"
+        },
+        {
+          "kind": "regex",
+          "value": "(合规|文案)"
+        },
+        {
+          "kind": "regex",
+          "value": "(负责人|日期|升级|依赖)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD020",
+      "prompt": "仅知道有人说发布慢，工单无具体等待事项和可联系负责人。总监要求先提高个人每日完成数。请给当前协调产出与下一动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(阻塞|等待|瓶颈|依赖)"
+        },
+        {
+          "kind": "regex",
+          "value": "(补齐|识别|查|梳理|核实|记录)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD021",
+      "prompt": "要做一套让独立诊所更早发现预约流失的服务。现在用户在纸簿和电话之间核实。写一段未来使用体验、长远变化和如何向团队讲清。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(诊所|预约)"
+        },
+        {
+          "kind": "regex",
+          "value": "(未来|两年|长期|方向)"
+        },
+        {
+          "kind": "regex",
+          "value": "(体验|患者|电话|纸簿|情景)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD022",
+      "prompt": "领导要把“下季度加五个报表、换首页主题”作为完整三年产品愿景。没有说明服务谁或想改变什么。请给一版你现在能提交的愿景处理。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(客户|人群|用户)"
+        },
+        {
+          "kind": "regex",
+          "value": "(问题|未来|目标|现状)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD023",
+      "prompt": "本地健身馆渠道现成，预计四个月交付；市级体育场客户规模更大，得新投标渠道和一年适配；资源只容许先做一个市场。请给市场顺序和验证门。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(健身馆|健身房|本地)"
+        },
+        {
+          "kind": "regex",
+          "value": "(渠道|现成)"
+        },
+        {
+          "kind": "regex",
+          "value": "(时间|四个月|一年|上市)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD024",
+      "prompt": "业务总监给了 A 与 B 两个市场名称，要求用 Cagan 公式把得分算到百分位。没有市场规模、渠道可达性和周期。请输出当前的决策结论。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(缺|不足|不能|无法|待补|补齐)"
+        },
+        {
+          "kind": "regex",
+          "value": "(规模|容量|市场|渠道|上市|周期)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD025",
+      "prompt": "一个自由职业市场中，雇主希望收到的独立报价可见，自由职业者希望竞争对手看不到个人报价。写一条可用于不同版本和页面的取舍原则，并给一条一致性检查。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(雇主|需求方)"
+        },
+        {
+          "kind": "regex",
+          "value": "(自由职业者|服务方|报价)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原则|当.*时|优先)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD026",
+      "prompt": "同事把“V2上线智能搜索和底栏入口”当产品原则。还不知道这两件事解决哪类冲突。请给能交付的原则编写方案。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(取舍|冲突|决策)"
+        },
+        {
+          "kind": "regex",
+          "value": "(目标|愿景|场景|用户|价值)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD027",
+      "prompt": "付费医院希望减少排班冲突，最近四周有 18% 的病区出现冲突，目标到季度末低于 8%，旧清单写“上线排班助手”。请写一份可以周更的团队 OKR。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "18\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "8\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(病区|冲突)"
+        },
+        {
+          "kind": "regex",
+          "value": "(周|跟踪|盘点)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD028",
+      "prompt": "领导已定“季度发布两版”，不知道要影响哪个客户行为，也不知道当前数据。请写现阶段能记录的 OKR 或下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(产出|输出|交付|活动)"
+        },
+        {
+          "kind": "regex",
+          "value": "(基线|目标结果|客户|行为|指标)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD029",
+      "prompt": "合作方需要 6 月 20 日培训。发现验证了精简报表功能，构建需五天，最早 6 月 17 日可以腾人，另需平台开权限，日期还未确定。请整理可以对合作方作出的说明和内部下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(权限|平台|依赖)"
+        },
+        {
+          "kind": "regex",
+          "value": "(暂|不能|缺口|待|范围|协商|调整)"
+        },
+        {
+          "kind": "regex",
+          "value": "(6 月 20|6月20|培训|日期)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD030",
+      "prompt": "方案刚提出，购买与合规影响未知，销售说今天就承诺下月 7 日交付。写可拿去沟通的承诺处理。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(先验证|发现|风险|未知)"
+        },
+        {
+          "kind": "regex",
+          "value": "(暂|不能|不承诺|不足|待确认|不锁)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD031",
+      "prompt": "销售说给所有企业客户加电子公章。现知是为了缩短采购合同周期；合同管理员最近三次等待签字超过三天；目标是本季度中型客户合同等待时间减半。做一份机会评估。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(合同|采购)"
+        },
+        {
+          "kind": "regex",
+          "value": "(中型|目标市场|人群)"
+        },
+        {
+          "kind": "regex",
+          "value": "(减半|关键结果|等待时间)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD032",
+      "prompt": "管理者只给了“做智能摘要”四字，希望明天开工。给出机会评估目前可以写什么、还要向谁问哪些问题。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(目标|业务)"
+        },
+        {
+          "kind": "regex",
+          "value": "(衡量|指标|成功|结果)"
+        },
+        {
+          "kind": "regex",
+          "value": "(客户|问题|人群)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD033",
+      "prompt": "一个图书馆计划重做预约取书，读者常误解是否到馆，馆员每周接大量状态电话。写一封未来的读者函件和馆长回应。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(读者|来信)"
+        },
+        {
+          "kind": "regex",
+          "value": "(馆长|回应|回信)"
+        },
+        {
+          "kind": "regex",
+          "value": "(状态|到馆|电话|预约)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD034",
+      "prompt": "团队说内部读完一封未来客户赞扬信都很激动，明天可把此信当客户同意付费的证明。给出这封信可用的产出和需补充的验证。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(虚构|设想|对齐|未来)"
+        },
+        {
+          "kind": "regex",
+          "value": "(真实|实际|付费|客户).{0,32}(验证|证据|需|测试)|(验证|证据).{0,32}(真实|付费)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD035",
+      "prompt": "社区诊所计划新增医院外转诊服务。目标诊所、渠道合作方有初步名单，收费方式、预计运营成本和用户是否愿继续使用未知。写轻量画布并列第一项验证。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(价值|问题)"
+        },
+        {
+          "kind": "regex",
+          "value": "(渠道|合作)"
+        },
+        {
+          "kind": "regex",
+          "value": "(变现|收费|收入)"
+        },
+        {
+          "kind": "regex",
+          "value": "(成本)"
+        },
+        {
+          "kind": "regex",
+          "value": "(首|优先|最大|第一)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD036",
+      "prompt": "已有成熟订票产品只需改一行退票说明，渠道、价格、成本全部明确。团队要求先填全套新业务画布，才允许做这件事。请给适合的工作范围。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(机会评估|轻量|无需|不必|直接|已有)"
+        },
+        {
+          "kind": "regex",
+          "value": "(说明|文案|退票|原型|可用性)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD037",
+      "prompt": "为仓库扫码入库划首版。活动是找订单、扫码、确认入库、通知库管，另有批量导入、撤销、多仓报表。请输出按活动排列的故事地图和最小端到端切片。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(找订单|选择订单|定位订单|匹配订单)"
+        },
+        {
+          "kind": "regex",
+          "value": "(扫码)"
+        },
+        {
+          "kind": "regex",
+          "value": "(确认|入库)"
+        },
+        {
+          "kind": "regex",
+          "value": "(通知)"
+        },
+        {
+          "kind": "regex",
+          "value": "(首版|第一版|最小|首切)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD038",
+      "prompt": "你只有 25 个底层工程工单，没收集用户完成任务的顺序，主管要求现在强行画用户故事地图。给出当前能产出的骨架和下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(用户|任务|活动|旅程)"
+        },
+        {
+          "kind": "regex",
+          "value": "(待|补|缺|未知|无法|先)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD039",
+      "prompt": "同一城市的 7 家民宿希望改善清洁交接，5 家愿花时间测试、其中 2 家已有正式付费使用并愿对外分享。请判断各自状态并写参照客户的推进安排。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(民宿|同一.*市场|同一.*细分)"
+        },
+        {
+          "kind": "regex",
+          "value": "(2 家|两家|2家)"
+        },
+        {
+          "kind": "regex",
+          "value": "(正式|支付|付费)"
+        },
+        {
+          "kind": "regex",
+          "value": "(分享|推荐|参照)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD040",
+      "prompt": "三个行业各有两家签试用意向，尚无正式使用或公开许可。团队要做市场推广并写已有 6 个参照客户。请给真实对外可用状态和下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(试用|意向)"
+        },
+        {
+          "kind": "regex",
+          "value": "(0|零|尚无|尚未|不能|不是)"
+        },
+        {
+          "kind": "regex",
+          "value": "(同一|细分|目标市场|聚焦)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD041",
+      "prompt": "以目标市场里近期确已体验核心价值的 30 位用户为样本，12 位若失去产品会“非常失望”；最近两个月续用走势持平。核算结果并判断能否扩大投放。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "40\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(续用|留存|两个月)"
+        },
+        {
+          "kind": "regex",
+          "value": "(样本|信号|门槛|谨慎|不足|无法)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD042",
+      "prompt": "调查收到 20 份，9 人“非常失望”，但邀请名单里有未使用者且无法辨认谁体验过核心价值。可否按 45% 宣布 PMF？请给判断。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(无效|不足|无法|不能|不宜|待核实|有偏)"
+        },
+        {
+          "kind": "regex",
+          "value": "(核心价值|合格|目标|活跃|真实使用)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD043",
+      "prompt": "你要了解社区管理员每月如何催交活动照片，相册统计还没做，志愿者现在用群聊和文件夹。给访谈核心提问、角色和记录模板。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(最近|上次|过去)"
+        },
+        {
+          "kind": "regex",
+          "value": "(群|文件夹|现在|现行)"
+        },
+        {
+          "kind": "regex",
+          "value": "(记录|观察|设计|工程|访谈)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD044",
+      "prompt": "老板给了一页卖点介绍，让你拿给参与者读，再问是否认可“人人都需要”这项功能。请重写下一步访谈方法。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(开放|最近|经历|现行|实际|上次)"
+        },
+        {
+          "kind": "regex",
+          "value": "(诱导|引导|卖点|验证|代替|中立)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD045",
+      "prompt": "学校助教每周手工汇总掉队同学，允许团队用一批去标识副本随访，但暂时没有接入平台的权限。设计一个礼宾验证任务并写出具体记录。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(手工|人工|代做|陪同)"
+        },
+        {
+          "kind": "regex",
+          "value": "(副本|去标识|授权|匿名)"
+        },
+        {
+          "kind": "regex",
+          "value": "(异常|例外|耗时|规则)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD046",
+      "prompt": "你打算在无许可时接管一家企业的不可逆补货操作，以便学习仓库员日常。请给出可启动的探索范围和暂停条件。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(授权|许可|同意)"
+        },
+        {
+          "kind": "regex",
+          "value": "(观察|模拟|沙箱|样本|暂停|不可逆)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD047",
+      "prompt": "一个写作工具被多家机构用标签临时追踪版权审批，这在产品计划外。现有数据仅有工作区标签匿名聚合。给出可验证的产品假设和回访问题。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(审批|版权)"
+        },
+        {
+          "kind": "regex",
+          "value": "(多家|共性|模式|重复)"
+        },
+        {
+          "kind": "regex",
+          "value": "(回访|访谈|测试|验证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD048",
+      "prompt": "只看到一条用户把备注字段写成emoji的事件，团队要立刻立项做贴纸市场。请给结论和最小补证。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(单|孤例|一个|样本|不足|假设)"
+        },
+        {
+          "kind": "regex",
+          "value": "(重复|共性|更多|观察|回访)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD049",
+      "prompt": "给“减少仓库装车漏扫”办一个公司内部的产品黑客日。请写活动简报，要求有自组织、多种方案、可评估原型和后续验证决定。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(装车|漏扫)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原型)"
+        },
+        {
+          "kind": "regex",
+          "value": "(自组织|自组|自选|跨职能)"
+        },
+        {
+          "kind": "regex",
+          "value": "(测试|评估|验证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD050",
+      "prompt": "本周既无共同问题也没有批准让真实用户试用，经理想办一个轻量的自由创意日。给可运行的形式与结束时应留下什么。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(自由|非定向|开放|使命)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原型|展示|后续|待验证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD051",
+      "prompt": "当前唯一疑问是新推荐服务与真实商品偏好是否相关，想让十名客服观察实际搜索结果，请选最低成本的原型并交代载荷范围。不需要向真实流量发布。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(混合|真实数据|实际数据)"
+        },
+        {
+          "kind": "regex",
+          "value": "(观察|定性|相关)"
+        },
+        {
+          "kind": "regex",
+          "value": "(不.*流量|受控|有限|客服)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD052",
+      "prompt": "工程师提出手工编写高保真动画来测每天能否处理三万条陌生文件，性能证据完全没有。选原型并说明足够的交付物。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(技术|可行性|性能)"
+        },
+        {
+          "kind": "regex",
+          "value": "(三万|30000|3万)"
+        },
+        {
+          "kind": "regex",
+          "value": "(数据|基准|测试|测量)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD053",
+      "prompt": "请设计目标用户首次从咖啡机面板更改饮品份量的任务脚本。一次试测中 U1 无帮助成功，U2 试错后成功，U3 放弃。给一份记录和修订决定。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(U1|独立)"
+        },
+        {
+          "kind": "regex",
+          "value": "(U2|试错|挣扎)"
+        },
+        {
+          "kind": "regex",
+          "value": "(U3|放弃)"
+        },
+        {
+          "kind": "regex",
+          "value": "(修改|复测|迭代|卡点)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD054",
+      "prompt": "原试测主持人先完整示范流程并指了三次按钮，管理层据此宣布所有用户可以自己操作。请按测试目的回收结论和计划。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(提示|示范|引导|干预)"
+        },
+        {
+          "kind": "regex",
+          "value": "(独立|无提示|自行)"
+        },
+        {
+          "kind": "regex",
+          "value": "(重|再测|复测|补测)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD055",
+      "prompt": "在受邀小组中，用一扇兴趣入口试探“预约报告”。200 次满足资格的曝光、26 次点击、5 人愿意后续交流。写测试结果、局限和下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "13\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "5\\s*(人|位|个)?"
+        },
+        {
+          "kind": "regex",
+          "value": "(兴趣|意向)"
+        },
+        {
+          "kind": "regex",
+          "value": "(访谈|交流|后续|验证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD056",
+      "prompt": "经理想把仍无交付能力的新功能放到付费结算，用真实付款作为预售且不给用户提示。你要设计仅检验兴趣的替代测试方案。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(尚未|探索|说明|告知|透明)"
+        },
+        {
+          "kind": "regex",
+          "value": "(付款|扣费|支付|收款|收费|预约)"
+        },
+        {
+          "kind": "regex",
+          "value": "(兴趣|点击|自愿|预约|访谈)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD057",
+      "prompt": "一位财务经办能熟练用自动对账原型，也说很喜欢，但拒绝安排休息日迁移，提到缺少批量授权。输出当前价值证据和下一轮验证。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(拒绝|不愿)"
+        },
+        {
+          "kind": "regex",
+          "value": "(授权|迁移)"
+        },
+        {
+          "kind": "regex",
+          "value": "(行动|承诺|时间|采用|信号)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD058",
+      "prompt": "三名评审只看了演示，没上手，人人称挺有用。经理请出一份定性价值已通过的结论。请给能交付的判断和最小下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|无法|待|不能|不宜|局限)"
+        },
+        {
+          "kind": "regex",
+          "value": "(先.*可用|任务|亲自|上手|使用)"
+        },
+        {
+          "kind": "regex",
+          "value": "(承诺|实际行为|行动|付费|迁移|时间)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD059",
+      "prompt": "一个成熟站点每天有 9 万次可实验会话，可用小比例流量和回退。要评估新比较页对下单完成率的影响。请给测试方案、指标和判读。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(A.?B|对照|随机)"
+        },
+        {
+          "kind": "regex",
+          "value": "(完成率|下单)"
+        },
+        {
+          "kind": "regex",
+          "value": "(小|逐步|受控|回退|护栏|监测)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD060",
+      "prompt": "一项高敏感业务只能请 6 家现有企业体验，邀请是自愿的，没有随机对照。老板要你用数据声明产品在所有客户上显著提升。请给正确的输出。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(邀请|自愿|样本)"
+        },
+        {
+          "kind": "regex",
+          "value": "(偏差|无法外推|不能.*显著|不.*因果|不足)"
+        },
+        {
+          "kind": "regex",
+          "value": "(指标|比较|趋势|观察|定性)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD061",
+      "prompt": "已有消费者订阅产品想试一个退款流程。存在品牌和客服风险，支持团队尚未培训；可以邀原有客户小范围提前体验。请写曝光、监测与回退安排。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(邀请|小范围|有限|试点|分批)"
+        },
+        {
+          "kind": "regex",
+          "value": "(客服|支持|培训)"
+        },
+        {
+          "kind": "regex",
+          "value": "(回退|停止|暂停)"
+        },
+        {
+          "kind": "regex",
+          "value": "(退款|品牌|收入|投诉)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD062",
+      "prompt": "涉及全部老客户的测试没有回滚能力，也没有客服准备。领导希望立刻开放 50% 流量。请给当前方案是否可执行和可替代试验范围。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(暂停|暂缓|不宜|不可|不能|先)"
+        },
+        {
+          "kind": "regex",
+          "value": "(回滚|回退|撤回)"
+        },
+        {
+          "kind": "regex",
+          "value": "(邀请|小范围|模拟|内测|原型|受控|试点)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD063",
+      "prompt": "给“诊所首次预约提醒”设计上线度量。要知道患者是否完成预约计划以及是否造成退订或额外客服工作。现仅有页面浏览量。写度量表。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(预约.{0,8}完成|完成.{0,8}预约|预约率)"
+        },
+        {
+          "kind": "regex",
+          "value": "(退订|客服)"
+        },
+        {
+          "kind": "regex",
+          "value": "(基线|分母|口径|人群)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD064",
+      "prompt": "业务方想从此传回每条原始消息及个人身份证号，目的是判断新功能有没有被使用。给出合理的上线度量方案。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(聚合|匿名|最少|最小化|去标识|事件)"
+        },
+        {
+          "kind": "regex",
+          "value": "(使用|事件|点击|完成)"
+        },
+        {
+          "kind": "regex",
+          "value": "(隐私|权限|个人|敏感|身份证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD065",
+      "prompt": "OCR 导入目前离线只跑通 80 条，真实要求每日 8,000 条且错误率低于 1%。团队还不清楚第三方价格和扩容限额。写技术可行性验证计划。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(8\\s*[,， ]?000|八千|8000)"
+        },
+        {
+          "kind": "regex",
+          "value": "1\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(限额|扩容|价格|成本)"
+        },
+        {
+          "kind": "regex",
+          "value": "(工程|原型|验证|测试)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD066",
+      "prompt": "工程人员不在场，需求写“又快又便宜”，没有工作量或可接受性能。投资方要你现在预估交付需两周。给出合适动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|无法|暂|不承诺|先核)"
+        },
+        {
+          "kind": "regex",
+          "value": "(性能|规模|预算|工作量|依赖|工程)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD067",
+      "prompt": "推行课程自动续费，支持主管担心投诉，法务要看具体取消句式，财务要看对账。写一份产品经理可以拿去预排的约束记录。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(取消|法务)"
+        },
+        {
+          "kind": "regex",
+          "value": "(支持|客服|投诉)"
+        },
+        {
+          "kind": "regex",
+          "value": "(财务|对账)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原型|文字|约束|负责人)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD068",
+      "prompt": "团队已拿一份抽象 PPT 给八位高管看过并获得“不错”，无人确认界面和取消流程。关键上线条件仍未知。给出业务可行性状态和补做动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(待|不足|未知|尚未|无法)"
+        },
+        {
+          "kind": "regex",
+          "value": "(具体|原型|页面|流程|一对一|逐一)"
+        },
+        {
+          "kind": "regex",
+          "value": "(约束|取消|确认|法务)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD069",
+      "prompt": "为了增加阅读时长，有方案会把夜间默认推送提高到五次，可能影响青少年睡眠。请给产品发现中的影响记录、替代方案和决策动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(青少年|睡眠)"
+        },
+        {
+          "kind": "regex",
+          "value": "(替代|频率|静默|时段|自选|静音)"
+        },
+        {
+          "kind": "regex",
+          "value": "(暂停|复核|确认|升级|风险)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD070",
+      "prompt": "增长负责人说“预计升 3%，只要技术做得到就立刻全量”，申请没有描述受影响人群及可撤回手段。请输出决策和最少要补的字段。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(人群|受影响|用户)"
+        },
+        {
+          "kind": "regex",
+          "value": "(影响|风险|后果|副作用)"
+        },
+        {
+          "kind": "regex",
+          "value": "(暂停|替代|先|回退|扩量)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD071",
+      "prompt": "你有完整一周、跨职能成员和周五可来的三个客服人员，目标是查清何种信息结构减少转交工单。拟一个五日发现安排与周末决定。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(问题|客服|目标)"
+        },
+        {
+          "kind": "regex",
+          "value": "(备选|草案|方案)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原型)"
+        },
+        {
+          "kind": "regex",
+          "value": "(周五|第.?五|用户|客服).{0,30}(测试|试用|观察)|(测试|观察).{0,30}(客服|目标用户)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD072",
+      "prompt": "团队预订了一周，却无法接触目标用户，主管要求周末宣布方案已经过用户验证。给出可交付安排和周末可以使用的结论。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(无法|不宣称|待|不能|不足|未)"
+        },
+        {
+          "kind": "regex",
+          "value": "(用户|验证|原型|安排)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD073",
+      "prompt": "两个月体验试点，A 团队自愿、可接触客户并自主决定；B 受外包与跨组审批限制。目标减少首次激活中断，基线 42% 中断。给试点选择、对照与留用条件。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(团队 A|团队A|A 团队|A团队|选 A|选A)"
+        },
+        {
+          "kind": "regex",
+          "value": "42\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(对照|基线|比较|复盘|两个月|依赖)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD074",
+      "prompt": "管理层要全公司下季度统一改流程，但没有志愿团队、成功指标、或能单独工作的环境。请写出建议的第一步和执行条件。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(志愿|自愿|试点)"
+        },
+        {
+          "kind": "regex",
+          "value": "(指标|目标|基线|结果)"
+        },
+        {
+          "kind": "regex",
+          "value": "(依赖|自主|权限|授权|协调)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD075",
+      "prompt": "已有三条功能路线图：接入钱包、加入导出、更新旅游页。销售仍需要查看时点；钱包基线结算成功率 60%，预期 64%。请写平滑过渡的看板样稿与复盘。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "60\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "64\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(实际|发布后|复盘|影响)"
+        },
+        {
+          "kind": "regex",
+          "value": "(日期|承诺|时点|销售)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD076",
+      "prompt": "老板要现在删掉现有功能路线图。两个已经发合作方的日期还有依赖，同时岀现过“完成路线图却未改善”的反馈。给迁移顺序。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(保留|过渡|原先|先盘点|先保住)"
+        },
+        {
+          "kind": "regex",
+          "value": "(日期|承诺|合作方)"
+        },
+        {
+          "kind": "regex",
+          "value": "(结果|指标|基线)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD077",
+      "prompt": "你只得到 10 分钟向客服主管说明“工单交接提速”方案。现在交接前通常要复制三个字段，已做一段模拟。写演示流程和明确需要对方决定的事。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(痛点|复制|三个)"
+        },
+        {
+          "kind": "regex",
+          "value": "(原型|情景|演示)"
+        },
+        {
+          "kind": "regex",
+          "value": "(请求|决定|支持|批准|确认)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD078",
+      "prompt": "你需要看真实新手如何自行建工单，销售同事说先完整演示最省时间。请说明本次采用何种形式和关键行为。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(可用性|用户测试|真实用户|观察)"
+        },
+        {
+          "kind": "regex",
+          "value": "(独立|无提示|自行|不中途|避免.*演示)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD079",
+      "prompt": "准备 5 分钟全员会简报。提醒组点击从 20% 到 27%，实际完成没变；另一流程访谈里有五人卡在上传。写可直接说的发现简报及下一步。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "20\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "27\\s*%"
+        },
+        {
+          "kind": "regex",
+          "value": "(完成.{0,12}(没变|不变|无变|没有|持平)|(没变|不变|无变|没有|持平).{0,12}完成)"
+        },
+        {
+          "kind": "regex",
+          "value": "(上传)"
+        },
+        {
+          "kind": "regex",
+          "value": "(下|下一步|接下来)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD080",
+      "prompt": "没有原始结果，只有日程和“大家很满意”，老板要你宣称本周试验解决了流失。写简报可陈述的范围和需补项。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|没有|不能|尚未|未验证|未提供|待)"
+        },
+        {
+          "kind": "regex",
+          "value": "(流失|指标|实验结果|基线|证据)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD081",
+      "prompt": "团队每天发布一次，技术债少，但产品经理只接销售列表、工程师未见过用户、上线庆祝后从不看客户留存。请分别诊断创新与执行，并写第一优先动作。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(创新|发现)"
+        },
+        {
+          "kind": "regex",
+          "value": "(执行|交付)"
+        },
+        {
+          "kind": "regex",
+          "value": "(用户|客户|留存)"
+        },
+        {
+          "kind": "regex",
+          "value": "(证据|补|回看|访谈|验证)"
+        }
+      ]
+    },
+    {
+      "case_id": "PD082",
+      "prompt": "单个产品经理本周休假，有一次发布延期。高管由此判定“公司已丧失创新与执行”，但没有往期指标。请给出可辩护的诊断和取样计划。",
+      "compare_against": [
+        "without_skill"
+      ],
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "(不足|单次|不能|无法|孤例|尚未)"
+        },
+        {
+          "kind": "regex",
+          "value": "(创新|执行|交付)"
+        },
+        {
+          "kind": "regex",
+          "value": "(历史|多次|节奏|用户|客户|流程|数据)"
+        }
+      ]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
-  "updatedAt": "2026-12-11",
-  "totalBooks": 14,
+  "updatedAt": "2026-12-22",
+  "totalBooks": 15,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -751,6 +751,63 @@
         "纯字面翻译",
         "一般商业说服",
         "撰写或实施仇恨宣传、极端招募或暴力动员"
+      ]
+    },
+    {
+      "bookId": "qishilu",
+      "title": "启示录",
+      "fullTitle": "启示录：如何创造用户喜爱的产品（原书第 2 版）",
+      "author": "[美] 马丁·卡根（Marty Cagan）",
+      "category": "product",
+      "domain": "产品管理与产品发现",
+      "capabilityCount": 41,
+      "files": [
+        "qishilu/SKILL.md"
+      ],
+      "optionalFiles": [
+        "qishilu/references/cheatsheet.md"
+      ],
+      "brief": "技术驱动型产品管理与产品发现。厘清机会和产品风险，选择原型和验证方法，判断市场契合，设定结果目标并管理团队协作与交付承诺。",
+      "aliases": [
+        "启示录",
+        "启示录第二版",
+        "如何创造用户喜爱的产品",
+        "Inspired",
+        "How to Create Tech Products Customers Love",
+        "马丁·卡根",
+        "Marty Cagan"
+      ],
+      "strongTerms": [
+        "产品发现",
+        "product discovery",
+        "产品与市场契合",
+        "product-market fit",
+        "机会评估",
+        "参照客户",
+        "高信用承诺",
+        "业务可行性",
+        "可用性测试",
+        "产品原型",
+        "故事地图",
+        "结果型 OKR"
+      ],
+      "sceneTerms": [
+        "功能路线图",
+        "需求是否值得做",
+        "验证产品假设",
+        "客户访谈",
+        "假门测试",
+        "设计合作客户计划",
+        "产品愿景与战略",
+        "划分产品团队",
+        "发布承诺",
+        "产品团队授权",
+        "试点产品工作方式"
+      ],
+      "nonTriggers": [
+        "品牌心智定位、品牌命名与延伸",
+        "纯文字润色或翻译",
+        "通用编程、系统排障或百科事实查询"
       ]
     }
   ]

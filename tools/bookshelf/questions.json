@@ -69,5 +69,10 @@
     "scene": "舍不得停掉夜读，又想早点回家。",
     "question": "怎么兼顾？",
     "card": "reconcile-complementary-poles"
+  },
+  "qishilu": {
+    "scene": "店员想给读书会加一个自动候补功能。",
+    "question": "开工前，先弄清哪四件事？",
+    "card": "opportunity-assessment"
   }
 }
