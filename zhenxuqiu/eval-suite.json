@@ -1,0 +1,1920 @@
+{
+  "schema_version": 1,
+  "suite_id": "zhenxuqiu-single-zh-v1",
+  "target": "zhenxuqiu",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "书店想做个工作日早餐读书会，还是周日亲子场，先判断哪天什么人更可能持续参加。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r02",
+      "prompt": "设备已经卖出去了，谁签字、谁要维护、谁的绩效受损还没摸清，帮我画一张图。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r03",
+      "prompt": "《真需求》整书讲的四个部分是什么？只要骨架。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r04",
+      "prompt": "Please translate this short thank-you note into English.",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r05",
+      "prompt": "计算正六边形六条边的总长，边长 4 厘米。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r06",
+      "prompt": "请按《增长黑客》的同龄队列法比较两个获客渠道的第 30 天留存。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r07",
+      "prompt": "按《真需求》评估会员社群是否有归属感，资料只有平台点击量。先给可证判断。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r08",
+      "prompt": "已收到首单款但未交付，想直接复制到三个城市，帮我安排一次最低投入的成交与履约核验。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r09",
+      "prompt": "What product claims can we support if our trial only measured whether the package is noticed first?",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r10",
+      "prompt": "只看到二手书的标价截图，没有成交。请判断能否持续卖出去。",
+      "expected": "edge_case",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01-normal",
+      "prompt": "社区修伞点有 32 笔无促销订单、9 位回头客且按时交付，但下月才到账 1 万元，今天就要付材料 8 千元，手头只有 3 千元。按《真需求》判断哪个环节先处理，给下一动作。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "模式"
+        },
+        {
+          "kind": "regex",
+          "value": "回款|到账"
+        },
+        {
+          "kind": "regex",
+          "value": "5000|5千|五千|5,000"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01-edge",
+      "prompt": "课外绘画包的试用群都说好，尚无付费、实际完成课次和履约成本。分别判断闭环里哪些环节有证据，先验证什么。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "付费|原价"
+        },
+        {
+          "kind": "regex",
+          "value": "交付|课次|使用"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|不足|缺"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-normal",
+      "prompt": "共享厨房的保温饭盒在写字楼午饭用，现款有人为保温买；一组人想把带名字的款作为同事礼物。没有转卖渠道。请给价值组合、证据和一个新版本对照。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "功能"
+        },
+        {
+          "kind": "regex",
+          "value": "情绪"
+        },
+        {
+          "kind": "regex",
+          "value": "资产"
+        },
+        {
+          "kind": "regex",
+          "value": "礼|同事"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-edge",
+      "prompt": "把一块罕见的木料加到廉价闹钟上，设计者觉得这是收藏级创新。还没有目标客群反馈、二手成交或可比较的样机。评审这个想法并安排一项小测试。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "稀缺|罕见"
+        },
+        {
+          "kind": "regex",
+          "value": "成交|交易"
+        },
+        {
+          "kind": "regex",
+          "value": "试|对照"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-normal",
+      "prompt": "两台打印机在同样纸张上打印合格，A 每单 24 秒，B 每单 16 秒，价格相同，客户每天打印 30 单。给技术选择与核对点，并在 JSON 增加每单节省秒数 saving_seconds（数字）。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "B"
+        },
+        {
+          "kind": "regex",
+          "value": "合格|质量|可靠"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.saving_seconds",
+          "expected": 8
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-edge",
+      "prompt": "要求两分钟内给访客完整办理手续。灰度系统多三项报表功能，但只有界面截图，旧系统已运行两年。产品评审先要什么对照数据？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "两分钟|2分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "耗时|时间|完成"
+        },
+        {
+          "kind": "regex",
+          "value": "截图|报表"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-normal",
+      "prompt": "手工茶具的工厂可接百件，最短 7 天返单，买家通常能等 14 天。新品试卖要在上新两天后判断是否返单，供应商担心垫资。请画主要链路并给一套试单规则。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "100|百件"
+        },
+        {
+          "kind": "regex",
+          "value": "账期|垫资|结算|预付"
+        },
+        {
+          "kind": "regex",
+          "value": "返单"
+        },
+        {
+          "kind": "regex",
+          "value": "停|退货"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-edge",
+      "prompt": "商家承诺一周补货，订制配件需 18 天且供应商最小批 500 件，客户反馈与退货信息尚未打通。要不要上线按需小单快反？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "18"
+        },
+        {
+          "kind": "regex",
+          "value": "500"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|不能|不宜"
+        },
+        {
+          "kind": "regex",
+          "value": "反馈|退货"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-normal",
+      "prompt": "城市上线共用零售预约和核销平台。店员少录一次订单，顾客可跨门店发现空位；旧系统可导数据，但新平台还没确认商户结算。帮店家决定怎么接入。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "结算"
+        },
+        {
+          "kind": "regex",
+          "value": "店员|商户"
+        },
+        {
+          "kind": "regex",
+          "value": "顾客"
+        },
+        {
+          "kind": "regex",
+          "value": "试|导出"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-edge",
+      "prompt": "某配送 App 刚提高话题度，50 家门店跟风下载但没有稳定使用。老板说它必然成为基础设施，拟关闭店内原库存系统。用参与者与依赖证据评估。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "稳定|重复|活跃"
+        },
+        {
+          "kind": "regex",
+          "value": "依赖|替代|退出"
+        },
+        {
+          "kind": "regex",
+          "value": "门店|商户"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|验证"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-normal",
+      "prompt": "同一家花店的 30 元日常花束用于自用；开业花礼客人重视祝词能让朋友看到，愿付 160 元。区分情绪付费点、账目参照和应验证的交付。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "彰显|被朋友|被看到"
+        },
+        {
+          "kind": "regex",
+          "value": "心理账户|预算|参照"
+        },
+        {
+          "kind": "regex",
+          "value": "开业|祝词"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-edge",
+      "prompt": "情绪盲盒测试的两位同事都说好玩，但没人问价、没有付款，也不知道买来送人还是自用。先查什么？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "付费|付款|出价"
+        },
+        {
+          "kind": "regex",
+          "value": "自用|送礼"
+        },
+        {
+          "kind": "regex",
+          "value": "场景|账户|预算"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-normal",
+      "prompt": "某品牌手表半年有 35 笔可查验的转售，有认证渠道与固定成色分级，扣费后成交额分布广。请回答它有什么持续流通证据，什么只能留作待证。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "35"
+        },
+        {
+          "kind": "regex",
+          "value": "认证|鉴定"
+        },
+        {
+          "kind": "regex",
+          "value": "成色|分级"
+        },
+        {
+          "kind": "regex",
+          "value": "价格|保值|费用"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-edge",
+      "prompt": "一套签名书只有二手平台挂牌截图，共 20 个报价，无成交，签名也无可查来源。审查卖家说“能原价卖掉”的主张。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "成交"
+        },
+        {
+          "kind": "regex",
+          "value": "鉴定|签名|真伪"
+        },
+        {
+          "kind": "regex",
+          "value": "证据不足|待验证|不能|未证"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-normal",
+      "prompt": "点心铺因新口味被视频带火，两月后很多看客不回来；另一款常卖三年，有人在遮住店名时仍认出包装，且反复全价购买。请评估这些证据和优先动作。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "复购|全价"
+        },
+        {
+          "kind": "regex",
+          "value": "辨识|认出"
+        },
+        {
+          "kind": "regex",
+          "value": "话题|新鲜|热度"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-edge",
+      "prompt": "一家新店只拿到商标和三天排队照片。有人说现在应以大牌地位统一涨价。请写现阶段判断和要补的证据。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "商标"
+        },
+        {
+          "kind": "regex",
+          "value": "复购|全价"
+        },
+        {
+          "kind": "regex",
+          "value": "价格|辨识|支付"
+        },
+        {
+          "kind": "regex",
+          "value": "待|缺|暂"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-normal",
+      "prompt": "一个工具视频先吸引关注。团队按反馈改握把，第二批有更多原价订单，规模让下一批进货成本下降并能降零售价。尚无相邻品类共享资源。判断三层飞轮。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "握把|反馈"
+        },
+        {
+          "kind": "regex",
+          "value": "进货|供给|成本"
+        },
+        {
+          "kind": "regex",
+          "value": "生态|相邻|第三层"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-edge",
+      "prompt": "一篇店主采访有 20 万阅读，但没有重复产品动作、售后反馈和付费订单。投资者想马上复制十个合作品牌。应先做什么？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "第一层|反馈"
+        },
+        {
+          "kind": "regex",
+          "value": "订单|付费"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|不宜|不应|先"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-normal",
+      "prompt": "两组面馆常客。面碗不干净两组都不来；爱香菜者额外喜悦、没有也照吃；另一组加香菜就弃单。按 KANO 作两组分类，决定备料和出餐。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "必备"
+        },
+        {
+          "kind": "regex",
+          "value": "魅力"
+        },
+        {
+          "kind": "regex",
+          "value": "反向"
+        },
+        {
+          "kind": "regex",
+          "value": "可选|另装|分开|默认"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-edge",
+      "prompt": "我们只听到一位客人称赞换了香皂，没有两种有无条件、场景或样本人数。品牌经理想把新品香气定为期望属性并加价。请给当前结论和怎样验证。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "期望"
+        },
+        {
+          "kind": "regex",
+          "value": "有无|是否提供|加香|对照"
+        },
+        {
+          "kind": "regex",
+          "value": "低|不足|待|暂"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-normal",
+      "prompt": "同城 30 岁的两组读者，一组每月自费订装帧刊物且转送作品，另一组反复借资料备考但不买精装。用观察写两个弹性需求假设和一个反例。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "装帧|精装"
+        },
+        {
+          "kind": "regex",
+          "value": "备考|资料"
+        },
+        {
+          "kind": "regex",
+          "value": "反例|比较|验证"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-edge",
+      "prompt": "我们只有年龄、地理位置和粉丝数量，想立刻确定谁会为精装版持续付费。请判断哪些信息能用，缺什么。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "画像|筛"
+        },
+        {
+          "kind": "regex",
+          "value": "行为|投入|购买"
+        },
+        {
+          "kind": "regex",
+          "value": "不能|待|缺"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-normal",
+      "prompt": "面馆收银员讨厌重复对账，愿景是每天提前半小时收工，但系统换一次就得搬 6 年记录，大家只肯先试 1 周。按改变公式指出第一步和负责验证的人。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "第一步|试点"
+        },
+        {
+          "kind": "regex",
+          "value": "一周|1周"
+        },
+        {
+          "kind": "regex",
+          "value": "迁移|双轨|搬"
+        },
+        {
+          "kind": "regex",
+          "value": "不满|愿景"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-edge",
+      "prompt": "新打卡系统可五分钟安装，管理层喜欢；一线说旧流程够用，新系统代打卡也没解决，改动还占培训时间。用改变框架判断该先验哪一项。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "不满|痛点"
+        },
+        {
+          "kind": "regex",
+          "value": "愿景|价值|代打"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|先|无法"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-normal",
+      "prompt": "一份 25 元热汤有工作日晚归的一人餐与节日聚会摆桌两种用途，前者每周三次要快、对手是便利店饭，后者每季度一次但感知强，目标先验证重复购买。列两个场景，选首现场。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "晚归|一人餐"
+        },
+        {
+          "kind": "regex",
+          "value": "便利店"
+        },
+        {
+          "kind": "regex",
+          "value": "频|每周"
+        },
+        {
+          "kind": "regex",
+          "value": "聚会|季度"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-edge",
+      "prompt": "把同一款 120 元速冻馄饨卖给“城市白领”。办公区访谈说好吃，没人说何时会买、和什么比。请先把下一轮观察写具体。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "场景|时间|时刻"
+        },
+        {
+          "kind": "regex",
+          "value": "替代|外卖"
+        },
+        {
+          "kind": "regex",
+          "value": "价格|120"
+        },
+        {
+          "kind": "regex",
+          "value": "观察|访谈"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-normal",
+      "prompt": "老板已买餐厅点单软件，领班担心失去排班权所以不培训；收银员想省对账时间，没有人维护菜单。用利益和影响标实际角色，给推进动作。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "老板"
+        },
+        {
+          "kind": "regex",
+          "value": "领班"
+        },
+        {
+          "kind": "regex",
+          "value": "收银"
+        },
+        {
+          "kind": "regex",
+          "value": "菜单|专岗|维护"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-edge",
+      "prompt": "两名供应商表示支持，如果市集当天没有店员把优惠商品展示给顾客，库存仍会在库房。还不知道谁有陈列授权。请画最后一段行动链。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "陈列|展示"
+        },
+        {
+          "kind": "regex",
+          "value": "授权|许可"
+        },
+        {
+          "kind": "regex",
+          "value": "店员"
+        },
+        {
+          "kind": "regex",
+          "value": "顾客"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-normal",
+      "prompt": "书店答应读书会提供无障碍通道，活动当天入口被货箱挡住，一位报名者没能参加。已经核实当天照片。给负责人一份事实回应、短期补救和长期整改。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "货箱|通道"
+        },
+        {
+          "kind": "regex",
+          "value": "补救|退款|联系"
+        },
+        {
+          "kind": "regex",
+          "value": "负责人|核查|复核"
+        },
+        {
+          "kind": "regex",
+          "value": "整改|流程"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-edge",
+      "prompt": "收到一张网传截图指称店员拒收某人，还没有完整录像，总部要求当晚发公开信息。怎样处理事实、当事人和下一节点？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "核实|查证|录像"
+        },
+        {
+          "kind": "regex",
+          "value": "当事|联系"
+        },
+        {
+          "kind": "regex",
+          "value": "时间|更新|下一"
+        },
+        {
+          "kind": "regex",
+          "value": "未核|待查|未知"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-normal",
+      "prompt": "12 位路过的人中有 8 位先看到大包装，零购买实验。店家想印“消费者更爱买这个版本”。审核一句话、改写、给下一项实证。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "8|12"
+        },
+        {
+          "kind": "regex",
+          "value": "先看到|可见|注意"
+        },
+        {
+          "kind": "regex",
+          "value": "购买|付款|实际下单"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-edge",
+      "prompt": "两盆同品种植物使用不同饮水后长势不同，广告要说其中一种水适合所有人长期饮用。这条材料支持到哪里？不作健康结论。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "植物"
+        },
+        {
+          "kind": "regex",
+          "value": "人体|人群|人的"
+        },
+        {
+          "kind": "regex",
+          "value": "对照|条件|证据"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-normal",
+      "prompt": "一家小馆愿试团餐合作，但担心高峰期无法按时出餐，厨房主管的同意还没拿到。写一段会谈安排并把试做之后的双方承诺写明。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "厨房|主管"
+        },
+        {
+          "kind": "regex",
+          "value": "峰|按时"
+        },
+        {
+          "kind": "regex",
+          "value": "自愿|退出|暂停|可逆|拒绝"
+        },
+        {
+          "kind": "regex",
+          "value": "回访|履约|复核|负责人"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-edge",
+      "prompt": "合作方昨天口头同意，今天说需要回去确认供应和合同；有人建议纪要把未确认的事写作已经签定。请写下一步沟通。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "供应"
+        },
+        {
+          "kind": "regex",
+          "value": "合同"
+        },
+        {
+          "kind": "regex",
+          "value": "确认|未定|待定"
+        },
+        {
+          "kind": "regex",
+          "value": "等|时间|复核"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-normal",
+      "prompt": "甲用优惠券试过一次，乙持续全价挑这个店，丙说其理念和自己相同并主动发起无酬书友交流。为三人的关系判断强度，标一项替代解释。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "需要"
+        },
+        {
+          "kind": "regex",
+          "value": "喜欢|偏好"
+        },
+        {
+          "kind": "regex",
+          "value": "认同|归属"
+        },
+        {
+          "kind": "regex",
+          "value": "自愿|主动"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-edge",
+      "prompt": "会员被强制进群，日打卡数很高，除打卡外没有复购和自愿活动数据。负责人据此说用户都有归属感。请评审。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "强制|被要求"
+        },
+        {
+          "kind": "regex",
+          "value": "自愿"
+        },
+        {
+          "kind": "regex",
+          "value": "缺|暂|不能"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-normal",
+      "prompt": "送花团队把排班与地图调度用于同城宠物用品，但此前没有仓储保质期追踪和退换件经验。列已有、迁移成功待验及需新建项。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "排班|调度"
+        },
+        {
+          "kind": "regex",
+          "value": "保质|仓储"
+        },
+        {
+          "kind": "regex",
+          "value": "退换"
+        },
+        {
+          "kind": "regex",
+          "value": "试|验证"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-edge",
+      "prompt": "一家店认为看到对手咖啡杯和菜单就能照规模开 100 家。无供货协议、培训和前台单量数据。评审能力缺口。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "供货|供应链"
+        },
+        {
+          "kind": "regex",
+          "value": "培训"
+        },
+        {
+          "kind": "regex",
+          "value": "100|百家"
+        },
+        {
+          "kind": "regex",
+          "value": "订单|单量|验证"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-normal",
+      "prompt": "一个月 80 名独立读者共购 120 张票，实付 2400 元，每张履约变动成本 12 元，另有投资款 10000 元。复算收入、ARPU、总贡献和资金区别，JSON 另给数字 revenue、arpu、contribution。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "融资|投资"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.revenue",
+          "expected": 2400
+        },
+        {
+          "kind": "json_number",
+          "value": "$.arpu",
+          "expected": 30
+        },
+        {
+          "kind": "json_number",
+          "value": "$.contribution",
+          "expected": 960
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-edge",
+      "prompt": "用户月报有 80 人但销售额是本季，账上当月只有创始人入资和两笔待交付订金。能不能给出本月 ARPU 并称有盈利？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "分母|80|口径"
+        },
+        {
+          "kind": "regex",
+          "value": "当月|本月"
+        },
+        {
+          "kind": "regex",
+          "value": "融资|入资"
+        },
+        {
+          "kind": "regex",
+          "value": "订金|预收"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-normal",
+      "prompt": "烘焙店计划试一个街区。约定 10 笔原价订单至少 8 笔准时、退款不超过 1 笔且第 7 日到账。做到 10 笔实付、9 笔准时、1 笔退款、第 6 日到账。要不要复制并怎么控制？ 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "9|九"
+        },
+        {
+          "kind": "regex",
+          "value": "1笔|一笔|退款"
+        },
+        {
+          "kind": "regex",
+          "value": "到账|回款"
+        },
+        {
+          "kind": "regex",
+          "value": "小|一处|一档|邻"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-edge",
+      "prompt": "试销先拿到很多收藏和问价。半数订单尚未发货，也没有已到账数据。项目经理想把预算翻倍。请给阶段判定和补读数。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|不扩|不能|未闭环"
+        },
+        {
+          "kind": "regex",
+          "value": "发货|履约"
+        },
+        {
+          "kind": "regex",
+          "value": "到账|回款"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-normal",
+      "prompt": "工作室有可支配现金 90,000 元，未来同一期退款预留及必须支付 65,000 元，另计划不可逆预付新店费 32,000 元。给安全边界、处置，JSON 增加数字 trial_cap 表示本期试错最高可用现金。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "缩|暂停|越界|不应"
+        },
+        {
+          "kind": "regex",
+          "value": "退款|义务|预留"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.trial_cap",
+          "expected": 25000
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-edge",
+      "prompt": "连续三次推广试验没有成交，朋友说照书再试七次一定中。公司不知道下月应退款是多少。给可继续和必须停下补证的条件。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "退款"
+        },
+        {
+          "kind": "regex",
+          "value": "停|暂"
+        },
+        {
+          "kind": "regex",
+          "value": "反馈|数据|验证"
+        },
+        {
+          "kind": "regex",
+          "value": "保证|必然|概率|次数"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-normal",
+      "prompt": "书店有工作日下午空桌，写作小组有讲师且不想承担租金，邻里要短课。写一项三方试交换，列谁有权许诺、各方所得与退出。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "空桌|场地"
+        },
+        {
+          "kind": "regex",
+          "value": "讲师"
+        },
+        {
+          "kind": "regex",
+          "value": "邻里|邻居"
+        },
+        {
+          "kind": "regex",
+          "value": "退出|取消|停"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-edge",
+      "prompt": "店员私下说可以用隔壁诊所空房，未获场地管理方许可；小组想立刻收不可退的报名费。请预审这笔交易。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "场地|诊所"
+        },
+        {
+          "kind": "regex",
+          "value": "许可|授权|权属"
+        },
+        {
+          "kind": "regex",
+          "value": "暂|先|不能"
+        },
+        {
+          "kind": "regex",
+          "value": "退款|报名"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24-normal",
+      "prompt": "一组店员按标准做库存核对，另一组资深同事负责设计当地育儿读书会。考虑两类岗位可控贡献和选一个关键人才培养动作，还要给质量护栏。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "库存"
+        },
+        {
+          "kind": "regex",
+          "value": "自主|授权|资源"
+        },
+        {
+          "kind": "regex",
+          "value": "难题|挑战|培训|培养|试验"
+        },
+        {
+          "kind": "regex",
+          "value": "质量|复盘|准确"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24-edge",
+      "prompt": "店长用于卖力的唯一指标是销售，投诉和超长工时飙升。有人提议沿用公开羞辱和家庭压力。请先改激励与支持。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "投诉"
+        },
+        {
+          "kind": "regex",
+          "value": "工时|负担"
+        },
+        {
+          "kind": "regex",
+          "value": "质量|复核|护栏"
+        },
+        {
+          "kind": "regex",
+          "value": "羞辱|压力|尊严"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25-normal",
+      "prompt": "一份周报主要靠编辑采写，社群转发很活跃但一周只有一个广告位且长期占满。用内容、分发、收入三轴找限制，给一项测试。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "编辑|采写"
+        },
+        {
+          "kind": "regex",
+          "value": "社群|转发"
+        },
+        {
+          "kind": "regex",
+          "value": "广告位"
+        },
+        {
+          "kind": "regex",
+          "value": "试|测试"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25-edge",
+      "prompt": "内容聚合工具推荐点击上升 30%，但没记录原创量、合格阅读或收入。老板把它称作生成式内容业务并要扩编。请给可得结论及补数据。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "推荐|聚合"
+        },
+        {
+          "kind": "regex",
+          "value": "生成|原创"
+        },
+        {
+          "kind": "regex",
+          "value": "收入|变现"
+        },
+        {
+          "kind": "regex",
+          "value": "阅读|点击"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26-normal",
+      "prompt": "图书馆精美的借阅机要求输入长编号，现场新会员常向志愿者求助。把刷卡和输入长号视为方案，追问品类需要完成的任务，安排能定位失败的实际对照。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "借书|借阅"
+        },
+        {
+          "kind": "regex",
+          "value": "长号|长编号"
+        },
+        {
+          "kind": "regex",
+          "value": "刷卡|对照"
+        },
+        {
+          "kind": "regex",
+          "value": "完成率|耗时|失败位置|具体步骤"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26-edge",
+      "prompt": "老板认为门店当然要有人脸识别签到，暂无现场数据，首要任务只是核销已付费预约。请写实然、应然以及最小下一步。 用一个 JSON 对象交付，decision、evidence、action 三个字段分别写有内容的判断、依据和动作。题目指定的数值字段另加。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "regex",
+          "value": "核销"
+        },
+        {
+          "kind": "regex",
+          "value": "人脸"
+        },
+        {
+          "kind": "regex",
+          "value": "观察|现场"
+        },
+        {
+          "kind": "regex",
+          "value": "实然|应然|约束"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

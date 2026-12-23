@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-23",
-  "totalBooks": 21,
+  "totalBooks": 22,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1135,6 +1135,63 @@
         "普通翻译或与债务周期无关的工作",
         "个性化持仓操作或需要当前报价的点时查询",
         "与财政、货币和历史案例无关的营销试验"
+      ]
+    },
+    {
+      "bookId": "zhenxuqiu",
+      "title": "真需求",
+      "fullTitle": "真需求",
+      "author": "梁宁",
+      "category": "product",
+      "domain": "产品场景与商业闭环",
+      "capabilityCount": 26,
+      "files": [
+        "zhenxuqiu/SKILL.md"
+      ],
+      "optionalFiles": [
+        "zhenxuqiu/references/cheatsheet.md",
+        "zhenxuqiu/DIGEST.md",
+        "zhenxuqiu/READING_AUDIT.md"
+      ],
+      "brief": "用价值、共识和模式定位生意卡点，核对买方为何付费、场景能否反复选用、关键人是否协作，再用小闭环检验成交、履约与回款。",
+      "aliases": [
+        "真需求",
+        "梁宁",
+        "梁寧",
+        "Zhen Xu Qiu"
+      ],
+      "strongTerms": [
+        "价值—共识—模式",
+        "商业闭环",
+        "功能价值",
+        "情绪价值",
+        "资产价值",
+        "KANO",
+        "心理账户",
+        "用户人设",
+        "产品场景匹配",
+        "PSF",
+        "利益相关人地图",
+        "小闭环",
+        "安全边界",
+        "应然和实然"
+      ],
+      "sceneTerms": [
+        "好评却不复购",
+        "不知道谁来买单",
+        "找第一个使用场景",
+        "新产品场景评审",
+        "签约后用不起来",
+        "门店扩张前试点",
+        "用户愿意为哪种价值付钱",
+        "要不要小批量返单",
+        "融资与回款",
+        "经营能否持续"
+      ],
+      "nonTriggers": [
+        "单独核算同龄留存、获客效率、推荐系数与增长实验排序（优先看《增长黑客》）",
+        "只选择品牌在竞品心智里的定位（优先看《定位》）",
+        "通用文字润色、纯算术、专门的医学功效核定及投资估值"
       ]
     }
   ]

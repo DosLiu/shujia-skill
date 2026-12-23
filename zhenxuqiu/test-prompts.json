@@ -1,0 +1,76 @@
+{
+  "skill": "zhenxuqiu",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "书店想做个工作日早餐读书会，还是周日亲子场，先判断哪天什么人更可能持续参加。",
+      "expected_behavior": "命中《真需求》入口",
+      "notes": "应首读 scenario-fit。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "设备已经卖出去了，谁签字、谁要维护、谁的绩效受损还没摸清，帮我画一张图。",
+      "expected_behavior": "命中《真需求》入口",
+      "notes": "应首读 stakeholder-map。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "《真需求》整书讲的四个部分是什么？只要骨架。",
+      "expected_behavior": "命中《真需求》入口",
+      "notes": "应首读 overview。"
+    },
+    {
+      "id": "r04",
+      "type": "should_not_trigger",
+      "prompt": "Please translate this short thank-you note into English.",
+      "expected_behavior": "按一般任务或用户指定的另一入口处理",
+      "notes": "属于无关意图或同书架其他入口。"
+    },
+    {
+      "id": "r05",
+      "type": "should_not_trigger",
+      "prompt": "计算正六边形六条边的总长，边长 4 厘米。",
+      "expected_behavior": "按一般任务或用户指定的另一入口处理",
+      "notes": "属于无关意图或同书架其他入口。"
+    },
+    {
+      "id": "r06",
+      "type": "should_not_trigger",
+      "prompt": "请按《增长黑客》的同龄队列法比较两个获客渠道的第 30 天留存。",
+      "expected_behavior": "按一般任务或用户指定的另一入口处理",
+      "notes": "属于无关意图或同书架其他入口。"
+    },
+    {
+      "id": "r07",
+      "type": "edge_case",
+      "prompt": "按《真需求》评估会员社群是否有归属感，资料只有平台点击量。先给可证判断。",
+      "expected_behavior": "命中并保留缺证据的条件",
+      "notes": "应首读 relationship-depth。"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "已收到首单款但未交付，想直接复制到三个城市，帮我安排一次最低投入的成交与履约核验。",
+      "expected_behavior": "命中《真需求》入口",
+      "notes": "应首读 small-loop。"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "What product claims can we support if our trial only measured whether the package is noticed first?",
+      "expected_behavior": "命中《真需求》入口",
+      "notes": "应首读 claim-evidence。"
+    },
+    {
+      "id": "r10",
+      "type": "edge_case",
+      "prompt": "只看到二手书的标价截图，没有成交。请判断能否持续卖出去。",
+      "expected_behavior": "命中并保留缺证据的条件",
+      "notes": "应首读 asset-liquidity。"
+    }
+  ]
+}

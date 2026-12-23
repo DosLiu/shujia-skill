@@ -94,5 +94,10 @@
     "scene": "一张国债按时付了息，持有人随后把钱换成美元。",
     "question": "这笔回报还剩多少？",
     "card": "bond-purchasing-power"
+  },
+  "zhenxuqiu": {
+    "scene": "读者都说书店的早餐读书会不错，下周却没人再报名。",
+    "question": "他们原本会在什么时刻选择来？",
+    "card": "scenario-fit"
   }
 }
