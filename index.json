@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-23",
-  "totalBooks": 18,
+  "totalBooks": 19,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -974,6 +974,61 @@
       "nonTriggers": [
         "纯文字润色或与产品增长无关的算术题",
         "只分析社会流行和传播扩散的历史现象（优先看《引爆点》）"
+      ]
+    },
+    {
+      "bookId": "liuliangchi",
+      "title": "流量池",
+      "fullTitle": "流量池",
+      "author": "杨飞",
+      "category": "product",
+      "domain": "移动营销、流量运营与转化",
+      "capabilityCount": 23,
+      "files": [
+        "liuliangchi/SKILL.md"
+      ],
+      "optionalFiles": [
+        "liuliangchi/references/cheatsheet.md",
+        "liuliangchi/DIGEST.md",
+        "liuliangchi/READING_AUDIT.md"
+      ],
+      "brief": "从流量来源回溯到有效行动、留存和再增长，用品牌场景、老客推荐、三端六环对账和落地页优化，把触达接到真实业务结果。",
+      "aliases": [
+        "流量池",
+        "杨飞",
+        "杨飞流量池",
+        "流量池思维",
+        "Traffic Pool"
+      ],
+      "strongTerms": [
+        "品效合一",
+        "流量池思维",
+        "流量之井",
+        "存量找增量",
+        "高频带高频",
+        "裂变营销",
+        "轻快爆",
+        "三端六环",
+        "神庙系统",
+        "点击型落地页",
+        "IMBT",
+        "流量互洗"
+      ],
+      "sceneTerms": [
+        "外部流量贵怎么做自有增长",
+        "门店扫码和实付对不上",
+        "老客推荐试点",
+        "品牌广告如何承接购买",
+        "搜索和信息流如何分预算",
+        "广告渠道对账",
+        "落地页留资优化",
+        "微信到店服务",
+        "直播成交复盘",
+        "跨界流量置换"
+      ],
+      "nonTriggers": [
+        "纯翻译或文案校对且没有明确获客、承接或业务目标",
+        "专门做 ICE 排序、北极星指标或产品价值门槛试验时优先看《增长黑客》"
       ]
     }
   ]

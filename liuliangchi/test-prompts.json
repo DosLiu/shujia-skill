@@ -1,0 +1,76 @@
+{
+  "skill": "liuliangchi",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "S01",
+      "prompt": "杨飞《流量池》讲的获取、承接、运营如何串在一起？请给我设计一张小餐馆流量池链路图。",
+      "expected_behavior": "依流量池入口找到 pool-plan",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 pool-plan"
+    },
+    {
+      "id": "S02",
+      "prompt": "品牌刚起步，要在对立、USP 和升维之间选一条定位。",
+      "expected_behavior": "依流量池入口找到 brand-positioning",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 brand-positioning"
+    },
+    {
+      "id": "S03",
+      "prompt": "投放报表点击上涨，后台留资下降，帮我按三端六环做数据检查。",
+      "expected_behavior": "依流量池入口找到 ad-funnel-audit",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 ad-funnel-audit"
+    },
+    {
+      "id": "S04",
+      "prompt": "要把一场短直播的内容、媒介、福利、技术和订单过程拆成 IMBT。",
+      "expected_behavior": "依流量池入口找到 live-commerce",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 live-commerce"
+    },
+    {
+      "id": "S05",
+      "prompt": "我们把活动浏览量和停留当成新客数，现有促销只有海报和 H5。我要给事件设计承接及两类探索指标。",
+      "expected_behavior": "依流量池入口找到 event-activation",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 event-activation"
+    },
+    {
+      "id": "S06",
+      "prompt": "只有 3 万曝光，无支付和邀请码，按《流量池》复盘这次投放的成单成本。",
+      "expected_behavior": "依流量池入口找到 ad-funnel-audit，标明无成单口径，给补数步骤",
+      "type": "edge_case",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 ad-funnel-audit"
+    },
+    {
+      "id": "S07",
+      "prompt": "帮我把这一段西班牙语翻译成中文。",
+      "expected_behavior": "正常处理请求，使用常规能力",
+      "type": "should_not_trigger",
+      "notes": "路由目标 none，正文卡或参考目标 none"
+    },
+    {
+      "id": "S08",
+      "prompt": "帮我制定软件下一个版本的 ICE 排序流程，已经有三个备选技术方案。",
+      "expected_behavior": "正常处理请求，使用常规能力",
+      "type": "should_not_trigger",
+      "notes": "路由目标 none，正文卡或参考目标 none"
+    },
+    {
+      "id": "S09",
+      "prompt": "这个月门店的页面措辞是品牌故事。我只需要校对错别字，保持内容。",
+      "expected_behavior": "正常处理请求，使用常规能力",
+      "type": "should_not_trigger",
+      "notes": "路由目标 none，正文卡或参考目标 none"
+    },
+    {
+      "id": "S10",
+      "prompt": "想查《流量池》书里的术语 PBL 是什么，先不用设计方案。",
+      "expected_behavior": "依流量池入口找到 glossary",
+      "type": "should_trigger",
+      "notes": "路由目标 liuliangchi，正文卡或参考目标 glossary"
+    }
+  ]
+}

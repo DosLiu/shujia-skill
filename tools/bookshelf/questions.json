@@ -79,5 +79,10 @@
     "scene": "老读者转发了读书会邀请。",
     "question": "每一百位读者，带来了多少位新到场的朋友？",
     "card": "referral-loop"
+  },
+  "liuliangchi": {
+    "scene": "书店给读书会投了一周广告。",
+    "question": "平台的点击数和店里的付费报名对不上，先查哪一段？",
+    "card": "ad-funnel-audit"
   }
 }

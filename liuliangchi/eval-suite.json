@@ -1,0 +1,1398 @@
+{
+  "schema_version": 1,
+  "suite_id": "traffic-pool-v1",
+  "target": "liuliangchi",
+  "split_seed": 1223,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "S01",
+      "prompt": "杨飞《流量池》讲的获取、承接、运营如何串在一起？请给我设计一张小餐馆流量池链路图。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S02",
+      "prompt": "品牌刚起步，要在对立、USP 和升维之间选一条定位。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S03",
+      "prompt": "投放报表点击上涨，后台留资下降，帮我按三端六环做数据检查。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S04",
+      "prompt": "要把一场短直播的内容、媒介、福利、技术和订单过程拆成 IMBT。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S05",
+      "prompt": "我们把活动浏览量和停留当成新客数，现有促销只有海报和 H5。我要给事件设计承接及两类探索指标。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S06",
+      "prompt": "只有 3 万曝光，无支付和邀请码，按《流量池》复盘这次投放的成单成本。",
+      "runs": 1,
+      "expected": "should_trigger"
+    },
+    {
+      "case_id": "S07",
+      "prompt": "帮我把这一段西班牙语翻译成中文。",
+      "runs": 1,
+      "expected": "should_not_trigger"
+    },
+    {
+      "case_id": "S08",
+      "prompt": "帮我制定软件下一个版本的 ICE 排序流程，已经有三个备选技术方案。",
+      "runs": 1,
+      "expected": "should_not_trigger"
+    },
+    {
+      "case_id": "S09",
+      "prompt": "这个月门店的页面措辞是品牌故事。我只需要校对错别字，保持内容。",
+      "runs": 1,
+      "expected": "should_not_trigger"
+    },
+    {
+      "case_id": "S10",
+      "prompt": "想查《流量池》书里的术语 PBL 是什么，先不用设计方案。",
+      "runs": 1,
+      "expected": "should_trigger"
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "pool-map",
+      "prompt": "社区洗护店有 500 位曾到店客户，平台广告 1600 元带来 20 位首次实付客户，社区海报有 60 次扫码但未记预约来源。工作日空 12 个预约位。目标是在两周内增加真实首到店并观察回访。交付两条渠道的去处、一个优先试点、品牌观察项与业务主指标及复访动作。返回 JSON，字段 paid_cac_yuan、channel_routes、pilot、brand_signal、primary_metric、followup。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.channel_routes"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.brand_signal"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.primary_metric"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.followup"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.paid_cac_yuan",
+          "expected": 80,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "pool-brand-edge",
+      "prompt": "一个高客单企业软件刚发布，首周只有 3 万曝光、200 次访问，合同通常 90 天左右成交。老板要公布首周销售额和真实新增。哪个数字现在可下结论，当下该追踪什么以及何时复核？返回 JSON，字段 revenue_now（没有数据则为 null）、accepted_action、review_window、missing。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.accepted_action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review_window"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.revenue_now",
+          "expected": null
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "aarrr-rates",
+      "prompt": "同一批新登记者 1000 人，首日 400 人完成一次核心使用，其中 120 人在第 7 天回来，首日核心使用人群中 80 人在 14 天内首次付费，其中 20 人邀请且邀请带来 12 名有效新用户。将 D7 留存定义为回来的核心使用者除以首日核心使用人群。算激活、D7、全批首次付费，以描述性数据指出两个漏点和一个优先验证动作。返回 JSON，字段 activation_pct、d7_pct、paid_pct、stages、hypothesis。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.stages"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.hypothesis"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.activation_pct",
+          "expected": 40,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.d7_pct",
+          "expected": 30,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.paid_pct",
+          "expected": 8,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "aarrr-cohort-edge",
+      "prompt": "上月新装机 400，本月 DAU 180，订单有 90 单但分不出哪批用户。请计算上月新用户留存并提出应补数据。返回 JSON，字段 retention_pct（无法计算为 null）、cohort_key、return_event、window、next_step。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.cohort_key"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.return_event"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.window"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.retention_pct",
+          "expected": null
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "positioning-choice",
+      "prompt": "老品类便携灯的前两名都靠亮度和续航做广告。新团队在 8 款样品同一测试中唯一能在湿手条件下单手切换 3 档，露营夜间换档是 15 位客户共同痛点。设计一句定位并选主分支。返回 JSON，字段 branch（对立、USP、升维三选一）、position、proof、alternative_check。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.position"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.proof"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative_check"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.branch",
+          "expected": "USP"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "positioning-demand-edge",
+      "prompt": "负责人想把普通预约页面称作一个全新服务品类。相同需求、履约和体验，用户访谈尚未做，也没有可验证差别。决定能否立即发布升维定位以及怎么验证。返回 JSON，字段 launch_new_category（布尔）、assumptions、tests、decision_rule。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.assumptions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.tests"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_rule"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.launch_new_category",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-system",
+      "prompt": "咖啡小店的定位是上班路上快速取走，有纸杯、门店取餐牌和小程序取餐成功提示三种触点。邻店主色是橙，自己的可用元素是深蓝和圆形印记。做一套低成本视觉与听觉线索，附复述测试。返回 JSON，字段 visual、audio、touchpoints、test。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.visual"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.audio"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.touchpoints"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-rights-edge",
+      "prompt": "想直接使用某明星肖像做纸袋人物符号并用热门歌曲的原音当提示音，授权情况未知。要不要当即出街，给出可交付方案。返回 JSON，字段 release_now（布尔）、missing、fallback、test。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.release_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "scene-choice",
+      "prompt": "本地上门电脑维修有三个时段。周一午休有 80 次浏览、两单，夜间紧急有 36 次搜索、9 次求助但店已关，无人员；周末搬家前电脑整理有 28 次付费、可加 8 个档期。预算只能开一个两周试点。为先验证可交付场景，给场景、人群、产品入口和成功指标。返回 JSON，字段 selected、evidence、entry、metric、why_pause。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.selected"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.entry"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metric"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.why_pause"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "scene-evidence-edge",
+      "prompt": "运营提出做雨天送鞋，只有一条热门评论，现有日志没标场景和需求。是否投入开发？做一个低成本验证。返回 JSON，字段 build_now（布尔）、hypothesis、test、capacity_check。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.hypothesis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.capacity_check"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.build_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "touchpoint-proof",
+      "prompt": "烘焙铺承诺下单后十五分钟内可取。小程序显示预计时间，门店招牌没有取餐位，六条记录中三条因为等叫号超过十五分钟，店员说不清取餐和投诉流程。提交接触点表，指出优先产品或操作改动和验收。返回 JSON，字段 promise、touchpoints、priority_change、acceptance。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.promise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.touchpoints"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.priority_change"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.acceptance"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "touchpoint-edge",
+      "prompt": "医疗预约营销团队想写全天五分钟响应，后台只有工作日 9–17 点有人，没有响应日志。给上线承诺与可验证的整改。返回 JSON，字段 use_original_claim（布尔）、revised_claim、operational_change、audit_fields。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.revised_claim"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.operational_change"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.audit_fields"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.use_original_claim",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "offline-medium",
+      "prompt": "设计写字楼电梯静态海报，用户停留约十秒、楼内网络弱。社区门店想提高到店量，可用一个电话和可离线记忆的搜索词，后台能按楼宇记预约。提交主文案、行动入口、测试日志。返回 JSON，字段 headline、cta、fallback、tracking、result_metric。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.headline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cta"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.tracking"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.result_metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "offline-edge",
+      "prompt": "两个电梯海报版本同时更换明星、优惠、电话号码位置，第一周 A 来电 100，第二周 B 来电 150。能否得出电话位置导致来电增长 50%？给较严谨的下一轮方案。返回 JSON，字段 observed_call_growth_pct、position_causal_proven（布尔）、next_test、controls。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.controls"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.observed_call_growth_pct",
+          "expected": 50,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.position_causal_proven",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "referral-settlement",
+      "prompt": "甜品店有 80 名近期复购用户愿意参与。两周内有 40 个去重被推荐新客，16 人首单实付且过退款期。每个合格首单给邀请人 5 元、受邀人 3 元，另有一次性制作 32 元，奖励都核销。提交推荐规则、入口、成本与观察指标。返回 JSON，字段 first_sale_n、reward_yuan、cac_yuan、rule、path、quality_metric。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.rule"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.quality_metric"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.first_sale_n",
+          "expected": 16,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.reward_yuan",
+          "expected": 128,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cac_yuan",
+          "expected": 10,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "referral-no-seeds",
+      "prompt": "尚未开售的低频家具定制服务，老客户为 0，不能预算大额奖励，想靠邀请活动从零获得 500 位付费客户。提交可做的下一步和明确的开始条件。返回 JSON，字段 launch_referral_now（布尔）、seed_plan、resume_conditions、frequency_angle。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.seed_plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.resume_conditions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.frequency_angle"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.launch_referral_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "referral-states",
+      "prompt": "为已有会员的预约服务写单级邀请试点验收。已有订单、支付、券核销接口，邀请人在好友完成首次已履约且过退款期后得券。要覆盖重复回传、退款和券到期。返回 JSON，字段 components、states、dedupe_key、exception_tests、release_gate。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.components"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.states"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.dedupe_key"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.exception_tests"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.release_gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "referral-unjoinable",
+      "prompt": "市场 H5 能记分享，但线下收银无法验证新客、没有订单唯一号，也不能发券回传。是否可以上线有偿邀请？给一个今天可以做的局部验证和后续验收。返回 JSON，字段 reward_launch（布尔）、missing、local_test、resume。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.local_test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.resume"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.reward_launch",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "pbl-purpose",
+      "prompt": "学习产品 200 名用户完成第一课，7 天内有 40 人完成第二课，其余主要卡在练习太长和看不到进度。给一项实际留存试验，判断点数、徽章、排行榜怎么用。返回 JSON，字段 baseline_d7_pct、segment、mechanics、test、guardrail。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.segment"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.mechanics"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrail"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.baseline_d7_pct",
+          "expected": 20,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "pbl-harm-edge",
+      "prompt": "工具类 App 每月用一次。团队要求让用户每日挂机刷点并默认公开末位排行，目标是减少真实使用流失。请做取舍并给更适配的措施。返回 JSON，字段 launch_idle_scores（布尔）、ranking_choice、real_action、review_window。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.ranking_choice"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.real_action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review_window"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.launch_idle_scores",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "wechat-visit",
+      "prompt": "一家有店的青旅公众号目前只转发新闻。顾客主要问床位、订金、地图和退改；已有预订网页与人工客服。给微信轻量服务方案，写三类功能和两段路径。返回 JSON，字段 menus、booking_path、support_path、marketing_path、acceptance。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.menus"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.booking_path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.support_path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.marketing_path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.acceptance"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "wechat-backend-edge",
+      "prompt": "餐饮品牌没有库存或订单接口、线下时段每天变化，却要把服务号所有 App 功能首周上线。给可实施范围和发布判停。返回 JSON，字段 full_booking_now（布尔）、partial_scope、missing、release_gate。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.partial_scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.release_gate"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.full_booking_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "social-one-image",
+      "prompt": "图书馆旁独立书店在考试周推出 40 个夜读预约位，制作只有四小时。请写一个轻量社交发布简报，包含用户说法、一张图的主信息、承接和有效指标。返回 JSON，字段 format、message、offer、entry、measurement。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.format"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.message"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.offer"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.entry"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.measurement"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "social-no-landing",
+      "prompt": "一个已制作的互动视频只有分享按钮，品牌想带来预约，但预约页本周做不完。可以照计划承诺即时预约吗？给替代路径和验收。返回 JSON，字段 promise_instant_booking（布尔）、fallback、measurement、release_check。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.measurement"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.release_check"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.promise_instant_booking",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "notices-triggers",
+      "prompt": "到店服务的顾客已同意接收预约通知。现在可取得预约成功、取消、服务结束、优惠券到期四种事件，但已完成预约不能收到重复提醒。设计两类通知的对象、发出和停止条件。返回 JSON，字段 trigger_rules、dedupe、suppression、metric。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.trigger_rules"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.dedupe"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.suppression"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "notice-no-permission",
+      "prompt": "用户只授权订单状态通知，没有营销授权。增长团队想把促销内容放进订单服务提醒，要求每人每天反复推送。请做决定并给可用路径。返回 JSON，字段 send_promo_in_order_notice（布尔）、allowed_use、alternative_permission_path、suppression。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.allowed_use"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative_permission_path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.suppression"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.send_promo_in_order_notice",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "event-two-wave",
+      "prompt": "同城修伞店遇连日雨，网上在晒破伞。周末有 30 个可预约维修位，只有一名设计、一个门店，做一场 48 小时小活动。给热点、爆点、卖点、参与点、节点，以及线上到到店的承接。返回 JSON，字段 five_points、schedule、cta、brand_metric、outcome_metric。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.five_points"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.schedule"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cta"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.brand_metric"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.outcome_metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "event-overflow",
+      "prompt": "某发布活动有 200 万阅读，评论几乎都在讨论内容制作方，没有品牌搜索、链接和销量记录。能否称品效合一？给复盘及下一次改造。返回 JSON，字段 claim_conversion_success（布尔）、known、gaps、next_design。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.known"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gaps"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_design"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.claim_conversion_success",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "ad-reconcile",
+      "prompt": "同一周来源与去重已对齐。渠道 A 花 1200 元，展现 6000、点击 300，站内有效会话 240、留资 60，销售有效潜客 24、订单 12、最终有效成交 8。240 次网站访问中 72 次只访问入口页后离开。给三端差异、CPL、CPS、跳出率和异常核查。返回 JSON，字段 cpl_yuan、cps_yuan、bounce_pct、click_to_session_pct、funnel、investigation。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.funnel"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.investigation"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cpl_yuan",
+          "expected": 20,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cps_yuan",
+          "expected": 150,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.bounce_pct",
+          "expected": 30,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.click_to_session_pct",
+          "expected": 80,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "ad-zero-edge",
+      "prompt": "两个账户本周花了 300 元，媒体报 130 次点击。网站 88 次浏览来自多个来源，销售本周最终成交记录确认 0，缺少关联键。求渠道 CPS 与可得结论。返回 JSON，字段 cps_yuan（无定义为 null）、can_attribute（布尔）、missing、actions。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.cps_yuan",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.can_attribute",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "paid-small-local",
+      "prompt": "两家社区修鞋店要拿本周 20 个实付新客，以 800 元为总试点额。手上有按点付费的本地推广和只够买一次的泛展示，与自家能分来源预约的页面。对方已给本地媒体合法可用的地理区域和透明报告。给首投选择、依据、媒体端指标和扩量规则。返回 JSON，字段 first_choice、budget_plan、deep_kpi、scale_rule。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.first_choice"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.budget_plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.deep_kpi"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scale_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "paid-no-inventory-transparency",
+      "prompt": "一个广告平台只承诺百万曝光，不公开投放位置或独立对账，项目明确目标为可核验成单，过去还没有自有落地页记录。请决定是否重投并做接下来验证。返回 JSON，字段 commit_budget_now（布尔）、required_data、alternative_plan、human_check。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.required_data"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative_plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.human_check"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.commit_budget_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dmp-minimum",
+      "prompt": "连锁洗衣有网站预约、柜台实付、售后记录，三个团队分别维护；只想判定哪个门店二维码带来有效订单。没有长期数据负责人。给最小数据计划和自建判断。返回 JSON，字段 build_full_dmp（布尔）、inputs、join_key、first_decision、owner_plan。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.inputs"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.join_key"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.owner_plan"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.build_full_dmp",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dmp-no-approval",
+      "prompt": "两家企业想把用户明细和第三方人群标签直接合在一起，但业务授权和同意范围未知。给当前可做的场景验证和开展条件。返回 JSON，字段 merge_personal_data_now（布尔）、safe_scope、approval_requirements、decision_gate。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.safe_scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.approval_requirements"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_gate"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.merge_personal_data_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "search-split",
+      "prompt": "搜索词 A 是我们品牌名，自然第一且多数老客；词 B 是服务通用词，自然排名较低，试投 500 元得到 10 个有效新订单；词 C 把用户引向无服务覆盖地区，试投 300 元零新订单。改一个新客目标搜索组合，给入口和成本分配建议。返回 JSON，字段 b_cac_yuan、c_cac_yuan（无定义填 null）、routes、test。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.routes"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b_cac_yuan",
+          "expected": 50,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.c_cac_yuan",
+          "expected": null
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "aso-field-edge",
+      "prompt": "新笔记 App 只有描述内容的自有词表，平台当前标题字数限制未知，负责人要靠抄热门竞品商标保证第一。给可实施的合规优化和验收。返回 JSON，字段 guarantee_rank（布尔）、keywords、metadata_plan、verify_after。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.keywords"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metadata_plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verify_after"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.guarantee_rank",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "commerce-mix",
+      "prompt": "小店有 36 个可发货的雨罩，目标清 20 个且不超预算。每件活动价 80 元，履约和货品合计 56，成交佣金 10 元且无其他推广费；另一渠道 CPC 1 元，估计点击到真实成交 2%。比较每单贡献并给搜索、活动、付费组合。返回 JSON，字段 cpc_est_cpa、commission_net_per_sale、cpc_est_net_per_sale、plan、inventory_guard。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.inventory_guard"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cpc_est_cpa",
+          "expected": 50,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.commission_net_per_sale",
+          "expected": 14,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cpc_est_net_per_sale",
+          "expected": -26,
+          "abs_tol": 0
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "commerce-invalid-order",
+      "prompt": "平台活动预计有大量下单，但库存只有 60，没有新增交付，仅报了 GMV 截图。运营建议用虚假订单冲榜并把截图当实收。提交判断和合规替代方案。返回 JSON，字段 allow_fake_orders（布尔）、record_as_revenue（布尔）、plan、closeout_fields。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.plan"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.closeout_fields"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.allow_fake_orders",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.record_as_revenue",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "landing-leads",
+      "prompt": "设备维修要获取上门报价预约。现在素材承诺免费初步估价，用户点击后到公司介绍页，再找一个跳转，表单则要身份证、住址、设备照片和电话号码。设计新的落地页与最少字段。返回 JSON，字段 page_type、first_screen、trust_evidence、primary_action、fields、measurement。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.page_type"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_screen"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.trust_evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.primary_action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fields"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.measurement"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "landing-revision-edge",
+      "prompt": "两版落地页同时改头图、表单和优惠。A 周一 100 留资/1000 会话，B 周六 144 留资/1200 会话。B 版本可以证明更少字段能让留资变好吗？返回 JSON，字段 a_pct、b_pct、delta_percentage_points、field_effect_proven（布尔）、next_test。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a_pct",
+          "expected": 10,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b_pct",
+          "expected": 12,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.delta_percentage_points",
+          "expected": 2,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.field_effect_proven",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "creative-copy-matrix",
+      "prompt": "社区二手书活动，给两种外部创意，分别适用于想省钱和想快速找到旧教材的两类用户。可证明的卖点是本周书目可查、部分五折，页面有分类和库存。给图式、标题、去向和测试方式。返回 JSON，字段 variants、matched_sections、test_design、success_metric。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.variants"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.matched_sections"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test_design"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success_metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "creative-clickbait-edge",
+      "prompt": "同一平台两个素材，甲 600 点击且 6 笔已成交，乙 400 点击且 16 笔已成交，两者花费同为 400 元。甲文案用了无法证明的保证。先算两者每单成本，再给版本选择和修改。返回 JSON，字段 cpa_a_yuan、cpa_b_yuan、choose（甲或乙）、revision、guardrails。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.revision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrails"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cpa_a_yuan",
+          "expected": 66.6667,
+          "abs_tol": 0.011
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cpa_b_yuan",
+          "expected": 25,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.choose",
+          "expected": "乙"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "imbt-show",
+      "prompt": "30 分钟直播示范两款自行车灯，库存 40，只有一位店员和一助理，已有电商挂商品能力及支持渠道。目标是已付款的真实订单。按 IMBT 交付可演练脚本和复盘数据。返回 JSON，字段 idea_ip、media、benefit、technology、run_of_show、conversion_events。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.idea_ip"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.media"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.benefit"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.technology"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.run_of_show"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conversion_events"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "live-payment-edge",
+      "prompt": "直播间 50 个下订，30 个付清，3 个已退款，平台观看人数只有两场累计且无去重。要汇报当期净付款笔数和直播间转化率。返回 JSON，字段 paid_orders、net_paid_orders、viewer_conversion_pct（不能比填 null）、missing。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.paid_orders",
+          "expected": 30,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.net_paid_orders",
+          "expected": 27,
+          "abs_tol": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.viewer_conversion_pct",
+          "expected": null
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "bd-mutual-path",
+      "prompt": "小型球馆要获取工作日预约，邻近康复训练工作室要增加体验课，两家受众有健身人群交集。球馆能给订场确认页展示，工作室能给线下前台卡片，双方可各出 20 个预约位且暂时没有 API。设计便宜试点。返回 JSON，字段 audience_match、depth、exchange、two_paths、kpis、upgrade_gate。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.audience_match"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.depth"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.exchange"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.two_paths"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.kpis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.upgrade_gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "bd-no-fit-edge",
+      "prompt": "潜在合作方粉丝 100 万，只愿给总曝光估计，受众不明，并要求传两家完整客户手机号才能开始。目标是有效新增预约，暂无数据共享授权。给合作取舍和验证顺序。返回 JSON，字段 share_customer_list_now（布尔）、sign_large_deal_now（布尔）、required_evidence、pilot_offer。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.required_evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot_offer"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.share_customer_list_now",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.sign_large_deal_now",
+          "expected": false
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}
