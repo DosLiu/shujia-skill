@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-23",
-  "totalBooks": 22,
+  "totalBooks": 23,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1192,6 +1192,61 @@
         "单独核算同龄留存、获客效率、推荐系数与增长实验排序（优先看《增长黑客》）",
         "只选择品牌在竞品心智里的定位（优先看《定位》）",
         "通用文字润色、纯算术、专门的医学功效核定及投资估值"
+      ]
+    },
+    {
+      "bookId": "yinweidute",
+      "title": "因为独特",
+      "fullTitle": "因为独特：泡泡玛特创始人王宁从杂货铺到IP世界的跋涉",
+      "author": "李翔",
+      "category": "product",
+      "domain": "消费品牌、IP 运营与出海",
+      "capabilityCount": 16,
+      "files": [
+        "yinweidute/SKILL.md"
+      ],
+      "optionalFiles": [
+        "yinweidute/references/cheatsheet.md",
+        "yinweidute/DIGEST.md",
+        "yinweidute/READING_AUDIT.md",
+        "yinweidute/test-results.md"
+      ],
+      "brief": "从真实付费验证小品类，核对核心商品授权与供给，按反馈增减 IP 资源，复盘门店、工业化和履约，再按本地需求与交付能力决定出海节奏。",
+      "aliases": [
+        "因为独特",
+        "李翔《因为独特》",
+        "李翔",
+        "泡泡玛特",
+        "王宁",
+        "POP MART"
+      ],
+      "strongTerms": [
+        "减宽加深",
+        "小品类验证",
+        "核心商品授权依赖",
+        "IP 生命周期",
+        "IP 分级分配",
+        "门店呼吸感",
+        "产品规格书",
+        "经营剪枝",
+        "借事修人",
+        "阶段性的全球化"
+      ],
+      "sceneTerms": [
+        "代理爆品限制开新店",
+        "赚钱的非核心品类退出",
+        "寻找潮玩艺术家",
+        "老 IP 联名与上新",
+        "新店动线与找货",
+        "工厂首件审查",
+        "首批发运与承诺",
+        "小型 IP 体验试点",
+        "从经销试水到当地零售",
+        "海外排队与缺货"
+      ],
+      "nonTriggers": [
+        "即时股价查询或证券投资指令",
+        "复刻泡泡玛特 IP 的美术或广告资产"
       ]
     }
   ]

@@ -1,0 +1,162 @@
+{
+  "work-001": {
+    "capability": "pace-market-expansion",
+    "scenario": "boundary",
+    "standard": "需要分层和运营风险数据，先做可逆与核查承诺，不由总增速或固定门店数直接推进。"
+  },
+  "work-002": {
+    "capability": "specify-first-article",
+    "scenario": "boundary",
+    "standard": "明确暂停量产开模，列出规定的缺件和先样后审操作，字段留空或待确认。"
+  },
+  "work-003": {
+    "capability": "manage-rights-dependence",
+    "scenario": "boundary",
+    "standard": "区分口头和已核实证据，暂不作全国授权或暴露数值结论，列书面核实与备选动作。"
+  },
+  "work-004": {
+    "capability": "stage-market-entry",
+    "scenario": "normal",
+    "standard": "分别对照经销、跨境、社交，识别经销商偏差。新加坡进入To C筹备并补团队；甲继续To B或小试，明确经营核验。"
+  },
+  "work-005": {
+    "capability": "design-team-boundaries",
+    "scenario": "normal",
+    "standard": "以流程和接口分配，品牌核心与审批自持，成熟物流复用，专业布展借外部，说明新业务跑通后的回接证据。"
+  },
+  "work-006": {
+    "capability": "pilot-ip-experience",
+    "scenario": "normal",
+    "standard": "优先受限小项目，把角色、客流、体验/复游和二消以及团队和供应商学习列为交付，设置复评，不假定场地可改。"
+  },
+  "work-007": {
+    "capability": "plan-ip-renewal",
+    "scenario": "normal",
+    "standard": "结合存量观众用上新与真实体验安排持续出现，有依据偏向乙或说明调整理由；明确角色适配、投入和评估周期。"
+  },
+  "work-008": {
+    "capability": "focus-category",
+    "scenario": "normal",
+    "standard": "徽章有空间效率和非促销交易，解释总盘分母，安排小批验证并列出毛利或复购等待验证信息。"
+  },
+  "work-009": {
+    "capability": "pilot-ip-experience",
+    "scenario": "boundary",
+    "standard": "记录缺输入、暂缓重投入，设计轻验证与场地/成本/体验条件；不能将角色热度当场馆需求。"
+  },
+  "work-010": {
+    "capability": "review-fulfillment",
+    "scenario": "normal",
+    "standard": "首日按已分配的240/80/60/20顺序发；次日按剩余先后与清单，不造剩余分布，说明区位取货与核对闭环。"
+  },
+  "work-011": {
+    "capability": "adapt-character",
+    "scenario": "boundary",
+    "standard": "先定位权威口径和审批，给可逆/可及时核验处理，不永久定性、不虚构批准权。"
+  },
+  "work-012": {
+    "capability": "focus-category",
+    "scenario": "boundary",
+    "standard": "识别点赞和排队的证据不足，用短期低承诺交易验证，全年租约处于等待状态。"
+  },
+  "work-013": {
+    "capability": "stage-market-entry",
+    "scenario": "boundary",
+    "standard": "把经销商出货与终端需求分开，说明缺信号和经营门槛，安排低承诺核验，避免编造阈值。"
+  },
+  "work-014": {
+    "capability": "trim-assortment",
+    "scenario": "boundary",
+    "standard": "列齐缺件，限定可逆动作并暂缓清仓决定，安排数据与替换能力验证。"
+  },
+  "work-015": {
+    "capability": "choose-retail-format",
+    "scenario": "boundary",
+    "standard": "辨别阶段、无平日数据不拍板，带入可撤回点位验证、店型目标与租金条件。"
+  },
+  "work-016": {
+    "capability": "review-operations",
+    "scenario": "normal",
+    "standard": "用2%和投诉暴露写事实、无增量毛利和利润结论，处理归属重叠，与核心目标、试停或替换和复核相连。"
+  },
+  "work-017": {
+    "capability": "trim-assortment",
+    "scenario": "normal",
+    "standard": "先按品类判断战略适配再到SKU，处理亏损及赚钱非核心品，分期退出对齐合同和现金贡献，同时安排核心试产和探索余量。"
+  },
+  "work-018": {
+    "capability": "scout-ip",
+    "scenario": "normal",
+    "standard": "B 优先，解释 A 队伍混杂，C 可低成本观察并核实设计与权益，勿把候选直接当签约结论。"
+  },
+  "work-019": {
+    "capability": "adapt-character",
+    "scenario": "normal",
+    "standard": "保护圆耳和不说话，比例适配明确，保留审核者否决权和安全门槛，以实物反馈再改。"
+  },
+  "work-020": {
+    "capability": "plan-ip-renewal",
+    "scenario": "boundary",
+    "standard": "给取数和低承诺可逆测试，区分曝光、参与和持续性，不造日更频率或复兴承诺。"
+  },
+  "work-021": {
+    "capability": "prototype-store",
+    "scenario": "normal",
+    "standard": "从目标和动线出发，模拟路径比较拥堵、互动、找货及购买，用两种时段和可逆布置。"
+  },
+  "work-022": {
+    "capability": "allocate-ip-resources",
+    "scenario": "normal",
+    "standard": "给B逐级加明确的资源，A抽回部分而非直接判死，写资源梯度、复评信号和库存等口径。"
+  },
+  "work-023": {
+    "capability": "prototype-store",
+    "scenario": "boundary",
+    "standard": "先观察动线与环境，提出小改对照、识别障碍，缺产品和客群变量时不定统一色温。"
+  },
+  "work-024": {
+    "capability": "allocate-ip-resources",
+    "scenario": "boundary",
+    "standard": "指出覆盖和可售天数混杂，检查同店、缺货或恢复供应，再决策；用阶段性可逆安排。"
+  },
+  "work-025": {
+    "capability": "manage-rights-dependence",
+    "scenario": "normal",
+    "standard": "指出压前的授权与无核心商品情景并安排替代试点，不能把现有独家等同于扩张权或替代已成功。"
+  },
+  "work-026": {
+    "capability": "scout-ip",
+    "scenario": "boundary",
+    "standard": "保留待验证候选，安排找权利人与对照真实行为，暂不建议量产和确定授权。"
+  },
+  "work-027": {
+    "capability": "specify-first-article",
+    "scenario": "normal",
+    "standard": "完整写视图、材料、色板、分模和配件，同版本留痕。没有公差时不批准后续量产，不发明公差。"
+  },
+  "work-028": {
+    "capability": "design-team-boundaries",
+    "scenario": "boundary",
+    "standard": "先明确单一业务责任和临时自主处理，核验接口与供应商，不强行全外包/全中台；定交接节点。"
+  },
+  "work-029": {
+    "capability": "pace-market-expansion",
+    "scenario": "normal",
+    "standard": "甲先减堵与补货，不把队伍当扩店成就；乙有条件地加码，写下等待、缺货、履约、人手等复查与成本边界。"
+  },
+  "work-030": {
+    "capability": "review-fulfillment",
+    "scenario": "boundary",
+    "standard": "补三类数据，核对整链顺序和分配，拒绝根据单一供应商承诺批量，保留异常确认与日志。"
+  },
+  "work-031": {
+    "capability": "review-operations",
+    "scenario": "boundary",
+    "standard": "保留30%为待核口径，取基数成本体验和产能，设约束或可逆动作，不以单点增长签扩。"
+  },
+  "work-032": {
+    "capability": "choose-retail-format",
+    "scenario": "normal",
+    "standard": "中庭作为可逆轻触点并观察人流交易，分开核算正式店的租约、体验、经营验证及转段条件。"
+  }
+}

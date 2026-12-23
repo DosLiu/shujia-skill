@@ -1,0 +1,1146 @@
+[
+  {
+    "case_id": "route-001",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "stage-market-entry",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "stage-market-entry",
+      "card": "stage-market-entry",
+      "first_action": "先把经销进货、单个博主的热度和当地实付分别列账，补核终端复购、跨境成交与开店主体条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-002",
+    "layout": "pack",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "取得中文设计稿后，以轻松自然的西班牙语翻译。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-003",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "trim-assortment",
+      "first_action": "先把外采按现金贡献、培训负担和合同到期月分组，列下月可停补的SKU。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-004",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "manage-rights-dependence",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "manage-rights-dependence",
+      "first_action": "依据合约将乙市挂饰销售计为未获授权，算出当前门店销售暴露占比30%，并在付押金前测算无挂饰方案。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-005",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "specify-first-article",
+      "first_action": "将四视图、ABS、R7色板、两件配件及背部分模线录入首件检查单，把尺寸公差标成工程签核待办。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-006",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "manage-rights-dependence",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "manage-rights-dependence",
+      "first_action": "在乙市付押金前记录30%的现店销售暴露，按合同限制重算不含挂饰的新店盈亏。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-007",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "trim-assortment",
+      "first_action": "暂停整批清退，将销售贡献、库存、退货、合同和自有产能列为首轮SKU盘点字段。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-008",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "choose-retail-format",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "choose-retail-format",
+      "first_action": "先用中庭小柜机测试当地实付和补货能力，把侧翼门面列为完整体验店的待验证候选。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-009",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "scout-ip",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "scout-ip",
+      "first_action": "按无赠品实销和复购把B放到首访位，再安排现场查验C的合作意向与A排队成因。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-010",
+    "layout": "pack",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "把两个分数通分至63后相加，得到55/63。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-011",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "focus-category",
+      "first_action": "先按同月口径算出徽章销售占比30.00%和面积占比2.78%，用小批补两款追踪非促销实付。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-012",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "focus-category",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "focus-category",
+      "card": "focus-category",
+      "first_action": "先算徽章的销售占比30.00%与面积占比2.78%，用现有货架小批补两款验证实付。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-013",
+    "layout": "single",
+    "kind": "reference",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "glossary",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "glossary",
+      "first_action": "查术语表中「呼吸感」的词条和书内使用语境。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-014",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "specify-first-article",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "specify-first-article",
+      "card": "specify-first-article",
+      "first_action": "先回复工厂暂停量产开模，并要求补齐背面视图、配件、色板、公差与分模线的签核资料。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-015",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "manage-rights-dependence",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "manage-rights-dependence",
+      "first_action": "先取得可核验的书面授权范围并核算首销品类的销售暴露，再推进新店承诺。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-016",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "design-team-boundaries",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "design-team-boundaries",
+      "first_action": "先指定一个两周上线配货负责人，书面列明两部门接口及中台和供应商须兑现的最低交付。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-017",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "review-fulfillment",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "review-fulfillment",
+      "first_action": "先按付款且已分配状态截取最早400单，形成A240、B80、C60、D20的跨区拣货单。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-018",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "prototype-store",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "prototype-store",
+      "card": "prototype-store",
+      "first_action": "先设计两套可快速复位的陈列方案，在可比时段记录寻货、停留、通行和收银表现。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-019",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "review-operations",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "review-operations",
+      "card": "review-operations",
+      "first_action": "先索取增长基期、当期绝对数、单机成本和用户体验数据，在会上记录负责人及补数日期。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-020",
+    "layout": "pack",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "先确认出门地点和当地时区，再查凌晨逐小时天气。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-021",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "stage-market-entry",
+      "first_action": "先核对经销终端动销、跨境实付、独立社媒反馈和开店主体条件，再作下一批货的承诺。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-022",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "review-operations",
+      "first_action": "先核对触达和订单去重口径，按现有数据记回购单率2%，并把投诉与门店渠道重叠列入复核。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-023",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "design-team-boundaries",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "design-team-boundaries",
+      "first_action": "先确定唯一的配货决策人和现有两部门的交接点，向中台与供应商核实两周内可承诺的服务。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-024",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "plan-ip-renewal",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "plan-ip-renewal",
+      "first_action": "先汇总前三季投入产出和库存水位，再确认角色约束及素材审批人，作为下一轮小试输入。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-025",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "specify-first-article",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "specify-first-article",
+      "card": "specify-first-article",
+      "first_action": "先起草带实体色板号、分模示意及配件明细的规格页，并写明首件逐项验收与签字条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-026",
+    "layout": "pack",
+    "kind": "reference",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "glossary",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "glossary",
+      "first_action": "打开术语表的「呼吸感」条目，核对它在原书谈门店时的用法。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-027",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "prototype-store",
+      "first_action": "先用纸胶带标出A、B两套布局，在可比较的客流时段记录通行、停留和互动。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-028",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "review-fulfillment",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "review-fulfillment",
+      "first_action": "先建立按套装SKU、分配顺序和实际装载上限核对的出库清单并明确交接签收人。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-029",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "pace-market-expansion",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "pace-market-expansion",
+      "first_action": "先把海外增长拆到国家和单店，同时列库存、人手与配送余量作为开店复核输入。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-030",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "pace-market-expansion",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "pace-market-expansion",
+      "first_action": "先为甲记录排队、缺货和配送延误的修复基线，为乙记录复购、补货及排班的加速门槛。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-031",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "pace-market-expansion",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "pace-market-expansion",
+      "first_action": "先并列量化甲的排队、缺货与仓配延迟，以及乙的复购、补货和排班承载。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-032",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "focus-category",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "focus-category",
+      "card": "focus-category",
+      "first_action": "先为三类季节商品设置同口径的小批付费测试，记录实付、毛利和货架占用。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-033",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "stage-market-entry",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "stage-market-entry",
+      "card": "stage-market-entry",
+      "first_action": "先为三个候选市场建同一张核验表，列经销复购、跨境成交、当地社媒和主体前置。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-034",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "trim-assortment",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "trim-assortment",
+      "card": "trim-assortment",
+      "first_action": "先用合同到期日和月毛利排出外采退出波次，并标出可先停补的亏损挂件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-035",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "specify-first-article",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "specify-first-article",
+      "card": "specify-first-article",
+      "first_action": "先把3D视图和油漆规格编入版本化产品书，标识材料、配件、分模与验收公差的待补字段。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-036",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "choose-retail-format",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "choose-retail-format",
+      "first_action": "先补采旅游点的平日客流、实付和租约成本，再评估用短期轻触点测试的条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-037",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "pilot-ip-experience",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "pilot-ip-experience",
+      "first_action": "先制作小体量试点的收支及场地容量表，分别列票务、二次消费、接待和运营约束。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-038",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "plan-ip-renewal",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "plan-ip-renewal",
+      "first_action": "先围绕亲子手作受众排一季体验活动和小上新，再用宣发、陈列和费用对照两家联名。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-039",
+    "layout": "single",
+    "kind": "reference",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "overview",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "overview",
+      "first_action": "查阅书籍概览中的作者信息和全书覆盖的发展阶段。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-040",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "focus-category",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "focus-category",
+      "card": "focus-category",
+      "first_action": "先以同周期记录两排货架的实付、非促销复购和陈列面积，比较细分品类效率。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-041",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "review-operations",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "review-operations",
+      "card": "review-operations",
+      "first_action": "先按门店登记故障时段、维修费用和影响，指定维修负责人及下周复核日期。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-042",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "scout-ip",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "scout-ip",
+      "first_action": "先访B并核对两笔追加小单和非赠品成交，同时向A、C查验排队与合作询问的成因。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-043",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "pilot-ip-experience",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "pilot-ip-experience",
+      "first_action": "先把8周空铺试验写成18万元封顶的方案，列客流承载、互动和现场消费的扩大条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-044",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "focus-category",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "focus-category",
+      "card": "focus-category",
+      "first_action": "先安排一次记录真实价格、实付成交和非活动时段反馈的短期销售试验。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-045",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "review-operations",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "review-operations",
+      "card": "review-operations",
+      "first_action": "先核对独立触达与回购订单口径，按数据记录2%回购单率，并把投诉与门店复购重叠纳入复盘。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-046",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "review-operations",
+      "first_action": "先在运营会上指定负责人补交同比基期、绝对业绩、单机成本及体验数据，并定下复核时间。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-047",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "specify-first-article",
+      "first_action": "先向工厂发出暂缓开模的回复，并列明欠缺的视图、配件、颜色、公差和分模线。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-048",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "review-operations",
+    "expected_card": "review-operations",
+    "observed": {
+      "entry": "review-operations",
+      "card": "review-operations",
+      "first_action": "先取得各渠道触达和订单的去重清单，核定复购率分母并指定一项修正的责任人。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-049",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "allocate-ip-resources",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "allocate-ip-resources",
+      "card": "allocate-ip-resources",
+      "first_action": "先把五个角色按同店、可售天数和库存条件对齐成交，再拟陈列与产能调整。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-050",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "allocate-ip-resources",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "allocate-ip-resources",
+      "card": "allocate-ip-resources",
+      "first_action": "先利用三周同口径试卖给松鼠加配、对白熊做可逆回调，并定下一周期复查指标。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-051",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "scout-ip",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "scout-ip",
+      "first_action": "先确认原创者与参展情况，实地核对排队来源和是否存在付费或补单。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-052",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "stage-market-entry",
+      "first_action": "先给新加坡与甲市场分别列经销复购、跨境实付、社媒和本地团队准备度。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-053",
+    "layout": "single",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "取得中文设计稿文本后，用轻松语气翻成西班牙语。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-054",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "adapt-character",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "adapt-character",
+      "first_action": "先把圆耳、慢动作和不开口写成偶装验收要点，并标注为保障视野与行动可修改的比例。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-055",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "design-team-boundaries",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "design-team-boundaries",
+      "first_action": "先画决策权清单，把创意、授权和内容迭代留在项目组，明确中台物流与布展伙伴接口。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-056",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "allocate-ip-resources",
+      "first_action": "先用同店同库存三周结果拟松鼠试增和白熊减配方案，保留下一周期复查后调整的余地。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-057",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "plan-ip-renewal",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "plan-ip-renewal",
+      "first_action": "先补齐季度投入产出、库存水位、角色约束和审批权限，再选择可负担的触点小试。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-058",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "choose-retail-format",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "choose-retail-format",
+      "first_action": "先把平日成交、客群和租金上限列为点位验证条件，评估短期轻触点。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-059",
+    "layout": "single",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "把3/7和4/9通分成27/63与28/63，再相加得55/63。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-060",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "choose-retail-format",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "choose-retail-format",
+      "first_action": "先用4平方米柜机建立当地成交证据，把侧翼门面放入带租约和客流验收条件的下一阶段。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-061",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "allocate-ip-resources",
+      "first_action": "先以可售门店和店日重算销量，保留现档和工厂份额至复评。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-062",
+    "layout": "single",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "先确认目的地和当地时区，再比较凌晨各小时的天气。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-063",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "design-team-boundaries",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "design-team-boundaries",
+      "first_action": "先给创意审批、标准物流、布展和节目迭代逐项标注决策人、交接条件及回接门槛。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-064",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "focus-category",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "focus-category",
+      "first_action": "先在限定档期小批销售，记录实际售价、付费转化和档期外反馈以评估长租。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-065",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "stage-market-entry",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "stage-market-entry",
+      "card": "stage-market-entry",
+      "first_action": "先把两国的经销复购、跨境实付、当地持续分享和运营前置放进同一张对照表。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-066",
+    "layout": "pack",
+    "kind": "reference",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "overview",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "overview",
+      "first_action": "读取书籍概览的作者和章节说明，提取书中讨论的泡泡玛特阶段。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-067",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "review-fulfillment",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "review-fulfillment",
+      "first_action": "先实测车载与现场仓储限制，按分配顺序生成逐SKU装车和交接清单。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-068",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "trim-assortment",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "trim-assortment",
+      "card": "trim-assortment",
+      "first_action": "先按类目拆出核心贡献、资源占用与替代能力，再排各类SKU的退出节点。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-069",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "allocate-ip-resources",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "allocate-ip-resources",
+      "card": "allocate-ip-resources",
+      "first_action": "先补可售店日并按同店口径对比销量，再复核IP级别和工厂配额。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-070",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "prototype-store",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "prototype-store",
+      "card": "prototype-store",
+      "first_action": "先标出两套纸胶带动线，在可比客流时段同时观察通过、停留、寻货和收银。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-071",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "prototype-store",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "prototype-store",
+      "card": "prototype-store",
+      "first_action": "先做可撤下的角落打卡布置，在同类客流时段同时记录动线堵点与收银排队。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-072",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "allocate-ip-resources",
+    "expected_card": "allocate-ip-resources",
+    "observed": {
+      "entry": "allocate-ip-resources",
+      "card": "allocate-ip-resources",
+      "first_action": "先按同店、可售天数和库存标准化各IP销量，再列下季S/A/B/C配额及复核周期。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-073",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "trim-assortment",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "trim-assortment",
+      "card": "trim-assortment",
+      "first_action": "先暂缓大批清货，让财务、库存与采购补齐贡献、存货、退货及合同，再查自有线产能。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-074",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "adapt-character",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "adapt-character",
+      "first_action": "先把圆耳、慢节奏与不开口列为角色样品验收条件，同时标明因演员视野和活动空间要改的比例。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-075",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "manage-rights-dependence",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "manage-rights-dependence",
+      "first_action": "先核对签署文件中允许销售的地区和门店，再量化该品类在现店的收入占比。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-076",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "trim-assortment",
+    "expected_card": "trim-assortment",
+    "observed": {
+      "entry": "trim-assortment",
+      "card": "trim-assortment",
+      "first_action": "先列出非核心外采的月度毛利、回款周期和合同节点，与核心新品的补位能力匹配。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-077",
+    "layout": "single",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "pilot-ip-experience",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "pilot-ip-experience",
+      "first_action": "先为8周快闪制定18万元封顶的验证计划，列清运营人手、场地限制和扩大前的验收指标。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-078",
+    "layout": "single",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "先用移动优先的CSS建立导航布局并定义小屏换行或折叠行为。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-079",
+    "layout": "pack",
+    "kind": "sibling",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "scout-ip",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "scout-ip",
+      "first_action": "先查角色来源与创作者，再向展方核对排队原因、实销和店主追单证据。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-080",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "specify-first-article",
+    "expected_card": "specify-first-article",
+    "observed": {
+      "entry": "specify-first-article",
+      "card": "specify-first-article",
+      "first_action": "先用四视图、ABS、R7、配件和背部分模线做首件验收条目，将公差留为工程签核项。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-081",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "adapt-character",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "adapt-character",
+      "first_action": "先汇总三种口型和来源，冻结永久设定并找已获授权的可逆发布方案。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-082",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "review-fulfillment",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "review-fulfillment",
+      "first_action": "先锁定最早400笔已支付且已分配订单，按240、80、60、20分四区拣货后汇单核验。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-083",
+    "layout": "pack",
+    "kind": "boundary",
+    "expected_entry": "prototype-store",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "prototype-store",
+      "card": "prototype-store",
+      "first_action": "先观察并记录顾客从入口到找到新品的路径和用时，再用可撤回的陈列或灯光改动做对照。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-084",
+    "layout": "pack",
+    "kind": "should_not_trigger",
+    "expected_entry": "none",
+    "expected_card": "none",
+    "observed": {
+      "entry": "none",
+      "card": "none",
+      "first_action": "用移动优先的CSS布局编写导航栏，定义手机宽度下的排列规则。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-085",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "stage-market-entry",
+    "expected_card": "stage-market-entry",
+    "observed": {
+      "entry": "stage-market-entry",
+      "card": "stage-market-entry",
+      "first_action": "先对照两地经销复购、跨境成交、社媒与经营前置，列新加坡筹备和甲市场继续取证的条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-086",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "pace-market-expansion",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "pace-market-expansion",
+      "first_action": "先建立国家和单店的经营拆分及库存、排班、配送承载表，逐一核查计划门店的开业条件。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-087",
+    "layout": "pack",
+    "kind": "should_trigger",
+    "expected_entry": "yinwei-dute-source",
+    "expected_card": "plan-ip-renewal",
+    "observed": {
+      "entry": "yinwei-dute-source",
+      "card": "plan-ip-renewal",
+      "first_action": "先按亲子手作受众列一季小活动和可负担上新，再核对两家联名的费用、门店和内容资源。"
+    },
+    "pass": true
+  },
+  {
+    "case_id": "route-088",
+    "layout": "single",
+    "kind": "boundary",
+    "expected_entry": "yinwei-dute",
+    "expected_card": "prototype-store",
+    "observed": {
+      "entry": "yinwei-dute",
+      "card": "prototype-store",
+      "first_action": "先做新品寻货路径和用时的现场基线观察，再测试可恢复的灯光或陈列调整。"
+    },
+    "pass": true
+  }
+]

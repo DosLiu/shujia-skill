@@ -1,0 +1,1197 @@
+{
+  "schema_version": 1,
+  "suite_id": "yinwei-dute-v1",
+  "target": "yinweidute",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "route-003",
+      "prompt": "经营一家香氛集合店。自研香氛有常态复购，外采家居每月仍贡献3万元毛利，亏损挂件占据一半培训时间。外采的两份合同分别在一个月、四个月后到期。要聚焦自研，让我下月开始执行。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-005",
+      "prompt": "做一款小摆件，客户已经给前背左右视图、给定 ABS、批准色板编号R7、有两件配件、分模线沿背部接缝。给工厂一份下单前的可用首件检查单，尺寸公差由工程师随后确认。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-006",
+      "prompt": "一家饰品店月销售30万元，其中9万元来自独家艺术家挂饰。提供的合约摘要明确只准在现有甲店出售，乙市无授权，新店不含这串挂饰的盈利未知。团队想今天交乙市新店押金。评估并提出备选，metrics 中填 exposed_share，单位百分比。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-007",
+      "prompt": "老板要求下周把八成SKU一下清掉。只有SKU名称和售价，缺少销售贡献、库存、退货与合同明细，自有线的产能也未知。今天要给动作。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-009",
+      "prompt": "准备在线下文创展签一款角色。A 展位因前30名赠品排队，两天售出20件；B 无赠品，两天售出95件，有两家店各追加小单；C 没公开售卖，但有陌生店主问合作，设计师擅长立体建模。排一个短名单和下一步实地核实。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-011",
+      "prompt": "一家文创集合店全月销售20万元、同口径总销售面积180平方米。徽章占5平方米卖6万元，毛绒占20平方米卖4万元。徽章有三周非促销交易，下一轮可补两款。用现有数据选择一个优先加深的小品类，给出低成本验证。请在 metrics 里给出 revenue_share 和 area_share，单位百分比，四舍五入到小数点后两位。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-013",
+      "prompt": "《因为独特》书里说的呼吸感是什么？只想知道原书怎么用这个词。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-015",
+      "prompt": "设计师口头说过‘全国都行’。这个品类是销售第一，但没签字文件、合同地区或销售占比。给我一份扩店判断。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-016",
+      "prompt": "两个内部部门都想管配货，中台还没实际服务承诺，活动上线只剩两周。外包供应商也只有宣传材料。请给最小可执行组织方案。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-017",
+      "prompt": "某活动愿望是前两天都发出已付款且已分配SKU的订单，先到先发；四种规格已分别码放。每日物流最多400单，总订单800；第一天最早400单的四种构成为A 240、B 80、C 60、D 20。原计划先从A区取满400。请给两天的现场作业与核验。metrics 写 day_one_capacity，单位单。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-021",
+      "prompt": "邻国本地经销商进了五千个单品，社交平台爆红视频只有一位博主发的，没有当地跨境成交，尚未核验开店的主体条件。想把货一次性发完并开直营店。怎么分阶段？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-022",
+      "prompt": "团队通过短信召回会员，触及12000人、回购240单、带来36000元销售额、发送费3000元，有95条投诉。门店团队已有自己的复购任务。请对复盘给判断、一次可逆行动及下次核对。metrics 写 order_touch_pct，单位百分比。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-024",
+      "prompt": "合作方说只要把角色做成日更短视频就能救活。三个季度的投入产出、水位、核心角色约束和素材审批都没给。如何立下一轮计划？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-027",
+      "prompt": "社区品牌要让40平方米门店既能逛也能停下来拍照。已有两种陈列草图：A 全摆货、一次可过两人，B 少一个货架留互动位。门店装修前可做一天纸胶带模拟，客流有工作日与周末差异。请给现场对照试验与验收。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-028",
+      "prompt": "首批计划有多种已分配套装，供应商说一辆车不限量；现场仓储、分配顺序、物流交接缺清单。活动马上开，怎样给可执行的发货闸门？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-030",
+      "prompt": "甲区域三家店销量很高但周末排队两小时、缺货、仓配晚两天；乙区域复购稳定、补货和人手达标，有可选的核心商圈。预算可提升一个区域资源，给分别的节奏、体验修复和监控。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-036",
+      "prompt": "一个旅游点很热闹，只有节假日照片，没有平日成交、租约上限或客群信息。总部说旗舰一定要设在这里。如何给阶段性的点位建议？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-037",
+      "prompt": "现有严重超预算的大馆方案，一直没人算售票以外收入，也没确认接待人数和场地约束。已有角色关注度。管理层要做投入决策。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-038",
+      "prompt": "经典角色‘毛栗’核心受众是亲子手作人。近一季销量同比下降，但粉丝有稳定线下分享。可用一个小型体验活动、一个可负担的上新及两家联名提案。甲提供高授权费但不做宣发，乙授权费中等，愿自带门店陈列和拍摄资源。给一季维护计划和联名取舍。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-039",
+      "prompt": "《因为独特》的作者是谁，讲泡泡玛特的哪几个阶段？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-046",
+      "prompt": "业务说增长30%，没有绝对数、同期、成本或用户体验数据，想一年扩机器翻倍。运营会上应该先留哪几项行动？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-047",
+      "prompt": "工厂只收到一张正面参照照片就要直接开量产模。没有背面、配件、颜色、公差与分模线。现在要回复工厂。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-051",
+      "prompt": "网友只在投票里提到一个热门人物，最多票，但没有创作者、商品记录，也不知道参展排队是为了签售还是赠品。今天能做什么？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-052",
+      "prompt": "某文创公司先比较新加坡和甲市场。新加坡两家经销商都有复购、跨境成交连续3月上升、当地社媒有持续晒单，且内部已核实经营前置可满足。甲市场只有一家经销商的一次进货，跨境和社媒缺。两地当地团队都尚不完整。请给各自下一步渠道和正式进场条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-053",
+      "prompt": "帮我把中文设计稿翻译成西班牙语，文风轻松一点。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-054",
+      "prompt": "插画角色阿树的核心约束是圆耳、慢吞吞和不开口。展览团队想做真人互动偶装，场地方确认演员视野和行动空间优先，原比例做不到。艺术家愿意看样。交出保留特征、可调整项、样品与审批安排。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-056",
+      "prompt": "同价、同渠道且库存充足的10家店试卖：B级松鼠系列三周反复补货仍畅销，A级白熊三周持续下滑；两边满陈。现可调配两个陈列位、一档广告与一批高品质工厂工时。给下一周期资源调整及复查。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-059",
+      "prompt": "3/7 加 4/9 等于多少？",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-060",
+      "prompt": "商场中庭每月人流稳定，只有4平方米位置，不能施工，适合摆现成小柜机；另有80平方米侧翼门面，租约未定，品牌尚无当地成交数据。想拿到销售证据并最终做有完整体验的门店。如何分配点位角色、安排验证？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-061",
+      "prompt": "A级角色连续两周销售下滑45%，但原先覆盖20店，本期仅10店有货。没有按可售天数的数据。是否降级，把工厂全部腾出来？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-062",
+      "prompt": "今天凌晨的天气怎么样，帮我找出门时间。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-063",
+      "prompt": "品牌创业团队要上线一场角色体验活动，自有创意和授权审批，物流中台成熟可接标准品，景观布展完全没经验，有合格专业伙伴报价，节目内容需要高频和艺术家迭代。给职责与决策权方案和什么时候回接中台。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-064",
+      "prompt": "三条手作视频的赞很多，线下一天摊位有人排队，但没有成交、价格、档期以外反馈。我们准备租一整年门店来做这个小品类。你会怎么判断？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-077",
+      "prompt": "桌游品牌有两款粉丝已经熟悉的角色，考虑花500万造大型主题馆；另有商场空铺可做8周快闪，限制是原墙和动线不可改，有上限18万元、内容和商品团队自有，现场运营需学习。请设计首轮验证及是否扩大的条件。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-078",
+      "prompt": "用 CSS 做一个可以响应手机尺寸的导航栏。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-081",
+      "prompt": "营销团队明天要发角色短片。看过的旧素材给出三个互相矛盾的说话口型，原作者未能联系，无任何明确角色手册。要不要定一版当永久设定？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-086",
+      "prompt": "海外总收入同比增长250%，各国和各店拆分、库存、员工和配送数据都未给。要求下个月开10店。今天能承诺什么？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-088",
+      "prompt": "店铺看上去安静、好看，客人找不到新品，没做任何现场观察。有同事提出照搬别人的灯光色温直接全面施工。今天如何决策？",
+      "expected": "should_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "work-001",
+      "prompt": "海外总收入同比增长250%，各国和各店拆分、库存、员工和配送数据都未给。要求下个月开10店。今天能承诺什么？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-002",
+      "prompt": "工厂只收到一张正面参照照片就要直接开量产模。没有背面、配件、颜色、公差与分模线。现在要回复工厂。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-003",
+      "prompt": "设计师口头说过‘全国都行’。这个品类是销售第一，但没签字文件、合同地区或销售占比。给我一份扩店判断。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-004",
+      "prompt": "某文创公司先比较新加坡和甲市场。新加坡两家经销商都有复购、跨境成交连续3月上升、当地社媒有持续晒单，且内部已核实经营前置可满足。甲市场只有一家经销商的一次进货，跨境和社媒缺。两地当地团队都尚不完整。请给各自下一步渠道和正式进场条件。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-005",
+      "prompt": "品牌创业团队要上线一场角色体验活动，自有创意和授权审批，物流中台成熟可接标准品，景观布展完全没经验，有合格专业伙伴报价，节目内容需要高频和艺术家迭代。给职责与决策权方案和什么时候回接中台。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-006",
+      "prompt": "桌游品牌有两款粉丝已经熟悉的角色，考虑花500万造大型主题馆；另有商场空铺可做8周快闪，限制是原墙和动线不可改，有上限18万元、内容和商品团队自有，现场运营需学习。请设计首轮验证及是否扩大的条件。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-007",
+      "prompt": "经典角色‘毛栗’核心受众是亲子手作人。近一季销量同比下降，但粉丝有稳定线下分享。可用一个小型体验活动、一个可负担的上新及两家联名提案。甲提供高授权费但不做宣发，乙授权费中等，愿自带门店陈列和拍摄资源。给一季维护计划和联名取舍。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-008",
+      "prompt": "一家文创集合店全月销售20万元、同口径总销售面积180平方米。徽章占5平方米卖6万元，毛绒占20平方米卖4万元。徽章有三周非促销交易，下一轮可补两款。用现有数据选择一个优先加深的小品类，给出低成本验证。请在 metrics 里给出 revenue_share 和 area_share，单位百分比，四舍五入到小数点后两位。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.revenue_share",
+          "expected": 30,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.area_share",
+          "expected": 2.78,
+          "abs_tol": 0.005
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-009",
+      "prompt": "现有严重超预算的大馆方案，一直没人算售票以外收入，也没确认接待人数和场地约束。已有角色关注度。管理层要做投入决策。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-010",
+      "prompt": "某活动愿望是前两天都发出已付款且已分配SKU的订单，先到先发；四种规格已分别码放。每日物流最多400单，总订单800；第一天最早400单的四种构成为A 240、B 80、C 60、D 20。原计划先从A区取满400。请给两天的现场作业与核验。metrics 写 day_one_capacity，单位单。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.day_one_capacity",
+          "expected": 400,
+          "abs_tol": 0.005
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-011",
+      "prompt": "营销团队明天要发角色短片。看过的旧素材给出三个互相矛盾的说话口型，原作者未能联系，无任何明确角色手册。要不要定一版当永久设定？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-012",
+      "prompt": "三条手作视频的赞很多，线下一天摊位有人排队，但没有成交、价格、档期以外反馈。我们准备租一整年门店来做这个小品类。你会怎么判断？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-013",
+      "prompt": "邻国本地经销商进了五千个单品，社交平台爆红视频只有一位博主发的，没有当地跨境成交，尚未核验开店的主体条件。想把货一次性发完并开直营店。怎么分阶段？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-014",
+      "prompt": "老板要求下周把八成SKU一下清掉。只有SKU名称和售价，缺少销售贡献、库存、退货与合同明细，自有线的产能也未知。今天要给动作。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-015",
+      "prompt": "一个旅游点很热闹，只有节假日照片，没有平日成交、租约上限或客群信息。总部说旗舰一定要设在这里。如何给阶段性的点位建议？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-016",
+      "prompt": "团队通过短信召回会员，触及12000人、回购240单、带来36000元销售额、发送费3000元，有95条投诉。门店团队已有自己的复购任务。请对复盘给判断、一次可逆行动及下次核对。metrics 写 order_touch_pct，单位百分比。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.order_touch_pct",
+          "expected": 2,
+          "abs_tol": 0.005
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-017",
+      "prompt": "经营一家香氛集合店。自研香氛有常态复购，外采家居每月仍贡献3万元毛利，亏损挂件占据一半培训时间。外采的两份合同分别在一个月、四个月后到期。要聚焦自研，让我下月开始执行。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-018",
+      "prompt": "准备在线下文创展签一款角色。A 展位因前30名赠品排队，两天售出20件；B 无赠品，两天售出95件，有两家店各追加小单；C 没公开售卖，但有陌生店主问合作，设计师擅长立体建模。排一个短名单和下一步实地核实。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-019",
+      "prompt": "插画角色阿树的核心约束是圆耳、慢吞吞和不开口。展览团队想做真人互动偶装，场地方确认演员视野和行动空间优先，原比例做不到。艺术家愿意看样。交出保留特征、可调整项、样品与审批安排。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-020",
+      "prompt": "合作方说只要把角色做成日更短视频就能救活。三个季度的投入产出、水位、核心角色约束和素材审批都没给。如何立下一轮计划？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-021",
+      "prompt": "社区品牌要让40平方米门店既能逛也能停下来拍照。已有两种陈列草图：A 全摆货、一次可过两人，B 少一个货架留互动位。门店装修前可做一天纸胶带模拟，客流有工作日与周末差异。请给现场对照试验与验收。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-022",
+      "prompt": "同价、同渠道且库存充足的10家店试卖：B级松鼠系列三周反复补货仍畅销，A级白熊三周持续下滑；两边满陈。现可调配两个陈列位、一档广告与一批高品质工厂工时。给下一周期资源调整及复查。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-023",
+      "prompt": "店铺看上去安静、好看，客人找不到新品，没做任何现场观察。有同事提出照搬别人的灯光色温直接全面施工。今天如何决策？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-024",
+      "prompt": "A级角色连续两周销售下滑45%，但原先覆盖20店，本期仅10店有货。没有按可售天数的数据。是否降级，把工厂全部腾出来？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-025",
+      "prompt": "一家饰品店月销售30万元，其中9万元来自独家艺术家挂饰。提供的合约摘要明确只准在现有甲店出售，乙市无授权，新店不含这串挂饰的盈利未知。团队想今天交乙市新店押金。评估并提出备选，metrics 中填 exposed_share，单位百分比。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.metrics.exposed_share",
+          "expected": 30,
+          "abs_tol": 0.005
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-026",
+      "prompt": "网友只在投票里提到一个热门人物，最多票，但没有创作者、商品记录，也不知道参展排队是为了签售还是赠品。今天能做什么？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-027",
+      "prompt": "做一款小摆件，客户已经给前背左右视图、给定 ABS、批准色板编号R7、有两件配件、分模线沿背部接缝。给工厂一份下单前的可用首件检查单，尺寸公差由工程师随后确认。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-028",
+      "prompt": "两个内部部门都想管配货，中台还没实际服务承诺，活动上线只剩两周。外包供应商也只有宣传材料。请给最小可执行组织方案。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-029",
+      "prompt": "甲区域三家店销量很高但周末排队两小时、缺货、仓配晚两天；乙区域复购稳定、补货和人手达标，有可选的核心商圈。预算可提升一个区域资源，给分别的节奏、体验修复和监控。 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-030",
+      "prompt": "首批计划有多种已分配套装，供应商说一辆车不限量；现场仓储、分配顺序、物流交接缺清单。活动马上开，怎样给可执行的发货闸门？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-031",
+      "prompt": "业务说增长30%，没有绝对数、同期、成本或用户体验数据，想一年扩机器翻倍。运营会上应该先留哪几项行动？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "work-032",
+      "prompt": "商场中庭每月人流稳定，只有4平方米位置，不能施工，适合摆现成小柜机；另有80平方米侧翼门面，租约未定，品牌尚无当地成交数据。想拿到销售证据并最终做有完整体验的门店。如何分配点位角色、安排验证？ 请完成真实的决策与行动输出。以简短 JSON 对象回答，字段包括 decision（结论）、facts（证据列表）、actions（执行动作列表）、missing（待确认列表）、metrics（数字对象，可空）。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.facts.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.actions.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

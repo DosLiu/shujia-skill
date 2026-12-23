@@ -99,5 +99,10 @@
     "scene": "读者都说书店的早餐读书会不错，下周却没人再报名。",
     "question": "他们原本会在什么时刻选择来？",
     "card": "scenario-fit"
+  },
+  "yinweidute": {
+    "scene": "卖得最好的代理公仔，在新店却没有上架许可。",
+    "question": "签下新店租约前，怎样核清风险并试出备选？",
+    "card": "manage-rights-dependence"
   }
 }

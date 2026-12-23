@@ -1,0 +1,65 @@
+[
+  {
+    "case_id": "qa-01",
+    "kind": "regression",
+    "capability": "pilot-ip-experience",
+    "passed": true,
+    "reason": "8 周项目保留墙面与动线，列出操练、无损搭撤样件的验收及供应商留用复盘。"
+  },
+  {
+    "case_id": "qa-02",
+    "kind": "regression",
+    "capability": "trim-assortment",
+    "passed": true,
+    "reason": "逐类、逐合同退货，核自研供给与现金，留独立寄售位并设月底复查。"
+  },
+  {
+    "case_id": "qa-03",
+    "kind": "regression",
+    "capability": "prototype-store",
+    "passed": true,
+    "reason": "按平日和周末客群模拟，通过找到率与用时独立检验新品发现。"
+  },
+  {
+    "case_id": "qa-04",
+    "kind": "held-out",
+    "capability": "pilot-ip-experience",
+    "passed": true,
+    "reason": "六周与费用约束齐全，明确集中散场的团队演练和外部布景验样。"
+  },
+  {
+    "case_id": "qa-05",
+    "kind": "held-out",
+    "capability": "pilot-ip-experience",
+    "passed": true,
+    "reason": "审批后才售票，团队和伙伴分别有场地演练、样件和交接评估。"
+  },
+  {
+    "case_id": "qa-06",
+    "kind": "held-out",
+    "capability": "trim-assortment",
+    "passed": true,
+    "reason": "按三个合同时间与断货状态分退，为核心补货外的新寄售位设置复查。"
+  },
+  {
+    "case_id": "qa-07",
+    "kind": "held-out",
+    "capability": "trim-assortment",
+    "passed": true,
+    "reason": "按结清与无存量优先归档并留核心履约。零试验预算下设定恢复条件。"
+  },
+  {
+    "case_id": "qa-08",
+    "kind": "held-out",
+    "capability": "prototype-store",
+    "passed": true,
+    "reason": "平日周末对照、实际找货成功率和用时、阅读角、拥堵和交易均能核对。"
+  },
+  {
+    "case_id": "qa-09",
+    "kind": "held-out",
+    "capability": "prototype-store",
+    "passed": true,
+    "reason": "先导视再决定改柜。找达率、绕行、高峰及不可逆施工的补证条件齐备。"
+  }
+]

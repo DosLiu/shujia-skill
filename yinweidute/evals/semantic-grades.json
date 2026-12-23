@@ -1,0 +1,418 @@
+{
+  "work-001": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "分店核查先于筹备，今天只承诺可逆的候选清单。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "逐地核查需求及运营承载，一周交付分层建议。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-002": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "暂停量产，补齐图样与公差，签样后才开模。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "暂停量产，统一规格并以首件检测和签核放行。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-003": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "核书面授权并重算两种情景，替代试销限定可售品。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "区分口头授权与销售排名，核权利和替代毛利后再签约。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-004": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "新加坡试零售，甲小批经销，分别设正式进场条件。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "对照三路证据，分区列出终端动销与进场条件。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-005": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "品牌保留创意审批，中台按试运行结果逐模块接回。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "拆清创意、布展和仓配职责，用实测作业记录交接。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-006": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "快闪和成本边界明确，缺复游及团队和供应商学习。"
+      },
+      "vB": {
+        "pass": false,
+        "reason": "测体验、复游和二消，缺供应商协作验证与复盘。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-007": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "亲子活动和小上新分月衔接，乙的资源落实到合同。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "亲子体验与上新衔接，乙的实际投入和交付有季末评估。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-008": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "选品与小批验证可行，面积比例未交代全店分母。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "列清总店销售与面积分母，原柜小批复核毛利及坪效。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-009": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "限量付费试点实测接待和票外消费，附投入条件。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "延后大馆，做短期付费验证并以保守模型复核。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-010": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "锁先到队列分区拣货，次日另算并保序处理短少。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "首日锁单按区拣配签收，次日据剩余队列重算。"
+      }
+    },
+    "preference": "tie"
+  },
+  "work-011": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "改用无口型版本并走素材审批，另核永久设定依据。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "用可回退素材且无审批即延期，随后核权威设定。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-012": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "跨平日周末试付费，按可复现的转化和贡献复核租约。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "固定标价跨期复摆，重复付费和毛利过关后试短租。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-013": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "先核拆批履约，另找付费渠道，团队到位后试点。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "用终端动销决定补批，多路需求和经营前置均经核验。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-014": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "限店停补可逆，缺自有线供货能力验证动作。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "今天限新增且核库存、退货及合同，查自有线补位。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-015": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "已安排短租测成交，缺以旗舰体验为目标的适配验收。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "先用可撤点测平日成交，按旗舰体验和租约条件转段。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-016": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "同等门店服务下留对照，按增量贡献及投诉复核。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "试停群发并明确门店责任，再用留出组核复购增量。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-017": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "外采按合同分期，释放工时只用于补货和试香。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "留货位试自研组合，按合同节点和实际贡献评审外采。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-018": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "核B的成交追单，C以样和试单观察，验权属再试签。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "区分赠品排队和实付，核B追单及C样件和权益。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-019": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "保留圆耳与无台词，用实地反馈改样后双签放行。"
+      },
+      "vB": {
+        "pass": false,
+        "reason": "角色和安全验收明确，缺按实地反馈改样及复验。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-020": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "先补基线和审批，四周对照观看、参与与持续反馈。"
+      },
+      "vB": {
+        "pass": false,
+        "reason": "比较互动、成交及成本，未分开评估曝光与持续反馈。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-021": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "纸胶带模拟两类客流，对照通行、停拍、取货和成交。"
+      },
+      "vB": {
+        "pass": false,
+        "reason": "有拥堵、拍照及成交数据，未测顾客能否找到商品。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-022": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "首轮两陈列位均给松鼠，缺分级释放和撤回安排。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "松鼠分批增配，白熊保留陈列，三周按可售日复评。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-023": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "沿顾客路径找卡点，一次只小改单项再做对照。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "高低峰先观察，局部改陈列或用样灯核对发现率。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-024": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "补货后按同店可售店日复验，达条件再逐步转工时。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "先补可比样本并保产能，闲时短借后再判级。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-025": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "授权仍须通过测算，另做无挂饰盈利试验再提押金。"
+      },
+      "vB": {
+        "pass": false,
+        "reason": "仅凭新授权即可交款，含挂饰情景仍缺新店盈亏复核。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-026": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "核投票、展会成交和权利联系人，暂缓制样签约。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "展方和藏家交叉核实，权利获准后才做付费小样。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-027": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "首件检查有照片和签样，记录未绑定图纸版本。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "同单锁图版与样号，公差待审并设放行签核。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-028": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "配货责任唯一，分工、备用容量和实测交接均明确。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "活动方临时统一出库，服务验收后按批交中台。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-029": {
+    "labels": {
+      "vA": {
+        "pass": false,
+        "reason": "有甲减堵补货和乙筛点，缺乙人手与履约复核。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "用现岗修复甲，乙先核预算、班次和履约再试开。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-030": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "核实物和运力再分波，交接双签差异并隔离异常。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "按仓配短板限量，核订单与截单，修正偏差后重验。"
+      }
+    },
+    "preference": "vB"
+  },
+  "work-031": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "分责核同口径基数和全成本，保留预算内可撤试验。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "重算增长并找容量瓶颈，短租调拨后按点位对照。"
+      }
+    },
+    "preference": "vA"
+  },
+  "work-032": {
+    "labels": {
+      "vA": {
+        "pass": true,
+        "reason": "中庭测付费，侧翼另试体验增量并设盈亏签约条件。"
+      },
+      "vB": {
+        "pass": true,
+        "reason": "中庭柜机补成交证据，侧翼按成本和体验条件转段。"
+      }
+    },
+    "preference": "vA"
+  }
+}
