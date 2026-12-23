@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 350" width="1140" height="350">
-<title>书架 · 21 本书　·　457 张能力卡</title>
+<title>书架 · 21 本书　·　446 张能力卡</title>
 <rect width="1140" height="350" fill="#f8f5ec"/>
 <g fill="#262722" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">
 <path d="M60 41h18v24l-9-6-9 6z" fill="#ac3820"/>
 <text x="91" y="59" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2.8">SHUJIA-SKILL</text>
-<text x="1080" y="59" font-size="15" text-anchor="end">DosLiu　/　21 本书　·　457 张能力卡</text>
+<text x="1080" y="59" font-size="15" text-anchor="end">DosLiu　/　21 本书　·　446 张能力卡</text>
 <path d="M60 79h1020" stroke="#262722"/>
 <text x="60" y="234" font-size="106" letter-spacing="12" font-weight="bold">书架</text>
 <text x="60" y="292" font-size="21" letter-spacing="1" fill="#ac3820">带个问题来，借个办法走。</text>
@@ -120,7 +120,7 @@
 </g></g>
 <g transform="translate(457.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
-<title>《黑天鹅》 · 23 张能力卡</title>
+<title>《黑天鹅》 · 12 张能力卡</title>
 <rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="#303e4f"/>
 <rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="url(#cloth-7)"/>
 <path d="M-19.5 -188h39 M-19.5 -9h39" stroke="#fff3cf" opacity=".75"/>

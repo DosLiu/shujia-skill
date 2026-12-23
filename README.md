@@ -2,7 +2,7 @@
 
 <p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的二十一个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
 
-**书架**把 **21 本书**里的方法蒸馏成 **457 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
+**书架**把 **21 本书**里的方法蒸馏成 **446 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
 
 ## <img src="assets/readme/chapter-01.svg" width="46" alt="" align="middle">第 21 把椅子
 
@@ -94,7 +94,7 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 | [<img src="assets/readme/cloth-01.svg" width="25" align="middle" alt="">启示录](qishilu/SKILL.md)　<sub>41&nbsp;张</sub> | 店员想给读书会加一个自动候补功能。[开工前，先弄清哪四件事？](qishilu/references/capabilities/opportunity-assessment.md) |
 | [<img src="assets/readme/cloth-02.svg" width="25" align="middle" alt="">增长黑客](zengzhangheike/SKILL.md)　<sub>25&nbsp;张</sub> | 老读者转发了读书会邀请。[每一百位读者，带来了多少位新到场的朋友？](zengzhangheike/references/capabilities/referral-loop.md) |
 | [<img src="assets/readme/cloth-03.svg" width="25" align="middle" alt="">流量池](liuliangchi/SKILL.md)　<sub>23&nbsp;张</sub> | 书店给读书会投了一周广告。[平台的点击数和店里的付费报名对不上，先查哪一段？](liuliangchi/references/capabilities/ad-funnel-audit.md) |
-| [<img src="assets/readme/cloth-04.svg" width="25" align="middle" alt="">黑天鹅](heitiane/SKILL.md)　<sub>23&nbsp;张</sub> | 书店为读书会准备了两套报名方案。[如果两套方案共用的平台停了，书店还能接多少报名？](heitiane/references/capabilities/stress-dependencies.md) |
+| [<img src="assets/readme/cloth-04.svg" width="25" align="middle" alt="">黑天鹅](heitiane/SKILL.md)　<sub>12&nbsp;张</sub> | 书店为读书会准备了两套报名方案。[如果两套方案共用的平台停了，书店还能接多少报名？](heitiane/references/capabilities/stress-dependencies.md) |
 | [<img src="assets/readme/cloth-05.svg" width="25" align="middle" alt="">国家为什么会破产](guojiaweishenmehuipochan/SKILL.md)　<sub>23&nbsp;张</sub> | 一张国债按时付了息，持有人随后把钱换成美元。[这笔回报还剩多少？](guojiaweishenmehuipochan/references/capabilities/bond-purchasing-power.md) |
 | [<img src="assets/readme/cloth-06.svg" width="25" align="middle" alt="">哈萨比斯：谷歌AI之脑](hasabisigugeAIzhinao/SKILL.md)　<sub>14&nbsp;张</sub> | [怎样把长期难题排成可检验的里程碑？](hasabisigugeAIzhinao/references/capabilities/plan-research-milestones.md) |
 | [<img src="assets/readme/cloth-07.svg" width="25" align="middle" alt="">马斯克原理](makesiyuanli/SKILL.md)　<sub>20&nbsp;张</sub> | [怎样用总效用比较候选项目？](makesiyuanli/references/capabilities/compare-benefit.md) |

@@ -117,9 +117,3 @@
 书中的金融、政策、健康和认知实验有各自年代与边界。后记的养生经历和演化类比可读作作者如何形成判断的故事。具体专业决定要使用相应领域可核实的证据。参照所附版算例时，计算应以统一假设复核，尤其 PDF 47、275、294 的个别数字。
 
 需要立刻应用时，可以用一页纸记三件事。第一，给观察对象、决策与证据日期定范围。第二，找出能改变结论的极端项、未入样本者或共同失效路径。第三，用实际损害和可恢复性写停止条件，给便宜、可退出的试验保留预算。查概念见[术语词典](references/glossary.md)，查任务见[能力索引](references/capability-index.md)。
-
-## 按问题继续读
-
-- 估计怎样得到和怎样失效，可用[模型前提](references/capabilities/audit-model-assumptions.md)、[区间覆盖](references/capabilities/calibrate-forecast-intervals.md)、[拖期重估](references/capabilities/reestimate-delayed-work.md)与[分窗复核](references/capabilities/audit-window-stability.md)。
-- 追问好结果为什么反复出现，先检查[随机筛选](references/capabilities/simulate-selection-baseline.md)与[曝光累积](references/capabilities/trace-accumulated-advantage.md)。比较报告中的数字时，再查[事件包含关系](references/capabilities/check-event-containment.md)及[暴露单位](references/capabilities/normalize-risk-statements.md)。
-- 要把误差接到行动上，可先算[越阈损失](references/capabilities/compare-conditional-severity.md)和[奖励兑现与损失复核的时差](references/capabilities/audit-incentive-timing.md)，再用[功能冗余](references/capabilities/design-function-redundancy.md)检查失败后还能维持多少服务。
