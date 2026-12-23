@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
-  "updatedAt": "2026-12-22",
-  "totalBooks": 17,
+  "updatedAt": "2026-12-23",
+  "totalBooks": 18,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -916,6 +916,64 @@
         "纯字面翻译或普通事实查询",
         "明确按李善友《第一性原理》处理逻辑三洽或第二曲线",
         "关于埃隆·马斯克的实时新闻和公司市值查询"
+      ]
+    },
+    {
+      "bookId": "zengzhangheike",
+      "title": "增长黑客",
+      "fullTitle": "增长黑客：如何低成本实现爆发式成长",
+      "author": "[美] 肖恩·埃利斯 / 摩根·布朗",
+      "category": "product",
+      "domain": "产品增长与生命周期试验",
+      "capabilityCount": 25,
+      "files": [
+        "zengzhangheike/SKILL.md"
+      ],
+      "optionalFiles": [
+        "zengzhangheike/references/cheatsheet.md",
+        "zengzhangheike/DIGEST.md",
+        "zengzhangheike/READING_AUDIT.md"
+      ],
+      "brief": "用不可或缺性调查和留存确认用户价值，建立增长等式和北极星指标，按 ICE 安排试验，再定位获客、激活、留存、变现各阶段的损耗。",
+      "aliases": [
+        "增长黑客",
+        "增长黑客：如何低成本实现爆发式成长",
+        "Hacking Growth",
+        "肖恩·埃利斯",
+        "Sean Ellis",
+        "摩根·布朗",
+        "Morgan Brown"
+      ],
+      "strongTerms": [
+        "不可或缺性调查",
+        "啊哈时刻",
+        "北极星指标",
+        "基本增长等式",
+        "快节奏试验",
+        "ICE 评分",
+        "最小可行测试",
+        "语言—市场匹配",
+        "渠道—产品匹配",
+        "病毒系数",
+        "同龄留存",
+        "变现夹点"
+      ],
+      "sceneTerms": [
+        "冷启动后能否放量",
+        "低成本获客",
+        "用户激活漏斗",
+        "新手引导",
+        "转介绍和 K 因子",
+        "复购队列",
+        "休眠用户召回",
+        "免费版升级付费",
+        "折扣试验",
+        "增长周会",
+        "增长停滞"
+      ],
+      "nonTriggers": [
+        "纯文字润色或与产品增长无关的算术题",
+        "只分析社会流行和传播扩散的历史现象（优先看《引爆点》）"
       ]
     }
   ]

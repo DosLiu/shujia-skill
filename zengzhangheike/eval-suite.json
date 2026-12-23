@@ -1,0 +1,1380 @@
+{
+  "schema_version": 1,
+  "suite_id": "hacking-growth-single-zh-v1",
+  "target": "zengzhangheike",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "tr01",
+      "prompt": "我们教育平台一周下载很多，但用户读完第一个训练单元的很少。帮我定位前面哪个步骤正在流失。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr02",
+      "prompt": "请用四个问题调查不同档位用户愿意为我们的创作工具付多少钱，再设计计费单位。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr03",
+      "prompt": "《增长黑客》整书结构是什么？用这本书的视角讲，不做具体方案。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr04",
+      "prompt": "帮我把一段法语感谢信翻成中文。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr05",
+      "prompt": "给三个数 6、8、7 求算术平均，不用任何商业框架。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr06",
+      "prompt": "我有长期客户发邮件抱怨产品太慢。留存同期数据还没有，想知道是不是产品—市场匹配已经失去。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "tr07",
+      "prompt": "我们已有随机实验结果和护栏数据，先帮我判读是否推广。现阶段不需要重做试验设计。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr08",
+      "prompt": "每月复购减少了，我已有不同月份的首购与复购人数。帮我找损耗从第几个月开始。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr09",
+      "prompt": "活动页面需要一张店铺在白底上的布局草图，供装修沟通。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01-normal",
+      "prompt": "一个80人的SaaS公司想在四周内提高同一产品的试用激活。现有产品副总裁支持，PM可花半天/周，设计、营销各半天，工程2天/周，分析师1天/周。请定一个能启动的团队任务书，说明角色、汇报和第一个试点。\n\n请只输出有效 JSON 对象，字段为 model（中文模式名），sponsor（中文），roles（可兼任的映射），pilot（目标与分工），capacity（各人日）。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.model",
+          "expected": "产品部门主导"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.sponsor",
+          "expected": "产品副总裁"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.roles"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pilot"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.capacity"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01-edge",
+      "prompt": "我是市场专员，工程和分析都未承诺工时，也无人能批准动产品。我想从整个App全漏斗并行开始。先给我能执行的筹备动作和转入正式试点的条件。\n\n请只输出有效 JSON 对象，字段为 status（可启动/准备中），now，gate。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "准备中"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.now"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-normal",
+      "prompt": "对过去30天实际完成两次核心任务的用户抽样，350份有效回复中非常失望154、有点120、不57、已经弃用19（这次按有效选项总数作分母，弃用此前合格）。加购后第2至4周期两个成熟队列分别44/44/43%与46/45/45%，没有履约异常。请给得分和放量动作。\n\n请只输出有效 JSON 对象，字段为 must_have_pct（0–100），status（可小步扩大/继续查找价值），reason，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.must_have_pct",
+          "expected": 44,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "可小步扩大"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-edge",
+      "prompt": "随机询问了20个最近使用过的用户，12人会非常失望；留存从未埋点。能用60%批准今天把投放提高五倍吗？给判断和下一步。\n\n请只输出有效 JSON 对象，字段为 status（可小步扩大/证据不足），reason，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-normal",
+      "prompt": "在线白板有两个第1周行为候选。发送分享链接者第4周留存45/100，未发送者30/100；收到同事首次批注者留存63/100，未收到者24/100。访谈有人说等到同事在板上给了反馈才觉得省沟通。帮我选首要价值假设并设计验证。\n\n请只输出有效 JSON 对象，字段为 primary（首次收到同事批注/发送分享链接），gap_pp（首要事件留存率差），validation，warning。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.primary",
+          "expected": "首次收到同事批注"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.gap_pp",
+          "expected": 39,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.validation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.warning"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-edge",
+      "prompt": "我只有活跃用户总量和所有人的累计点击，想知道点击三次是不是啊哈阈值。请返回判断和最小补数、访谈计划。\n\n请只输出有效 JSON 对象，字段为 status（已识别/待验证），data_needed，qualitative。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "待验证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.data_needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.qualitative"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-normal",
+      "prompt": "社区课程获客链接有匿名会话ID，注册后有account_id，试听完成日志只有session_id，订单表有order_id和account_id，退款会回调两次。请设计一次可复核的来源→试听→实付路径，列关键事件、连接、去重和质检。\n\n请只输出有效 JSON 对象，字段为 events，linkage，dedup，checks。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.events"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.linkage"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.dedup"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.checks"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-edge",
+      "prompt": "门店收银只有每日成交总数，公众号只有每日访问总数，无法跨表连用户。我想立刻发布公众号访客的复购队列。请给可测范围与采集缺口。\n\n请只输出有效 JSON 对象，字段为 status（可发布/缺少连接），measurable，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "缺少连接"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.measurable"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-normal",
+      "prompt": "跑腿平台每周有1200个合格下单意向，50%成单，80%的已接单准时完成。平台价值是可靠交付，下一步可让接单率升5个百分点或准时率升3个百分点，其他条件固定。选北极星、算基线和两个情景，选择下一优先。\n\n请只输出有效 JSON 对象，字段为 north_star（中文指标），baseline，acceptance_case，on_time_case，focus。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.baseline",
+          "expected": 480,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.acceptance_case",
+          "expected": 528,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.on_time_case",
+          "expected": 498,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.north_star"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.focus"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-edge",
+      "prompt": "搬家服务季度通常只发生一次。现有日活量和广告曝光漂亮，却只有下单量，尚无搬家完成的记录。该把日活当北极星吗？说明可以采用的价值事件与暂时状态。\n\n请只输出有效 JSON 对象，字段为 status（采用日活/需补测），value_event，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "需补测"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.value_event"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-normal",
+      "prompt": "规划一个增长周看板：上周及时送达400单，本周440，周目标500；售后投诉本周22单，上周12单。口径相同。请输出及时送达增长、对目标差距，并写一项带负责人角色的行动和投诉率核对。\n\n请只输出有效 JSON 对象，字段为 growth_pct，gap_to_target_orders（本周减目标），complaint_rate_pct（22/440，仅作当前核查口径），action。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.growth_pct",
+          "expected": 10,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.gap_to_target_orders",
+          "expected": -60,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.complaint_rate_pct",
+          "expected": 5,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-edge",
+      "prompt": "移动端事件在上周升级后丢了三天。本周看板显示核心行为下降20%。我想发下降归因，先给数据状态及修复顺序。\n\n请只输出有效 JSON 对象，字段为 status（可归因/待核数据），dashboard_note，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "待核数据"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.dashboard_note"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-normal",
+      "prompt": "下周增长会开60分钟。上轮计划3项实际启动1项，A已读数，B工程未排期，C数据窗口还没结束。给我会前预读、分分钟议程和B/C处理、会后记录。\n\n请只输出有效 JSON 对象，字段为 minutes（5段组成的数组），before，blocker，inflight，after。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.minutes",
+          "expected": [
+            15,
+            10,
+            15,
+            15,
+            5
+          ]
+        },
+        {
+          "kind": "json_path",
+          "value": "$.before"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.blocker"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.inflight"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.after"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-edge",
+      "prompt": "刚成立的团队只有每周一位工程师的一天，三位同事都想同时开10个实验。请设第一周节奏和负责机制。\n\n请只输出有效 JSON 对象，字段为 planned_starts（非负整数），why，blocked_rule。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.planned_starts",
+          "expected": 1,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.why"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.blocked_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-normal",
+      "prompt": "本周聚焦留存。候选：L1收藏与重看(9,6,3)，L2改善回看入口(6,8,7)，L3激励注册(9,9,9)，整数依次是影响、信心、简易性。只能开1项。请算L1和L2平均，排首项并为它写可验证的假设。\n\n请只输出有效 JSON 对象，字段为 l1，l2，selected（L编号），hypothesis。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.l1",
+          "expected": 6,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.l2",
+          "expected": 7,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.selected",
+          "expected": "L2"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.hypothesis"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-edge",
+      "prompt": "两个候选的ICE分数相同，一个预计可由设计当天上线，另一个依赖下月后端迁移。本周只有一位设计和一位分析师。说明如何保障透明的首选和另一个的安排。\n\n请只输出有效 JSON 对象，字段为 choice，tie_basis，later。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.choice"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.tie_basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.later"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-normal",
+      "prompt": "团队假设把社群报名后的首节免费试听链接放进确认页面可提高7天完成试听。每天约90个符合条件的报名人，基线15%，希望至少+5个百分点。请提出最小因果试验，写比较组、主指标、护栏和何时得结论。统计检验设计由分析师确认。\n\n请只输出有效 JSON 对象，字段为 control，variant，primary，guardrails，readout。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.control"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.variant"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.primary"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrails"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.readout"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-edge",
+      "prompt": "每天只有20人，基线注册3%，希望验证按钮颜色带来5%的相对提升，经理规定明天必须宣布胜负。给是否可读、可先做的替代测试和为什么。\n\n请只输出有效 JSON 对象，字段为 status（可读/证据不足），why，alternative。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-normal",
+      "prompt": "预先规定两周、两组各1000人；主指标购买至少改善2个百分点，退款率不能上升超过1个百分点。均到了样本与窗口，分析师已确认购买差异显著。对照下单100人，试验下单140人；已下单的退款率4%和8%。决定是否发布并写复盘要点。\n\n请只输出有效 JSON 对象，字段为 purchase_lift_pp，refund_lift_pp，release（发布/保留对照），record。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.purchase_lift_pp",
+          "expected": 4,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.refund_lift_pp",
+          "expected": 4,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.release",
+          "expected": "保留对照"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.record"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-edge",
+      "prompt": "前3天试验+12%，原计划14天；未达预设最小样本，团队想提前结束当胜出。给判断、处置与归档。\n\n请只输出有效 JSON 对象，字段为 status（胜出/未定），action，record。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "未定"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.record"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-normal",
+      "prompt": "产品帮小餐馆每天核对来自三个渠道的订单。店长原话是‘一张表就知道有没有漏单’。现广告讲‘全链路智能管理’，测试流量能随机等分。写两条短主张并给出受众、固定变量与下游衡量。\n\n请只输出有效 JSON 对象，字段为 headlines（两个元素），target，controlled，success。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.headlines.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.headlines.1"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.target"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.controlled"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-edge",
+      "prompt": "两条标题点击率分别1.2%和2.1%，只有B用户在供货地区之外，两个版本价格也不一样。我能说第二句语言匹配胜出吗？\n\n请只输出有效 JSON 对象，字段为 verdict（可判语言胜出/不能归因），rerun。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.verdict",
+          "expected": "不能归因"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rerun"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-normal",
+      "prompt": "同一目标和观察窗比较两个获客渠道。搜索六项1–10分[4,9,8,6,7,8]，伙伴联合宣传[8,9,7,6,5,7]。搜索花1200元，20个合格首购用户，伙伴花500元，20个合格首购用户，履约质量一致。请算评分和合格CAC，再给先优化哪个及复核点。\n\n请只输出有效 JSON 对象，字段为 search_score，partner_score，search_cac，partner_cac，priority（搜索/伙伴），check。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.search_score",
+          "expected": 7,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.partner_score",
+          "expected": 7,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.search_cac",
+          "expected": 60,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.partner_cac",
+          "expected": 25,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.priority",
+          "expected": "伙伴"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-edge",
+      "prompt": "两个渠道分别带来8万曝光和900个下载，其中一个还没完成完整观察窗，成本只报了广告费。我想把全预算给曝光渠道。给当前行动和所需数据。\n\n请只输出有效 JSON 对象，字段为 status（放量/先验证），needed，action。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "先验证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-normal",
+      "prompt": "订阅工具本轮2000个合格用户，400人分享，每位分享者发3个去重邀请，25%的受邀者完成指定激活。请核算邀请与引荐结果，并写奖励与对照思路。\n\n请只输出有效 JSON 对象，字段为 invites，activated，k_inviter，k_eligible，experiment。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.invites",
+          "expected": 1200,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.activated",
+          "expected": 300,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.k_inviter",
+          "expected": 0.75,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.k_eligible",
+          "expected": 0.15,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.experiment"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-edge",
+      "prompt": "推荐后台只有链接点击量2400，无法知道共有多少合格用户、谁发了多少邀请、是否重复或完成使用。请判断K是否可算，给关键缺口以及避免误触达的设计。\n\n请只输出有效 JSON 对象，字段为 status（可算/不可算），missing，consent。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "不可算"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.consent"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-normal",
+      "prompt": "同一周严格顺序去重的旅程是落地1000、建账户400、创建项目180、完成首次交付90。交付是首个价值事件。算逐步转化率、累计激活，指出最大绝对损失并各写一个问题给跨过和未跨过者。\n\n请只输出有效 JSON 对象，字段为 step_pct（3元素数组），activation_pct，largest_drop（落地到建账户/建账户到创建项目/创建项目到交付），questions。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.step_pct.0",
+          "expected": 40,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.step_pct.1",
+          "expected": 45,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.step_pct.2",
+          "expected": 50,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.activation_pct",
+          "expected": 9,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.largest_drop",
+          "expected": "落地到建账户"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.questions"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-edge",
+      "prompt": "新增注册有准确数，但首次核心任务记录过两次埋点迁移，下载量来自另一张无法连用户的表。可以计算完整下载→激活率吗？给结论与缺口。\n\n请只输出有效 JSON 对象，字段为 status（可算/不可算），known，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "不可算"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.known"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-normal",
+      "prompt": "在线海报工具的用户知道要做什么，先创建账号的5个字段造成显著退出，模板编辑可在匿名状态安全运行，只有保存、分享才需要账号。给一个首选路径变体和两个效果指标。\n\n请只输出有效 JSON 对象，字段为 choice（先体验再注册/先强化教学），path，metrics。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.choice",
+          "expected": "先体验再注册"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.path"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metrics"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-edge",
+      "prompt": "团队想去掉商户结算前的必要身份核验。核验无法省略，用户又不理解它的用处。给可测试的引导和判停指标。\n\n请只输出有效 JSON 对象，字段为 remove_verification（布尔值），variant，guardrail。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.remove_verification",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.variant"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrail"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-normal",
+      "prompt": "用户已经想完成第一次配送下单，但不会修改配送时间。App内消息能直接带到时间选择器。为这种动机强但当前行动能力低的人设计触发和测试。\n\n请只输出有效 JSON 对象，字段为 type（协助型/信号型/刺激型），action，control，guards。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.type",
+          "expected": "协助型"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.control"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guards"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-edge",
+      "prompt": "营销同事要求向关掉通知的用户每天发推送，理由是可以促进短期点击。给接触判定和替代。\n\n请只输出有效 JSON 对象，字段为 send_to_opted_out（布尔值），alternative，success。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.send_to_opted_out",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-normal",
+      "prompt": "以每队列首购为起点，次月复购为留存，周末冻结完整月份。1月百人2、3月重复购买60、50，2月200人3、4月重复购买80、未成熟。比较两队列同龄，输出次月差和未成熟处理。\n\n请只输出有效 JSON 对象，字段为 jan_d1_pct，feb_d1_pct，delta_pp（2月减1月），feb_d2（null或数字），next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.jan_d1_pct",
+          "expected": 60,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.feb_d1_pct",
+          "expected": 40,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.delta_pp",
+          "expected": -20,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.feb_d2",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-edge",
+      "prompt": "有季度购买节奏的耗材SKU被日活报表判作90%流失；还没有客户购买起始日期，只有全站汇总。请设计合适口径并说明是否可用现有数据确认结论。\n\n请只输出有效 JSON 对象，字段为 status（可确认/不能确认），unit，entry_event，return_event。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "不能确认"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.unit"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.entry_event"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.return_event"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-normal",
+      "prompt": "每月购买园艺耗材的客户常完成首单，老客户在第二、三次用途相同的补货周期中掉得最快。访问数据和访谈表明复购路径要重新搜配件。请选留存阶段，给符合使用节律的参与回环与验证方案。\n\n请只输出有效 JSON 对象，字段为 stage（初期/中期/长期），loop，experiment，metric。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.stage",
+          "expected": "中期"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.loop"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.experiment"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-edge",
+      "prompt": "学习产品想把一个半年才用一次的备考工具变为日活，并靠无关徽章和连续签到阻止退出。请按真实需求改阶段目标并给衡量。\n\n请只输出有效 JSON 对象，字段为 goal，metric，risk。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.goal"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metric"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.risk"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-normal",
+      "prompt": "老客户每30天通常会做一次备份，60天无备份先列为休眠。访谈发现一群只是换设备后没装客户端，另一群因缺少必须的格式支持离开，后者目前无法履约。给两个分组的行动、无触达对照与停发条件。\n\n请只输出有效 JSON 对象，字段为 groups，holdout，stop，metric。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.groups"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.holdout"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.metric"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-edge",
+      "prompt": "有一批三个月未触达，调查证实他们离开是因为服务已停售且无可用替代。要求发十轮限时券。给能否触达的决策和反馈去处。\n\n请只输出有效 JSON 对象，字段为 decision（发送券/暂停召回），why，handoff。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "暂停召回"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.handoff"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-normal",
+      "prompt": "一个订阅产品同窗两个人群，每群100名试用者。A有30人看到定价页而后12人购买，每单100元；B有70人看到定价页而后7人购买，每单200元。无退款。算两群收入和ARPU（以试用者为分母），各指出一处该先核实的夹点。\n\n请只输出有效 JSON 对象，字段为 revenue_a，revenue_b，arpu_a，arpu_b，pinches。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.revenue_a",
+          "expected": 1200,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.revenue_b",
+          "expected": 1400,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.arpu_a",
+          "expected": 12,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.arpu_b",
+          "expected": 14,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_path",
+          "value": "$.pinches"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-edge",
+      "prompt": "我只有全站本月成交金额，无法连用户、购买路径或获客源，老板让我给最高利润客户组和提价幅度。给当前能说的和数据缺口。\n\n请只输出有效 JSON 对象，字段为 status（可定案/缺少分群数据），known，needed。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "缺少分群数据"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.known"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-normal",
+      "prompt": "同一月去重购买人数。A60、B30、两者同买20；C70、A与C同买25。请按杰卡德公式比较给A推荐B还是C，输出系数和验证要点。\n\n请只输出有效 JSON 对象，字段为 j_ab，j_ac，suggestion（B/C），guardrails。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.j_ab",
+          "expected": 0.2857142857142857,
+          "abs_tol": 0.0006
+        },
+        {
+          "kind": "json_number",
+          "value": "$.j_ac",
+          "expected": 0.23809523809523808,
+          "abs_tol": 0.0006
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.suggestion",
+          "expected": "B"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrails"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-edge",
+      "prompt": "本月A和B购买集合都是空，A和C报表中的交集30但A显示只有20位购买者。请判断两个分数能否给出及如何修数据。这里第二条A来自另一张批次不明的报表。\n\n请只输出有效 JSON 对象，字段为 j_ab（null代表无法定义），j_ac（null代表无法核对），next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.j_ab",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.j_ac",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-normal",
+      "prompt": "客服SaaS销售月订阅。团队拟以关单工单数、登录次数、按钮点击次数计费。访谈显示业务价值来自解决的工单；用户熟悉按月账单并能核对关单。给价值度量、三问、明确四个价格访谈问题，以及两个套餐差异假设。\n\n请只输出有效 JSON 对象，字段为 value_metric（关单工单数/登录次数/按钮点击次数），filters（3元素），questions（4元素），packages。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.value_metric",
+          "expected": "关单工单数"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.filters.2"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.questions.3"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.packages"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-edge",
+      "prompt": "从7个内部销售同事得知客户都喜欢59元，单位成本和用户画像都未核算。能全量定59元吗？给研究区间和下一步。\n\n请只输出有效 JSON 对象，字段为 status（立即定价/继续研究），missing，next。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "继续研究"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-normal",
+      "prompt": "对照同窗1000个合格账户，80单、净价100、变动成本60元/单。实验1000个同类账户，115单、净价85、变动成本60元/单。两组样本成熟，无新增履约风险。测试目标是提高每合格账户贡献。算两个场景贡献和收入，给判定及报价一致性。\n\n请只输出有效 JSON 对象，字段为 control_revenue，test_revenue，control_contrib_per_account，test_contrib_per_account，decision（采用实验/保留对照），quote_rule。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.control_revenue",
+          "expected": 8000,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.test_revenue",
+          "expected": 9775,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.control_contrib_per_account",
+          "expected": 3.2,
+          "abs_tol": 0.001
+        },
+        {
+          "kind": "json_number",
+          "value": "$.test_contrib_per_account",
+          "expected": 2.875,
+          "abs_tol": 0.0051
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "保留对照"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.quote_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-edge",
+      "prompt": "同一客户从手机看到99，下午电脑看到149，销售报价129。问能否继续收集试验结果，给停止条件和修复方案。\n\n请只输出有效 JSON 对象，字段为 decision（继续读数/暂停修复），repairs，gate。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "暂停修复"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.repairs"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24-normal",
+      "prompt": "免费版本能整理10张照片，付费主要价值是批量导出和多人协作，用户抱怨不了解订阅的具体功能。给一个何时展示真实升级权益、对照、免费价值和成功指标的测试。\n\n请只输出有效 JSON 对象，字段为 prompt_event，offer，control，primary，guardrail。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.prompt_event"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.offer"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.control"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.primary"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.guardrail"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24-edge",
+      "prompt": "发版后免费新注册翻倍，免费流量产生高支持成本，没记录付费或毛利。现在只看注册决定继续吗？给结论和闸门。\n\n请只输出有效 JSON 对象，字段为 status（可以扩大/先核算），needed，gate。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "先核算"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25-normal",
+      "prompt": "一家资讯订阅业务近8周净新增下降。单渠道仍占新客72%，其合格CAC涨40%，同龄留存稳定，增长试验从每周3项降到1项，因设计资源被例行活动占用。给最先两项可执行的干预和一个非局部微调的试验。\n\n请只输出有效 JSON 对象，字段为 signals，first_actions，new_bet，check。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.signals"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_actions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.new_bet"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25-edge",
+      "prompt": "本周访问下降，恰逢季节性换周，过去无同季参照，也无渠道质量和留存数据。老板让我归因市场饱和并砍产品。请给结论状态和验证计划。\n\n请只输出有效 JSON 对象，字段为 status（已确认饱和/证据不足），next，action。请使用题面数据完成具体工作。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

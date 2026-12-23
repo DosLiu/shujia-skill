@@ -74,5 +74,10 @@
     "scene": "店员想给读书会加一个自动候补功能。",
     "question": "开工前，先弄清哪四件事？",
     "card": "opportunity-assessment"
+  },
+  "zengzhangheike": {
+    "scene": "老读者转发了读书会邀请。",
+    "question": "每一百位读者，带来了多少位新到场的朋友？",
+    "card": "referral-loop"
   }
 }

@@ -1,0 +1,72 @@
+{
+  "skill": "zengzhangheike",
+  "version": "0.1.0",
+  "source_book": "增长黑客",
+  "darwin_compatible": true,
+  "minimum_pass_rate": 1.0,
+  "test_cases": [
+    {
+      "id": "tr01",
+      "type": "should_trigger",
+      "prompt": "我们教育平台一周下载很多，但用户读完第一个训练单元的很少。帮我定位前面哪个步骤正在流失。",
+      "expected_behavior": "加载 activation-funnel 并完成任务",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr02",
+      "type": "should_trigger",
+      "prompt": "请用四个问题调查不同档位用户愿意为我们的创作工具付多少钱，再设计计费单位。",
+      "expected_behavior": "加载 price-packaging 并完成任务",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr03",
+      "type": "should_trigger",
+      "prompt": "《增长黑客》整书结构是什么？用这本书的视角讲，不做具体方案。",
+      "expected_behavior": "使用概览回答",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr04",
+      "type": "should_not_trigger",
+      "prompt": "帮我把一段法语感谢信翻成中文。",
+      "expected_behavior": "经常规方式处理",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr05",
+      "type": "should_not_trigger",
+      "prompt": "给三个数 6、8、7 求算术平均，不用任何商业框架。",
+      "expected_behavior": "经常规方式处理",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr06",
+      "type": "edge_case",
+      "prompt": "我有长期客户发邮件抱怨产品太慢。留存同期数据还没有，想知道是不是产品—市场匹配已经失去。",
+      "expected_behavior": "加载 value-readiness 并完成任务",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr07",
+      "type": "should_trigger",
+      "prompt": "我们已有随机实验结果和护栏数据，先帮我判读是否推广。现阶段不需要重做试验设计。",
+      "expected_behavior": "加载 experiment-review 并完成任务",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr08",
+      "type": "should_trigger",
+      "prompt": "每月复购减少了，我已有不同月份的首购与复购人数。帮我找损耗从第几个月开始。",
+      "expected_behavior": "加载 retention-cohorts 并完成任务",
+      "notes": "对照本地编译版路由。"
+    },
+    {
+      "id": "tr09",
+      "type": "should_not_trigger",
+      "prompt": "活动页面需要一张店铺在白底上的布局草图，供装修沟通。",
+      "expected_behavior": "经常规方式处理",
+      "notes": "对照本地编译版路由。"
+    }
+  ]
+}
