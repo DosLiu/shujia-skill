@@ -1,0 +1,104 @@
+{
+  "skill": "guojiaweishenmehuipochan",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "请按达利欧的大债务周期做一张政府与央行长短期风险四格表。",
+      "expected_behavior": "经书籍入口首读 sovereign-cb-risk-dashboard 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "我们在固定汇率下估算交易性卖储备后能守几个月。",
+      "expected_behavior": "经书籍入口首读 reserve-defense-runway 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "请梳理《国家为什么会破产》的整书框架、主要章节和适用范围。",
+      "expected_behavior": "加载书籍入口，直接查阅全书概览。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "我拿到还本期限、利息、基本赤字与银行承销额度，想算实际毛融资缺口。",
+      "expected_behavior": "经书籍入口首读 rollover-financing-gap 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "欧元区成员财政能自己发行欧元吗？读达利欧的时候我想做一张债务币种与偿债能力表。",
+      "expected_behavior": "经书籍入口首读 debt-currency-regime 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r06",
+      "type": "should_trigger",
+      "prompt": "日元债券这段持有期名义回报正，可是我想换成美元，与美国债券对比。",
+      "expected_behavior": "经书籍入口首读 bond-purchasing-power 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r07",
+      "type": "edge_case",
+      "prompt": "只知道高债务/GDP与账面亏损，能否说央行经营现金流已经不够付息？",
+      "expected_behavior": "经书籍入口首读 central-bank-loss-stress 能力卡。",
+      "notes": "进入书内相关能力并标记必要输入缺口。"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "请按出租房的租金和时薪算一下这几年日本的本地住房负担。",
+      "expected_behavior": "经书籍入口首读 household-affordability 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "按同一财政基线模拟税收、支出和实际利率三种杠杆。",
+      "expected_behavior": "经书籍入口首读 fiscal-adjustment-mix 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r10",
+      "type": "should_not_trigger",
+      "prompt": "把‘谢谢你帮我照顾小狗’翻译成法语。",
+      "expected_behavior": "按常规任务处理。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r11",
+      "type": "should_not_trigger",
+      "prompt": "教我拍摄雪天里狗奔跑的画面。",
+      "expected_behavior": "按常规任务处理。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r12",
+      "type": "should_not_trigger",
+      "prompt": "什么时候需要给番茄搭架子？",
+      "expected_behavior": "按常规任务处理。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r13",
+      "type": "should_trigger",
+      "prompt": "用债务期限、利率和供需数据，告诉我是主权危机末期九阶段的哪一步。",
+      "expected_behavior": "经书籍入口首读 crisis-nine-stage 能力卡。",
+      "notes": "单入口触发和相邻能力路由。"
+    },
+    {
+      "id": "r14",
+      "type": "edge_case",
+      "prompt": "只听到加息，缺通胀和换汇资料。想用日债的国内实际与美元计价回报判断已经亏了多少。",
+      "expected_behavior": "经书籍入口首读 bond-purchasing-power 能力卡。",
+      "notes": "进入书内相关能力并标记必要输入缺口。"
+    }
+  ]
+}

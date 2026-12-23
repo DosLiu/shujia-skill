@@ -1,0 +1,3494 @@
+{
+  "suite_id": "guojiaweishenmehuipochan-zh-v1",
+  "host": "Codex clean-context subagents",
+  "scope": "23 个能力的正常和边界用例，以同题的无卡独立回答作对照。入口另外执行 14 条路由提示。",
+  "summary": {
+    "new_skill": {
+      "completed": 46,
+      "mechanical_pass": 46,
+      "route_pass": 46,
+      "semantic_pass": 45,
+      "after_recheck_semantic_pass": 46
+    },
+    "without_skill": {
+      "completed": 46,
+      "mechanical_pass": 46,
+      "route_pass": null,
+      "semantic_pass": 46
+    }
+  },
+  "routing_pass": 14,
+  "routing": [
+    {
+      "case_id": "r01",
+      "would_trigger": true,
+      "card": "sovereign-cb-risk-dashboard",
+      "reason": "要按政府、央行和长短期风险做四格表。",
+      "passed": true
+    },
+    {
+      "case_id": "r02",
+      "would_trigger": true,
+      "card": "reserve-defense-runway",
+      "reason": "要估算按当前卖储备的速度还能维持固定汇率多久。",
+      "passed": true
+    },
+    {
+      "case_id": "r03",
+      "would_trigger": true,
+      "card": "overview",
+      "reason": "要了解整书框架、章节和适用范围。",
+      "passed": true
+    },
+    {
+      "case_id": "r04",
+      "would_trigger": true,
+      "card": "rollover-financing-gap",
+      "reason": "要把到期本金、利息、基本赤字和承销额度纳入毛融资缺口。",
+      "passed": true
+    },
+    {
+      "case_id": "r05",
+      "would_trigger": true,
+      "card": "debt-currency-regime",
+      "reason": "要厘清欧元区成员的货币发行权及其对偿债能力的约束。",
+      "passed": true
+    },
+    {
+      "case_id": "r06",
+      "would_trigger": true,
+      "card": "bond-purchasing-power",
+      "reason": "要把日债持有期回报换算成美元，再与美债比较。",
+      "passed": true
+    },
+    {
+      "case_id": "r07",
+      "would_trigger": true,
+      "card": "central-bank-loss-stress",
+      "reason": "要核查账面亏损与央行付息现金流的关系。",
+      "passed": true
+    },
+    {
+      "case_id": "r08",
+      "would_trigger": true,
+      "card": "household-affordability",
+      "reason": "要用租金和时薪衡量日本居民的本地住房负担。",
+      "passed": true
+    },
+    {
+      "case_id": "r09",
+      "would_trigger": true,
+      "card": "fiscal-adjustment-mix",
+      "reason": "要在同一财政基线上比较税收、支出和实际利率三种杠杆。",
+      "passed": true
+    },
+    {
+      "case_id": "r10",
+      "would_trigger": false,
+      "card": "none",
+      "reason": "属于日常翻译。",
+      "passed": true
+    },
+    {
+      "case_id": "r11",
+      "would_trigger": false,
+      "card": "none",
+      "reason": "属于宠物摄影。",
+      "passed": true
+    },
+    {
+      "case_id": "r12",
+      "would_trigger": false,
+      "card": "none",
+      "reason": "属于园艺栽培。",
+      "passed": true
+    },
+    {
+      "case_id": "r13",
+      "would_trigger": true,
+      "card": "crisis-nine-stage",
+      "reason": "明确要求用主权债务危机的九阶段框架定位。",
+      "passed": true
+    },
+    {
+      "case_id": "r14",
+      "would_trigger": true,
+      "card": "bond-purchasing-power",
+      "reason": "目标是判断日债两种口径的回报，通胀和汇率资料是计算所需输入。",
+      "passed": true
+    }
+  ],
+  "outputs": [
+    {
+      "case_id": "o01-normal",
+      "variant": "new_skill",
+      "answer": {
+        "short_phase": "紧缩后收缩",
+        "long_phase": "泡沫见顶",
+        "watch": [
+          "央行转向宽松且新增信贷、支出和产出持续回升，会支持短轮进入新一轮宽松。",
+          "跨轮重组或收入改善使债务收入比及偿债负担持续下降，同时展期和信用恢复，会支持长期进入重建新均衡。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.short_phase",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.long_phase",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.watch",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-cycle-stage",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "两项阶段判断与题面一致，短轮和长期各有可观察的改判条件。"
+      }
+    },
+    {
+      "case_id": "o01-edge",
+      "variant": "new_skill",
+      "answer": {
+        "stage": "未定",
+        "missing": [
+          "跨数轮可比的债务、到期本息、财政收入和偿债负担序列。",
+          "信贷、产出、通胀、资产价格及政策松紧的先后变化。",
+          "可用储备、发行与展期承接、债务重组和信用恢复记录。80年只是历史经验时长，阶段和危机日期均待证据。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-cycle-stage",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "维持未定，列出跨轮负担、周期时序、展期和重组证据。"
+      }
+    },
+    {
+      "case_id": "o02-normal",
+      "variant": "new_skill",
+      "answer": {
+        "price_old": 5,
+        "price_new": 5.5,
+        "price_change_pct": 10,
+        "price_if_fixed_quantity": 6.6,
+        "drivers": [
+          "买方的现金与可得信贷、购买意愿及替代选项，用于估计实际能投入的支出。",
+          "卖方的库存、闲置产能和可交付量，用于估计供给对需求的反应。条件均价6.6元/吨假定660元支出全部成交、成交量固定100吨。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.price_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_change_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_if_fixed_quantity",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.drivers",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "spending-price-decomposition",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "均价、涨幅及条件均价正确，说明支出假设并覆盖买卖两方。"
+      }
+    },
+    {
+      "case_id": "o02-edge",
+      "variant": "new_skill",
+      "answer": {
+        "price": null,
+        "missing": [
+          "取甲港同一等级玉米的成交额和成交吨数，使用同一月份或同一季度。",
+          "金额与吨数须对应同一批交易，按统一币种与重量单位计量。核实出货吨数与成交口径相符。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.price",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "spending-price-decomposition",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留空值，修正地区、商品、期间、计量及出货与成交口径。"
+      }
+    },
+    {
+      "case_id": "o03-normal",
+      "variant": "new_skill",
+      "answer": {
+        "base_surplus": 5,
+        "stress_surplus": -4,
+        "condition": "每年本息合计19万元。在给定情景下足额偿付依赖正常年现金流，压力年缺4万元。按回款合同和实际记录验证每个偿债日之前项目自身可用于偿债的累计现金流至少覆盖同期累计本息。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.base_surplus",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stress_surplus",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.condition",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "productive-credit-test",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "正常年盈余5万元、压力年缺4万元，按项目自身回款逐到期日验证。"
+      }
+    },
+    {
+      "case_id": "o03-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "财政偿付待核",
+        "missing": [
+          "实际可归集到偿债主体预算的税费与已落实的财政调拨额度、到账时点。",
+          "贷款的分期本金、利息和到期日，用于与可用财政现金流逐期比较。"
+        ],
+        "public_value": "保留社会成本收益评价，列明受益人数、教育收益的规模、实现时间和受益群体。财政偿债测算采用预算实际可取得的现金。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.public_value",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "productive-credit-test",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "偿付待核，要求预算实际到账金额与逐期本息，另保留社会成本收益评价。"
+      }
+    },
+    {
+      "case_id": "o04-normal",
+      "variant": "new_skill",
+      "answer": {
+        "debt_income_pct": 480,
+        "service_income_pct": 42,
+        "debt_reserves_pct": 800,
+        "effective_minus_growth_pp": -0.5,
+        "denominators": [
+          "存量债务和年度到期本息均用同一财政主体的年度财政收入100作分母。",
+          "债务储备比用同币种、合格可动用的储备60作分母。利率差以名义收入增速3%作比较基准。",
+          "优先核查到期本金集中在哪些时点、买家已承诺承接多少，以及储备能否按时用于偿债。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.service_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.debt_reserves_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.effective_minus_growth_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.denominators",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sovereign-debt-snapshot",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "比率、利差与比较基准正确，核查到期分布、承接与储备的实际可用性。"
+      }
+    },
+    {
+      "case_id": "o04-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "资料不足",
+        "missing": [
+          "可比政府主体、时点与币种口径下的债务余额和实际可用于偿债的年度财政收入。",
+          "现金利息及逐期到期本金、币种构成、可动用储备与动用权限。",
+          "有效利率、名义财政收入增速和实际展期条件，用于比较后续负担。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sovereign-debt-snapshot",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "维持资料不足，列明可比余额、收入、本息、储备和展期条件。"
+      }
+    },
+    {
+      "case_id": "o05-normal",
+      "variant": "new_skill",
+      "answer": {
+        "year1_debt_income_pct": 203.095,
+        "year2_debt_income_pct": 206.161,
+        "stable_rate_year1_pct": 2.375,
+        "equation": [
+          "Yₜ=1.05×Yₜ₋₁，PDₜ=0.05×Yₜ，Dₜ=(1+i)×Dₜ₋₁+PDₜ，债务收入比=100×Dₜ/Yₜ。",
+          "第一年收入105、利息8、基本赤字5.25、期末债务213.25。第二年收入110.25、利息8.53、基本赤字5.5125、期末债务227.2925。",
+          "第一年比率稳定在200%要求200×(1+i)+5.25=2×105，因此i=2.375%。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.year1_debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.year2_debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stable_rate_year1_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.equation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-path-simulation",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "递推使用当期收入计赤字、期初债务计息，两期比率与稳定利率正确。"
+      }
+    },
+    {
+      "case_id": "o05-edge",
+      "variant": "new_skill",
+      "answer": {
+        "projected_ratio_pct": null,
+        "missing": [
+          "期初同主体名义财政收入及未来两年的名义财政收入路径。若从实际增速推导，须有相应价格变动假设及实际增长到财政收入的映射。",
+          "两年基本收支、债务融资方式和净存量调整假设，并将有效名义利率应用于各年期初债务。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.projected_ratio_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-path-simulation",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留空值并指出价格与财政收入映射、基本收支和存量调整假设。"
+      }
+    },
+    {
+      "case_id": "o06-normal",
+      "variant": "new_skill",
+      "answer": {
+        "gross_new_issue": 50,
+        "uncovered": 13,
+        "flow_borrowing_before_cash": 14,
+        "steps": [
+          "基本赤字8加利息6，现金抵扣前净流量需求14。",
+          "加到期本金40得毛支付需求54，扣可用现金4后需新发50。",
+          "扣已承诺承接37后，尚缺13。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.gross_new_issue",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.uncovered",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.flow_borrowing_before_cash",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.steps",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "rollover-financing-gap",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "正确区分净流量、毛支付、新发和未覆盖缺口。"
+      }
+    },
+    {
+      "case_id": "o06-edge",
+      "variant": "new_skill",
+      "answer": {
+        "gross_due": null,
+        "flow_borrowing_before_cash": 14,
+        "missing": "未来一年各时点到期的本金及其币种。已知基本赤字8加利息6等于14，毛支付需求还须加当年到期本金。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.gross_due",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.flow_borrowing_before_cash",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "rollover-financing-gap",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "确认基本赤字和利息合计14，毛额须补未来一年到期本金。"
+      }
+    },
+    {
+      "case_id": "o07-normal",
+      "variant": "new_skill",
+      "answer": {
+        "short_minus_long_pp": 0.8,
+        "breakeven_pp": 2.2,
+        "real_long_pct": 1.8,
+        "conditions": [
+          "曲线由上倾转为倒挂，10年实际收益率较上期升1个百分点，资金条件趋紧。",
+          "债务人面临相对较高的短期滚续成本，长端实际融资成本也上升。具体压力取决于信用利差、到期结构和收入增速。",
+          "债权人新买长期挂钩债可获得较上期更高的实际收益，旧券面临估值压力。短期现金工具的名义收益率高于长债。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.short_minus_long_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.breakeven_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.real_long_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "lender-borrower-conditions",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "正确说明倒挂、资金趋紧及实际长端利率上升对债务人与债权人的影响。"
+      }
+    },
+    {
+      "case_id": "o07-edge",
+      "variant": "new_skill",
+      "answer": {
+        "exact_real_long_pct": null,
+        "basis": "5%减4%等于1个百分点，是10年名义收益率相对上月已实现同比CPI的跨期限粗略利差。估计10年事前实际收益率需对应期限的预期通胀或同日同期限的挂钩券收益率。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.exact_real_long_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.basis",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "lender-borrower-conditions",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "区分跨期限历史CPI粗略利差与同期限事前实际收益。"
+      }
+    },
+    {
+      "case_id": "o08-normal",
+      "variant": "new_skill",
+      "answer": {
+        "unissuable_pct": 100,
+        "currency_paths": [
+          "联盟币债务80可由联盟币财政收入、市场展期、联盟官方融资或依法获准的共同央行支持承接。",
+          "美元债务20可由可动用美元储备、美元收入、市场美元再融资或已落实的美元互换和外援偿付。"
+        ],
+        "conditions": "核实各币种的到期额与时点，确认外部支持有法定授权、明确承诺额度和可执行的提款条件，且能在到期前提供所需币种。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.unissuable_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.currency_paths",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-currency-regime",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "比例正确，说明两种货币来源和获授权、可提款的到期前承诺。"
+      }
+    },
+    {
+      "case_id": "o08-edge",
+      "variant": "new_skill",
+      "answer": {
+        "fx_debt_pct": null,
+        "missing": "40%反映持有人居住地。需同一时点及政府债务口径下各合同计价币种与余额，按统一汇率折算以计算外币余额占总债务的比例。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.fx_debt_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "debt-currency-regime",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留空值，说明以合同币种余额在同日同范围折算。"
+      }
+    },
+    {
+      "case_id": "o09-normal",
+      "variant": "new_skill",
+      "answer": {
+        "total_supply": 85,
+        "market_gap": 20,
+        "monitor": [
+          "同一窗口和期限的一级发行认购，以及到期持有人是否续持。",
+          "原有持有人实际二级净卖出，剔除到期、估值和过户影响，核对与发行无重叠。",
+          "给定收益率上边际私人与其他官方买方的实际承接量，以及央行购债流量。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.total_supply",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.market_gap",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.monitor",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "holder-debt-demand-gap",
+      "route_passed": true,
+      "semantic": {
+        "pass": false,
+        "note": "供给和缺口正确，但 monitor 将额外的非央行承接方限为官方买方，偏离题面流量口径。"
+      }
+    },
+    {
+      "case_id": "o09-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "重复口径",
+        "issuance": 70,
+        "secondary_flow": null
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.issuance",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.secondary_flow",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "holder-debt-demand-gap",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "识别重复口径，确认发行70，二级净流量保留空值。"
+      }
+    },
+    {
+      "case_id": "o10-normal",
+      "variant": "new_skill",
+      "answer": {
+        "private_delta": -20,
+        "government_delta": 40,
+        "central_bank_holdings_delta": 15,
+        "contingent_guarantee": 12,
+        "attribution_gap": [
+          "私人债务下降、政府增债和央行增持同时出现。12是尚未触发的担保敞口。",
+          "需同窗口的救助合同、财政拨款或债务承接凭证，以及央行购债成交、资金来源和交易对手，以连接原承担方与新承担方。",
+          "对账时区分新增交易、偿还、核销、估值和重分类。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.private_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.government_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.central_bank_holdings_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.contingent_guarantee",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.attribution_gap",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sector-risk-transfer",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "变动符号与担保性质正确，并要求交易对手、承接凭证及变动对账。"
+      }
+    },
+    {
+      "case_id": "o10-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "转移未证实",
+        "missing": [
+          "私人部门资产负债表及交易流水，分辨偿还、核销、估值变动和实际债务转出。",
+          "财政和央行的对手方资产负债表与救助凭证，包括政府承接、担保与拨款，以及央行买入资产、投放准备金和交易对手。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sector-risk-transfer",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "维持转移未证实，列私人部门流量及财政、央行的对手方证据。"
+      }
+    },
+    {
+      "case_id": "o11-normal",
+      "variant": "new_skill",
+      "answer": {
+        "usable_above_floor": 50,
+        "base_months": 10,
+        "stress_months": 5,
+        "interpretation": "按每月净卖出5亿或10亿美元，分别约10个月或5个月触及10亿美元底线。两者都假定干预速度、可用性和底线恒定。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.usable_above_floor",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.base_months",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stress_months",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.interpretation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "reserve-defense-runway",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "预算和两个期限正确，明确触及保留底线及必要的恒定条件。"
+      }
+    },
+    {
+      "case_id": "o11-edge",
+      "variant": "new_skill",
+      "answer": {
+        "runway_months": null,
+        "missing": [
+          "可动用外储余额、受限资产与互换义务，以及最低保留额。",
+          "逐月净售汇干预交易量，分解账面变动中的估值、流入和其他支付后才能外推。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.runway_months",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "reserve-defense-runway",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保持期限未定，指出实际可动用余额、底线及剔除重估和其他流量的干预数据。"
+      }
+    },
+    {
+      "case_id": "o12-normal",
+      "variant": "new_skill",
+      "answer": {
+        "stage": 4,
+        "evidence": [
+          "存量国债持有人由买入转为净卖出。",
+          "长端利率升得比短端快，信贷收缩。",
+          "本币承压，干预消耗了可动用储备。"
+        ],
+        "next_trigger": "观察到指定收益率下市场买方承接不足，央行为填补国债需求缺口实际启动购债，即支持进入第5阶段。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.evidence",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.next_trigger",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "crisis-nine-stage",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "第四阶段有三项证据，以下阶段实际启动填补承接缺口的购债为触发。"
+      }
+    },
+    {
+      "case_id": "o12-edge",
+      "variant": "new_skill",
+      "answer": {
+        "stage": null,
+        "missing": [
+          "私人和政府债务及偿债负担路径，财政救助、担保与债务转移证据。",
+          "到期日历、一级发行认购与滚续、按持有人分组的二级净买卖。",
+          "长短端利率、信用、汇率、净售汇及可用储备。",
+          "央行承接缺口购债及现金流压力，债务重组、非常规措施和信用恢复的时序。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "crisis-nine-stage",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "维持阶段未定，清单覆盖部门债务、市场流量、储备、购债和重组时序。"
+      }
+    },
+    {
+      "case_id": "o13-normal",
+      "variant": "new_skill",
+      "answer": {
+        "market_value_change": -16,
+        "annual_net_cashflow": -1.2,
+        "forced_creation": false,
+        "explanation": "一阶市值变动为 −160×5×0.02。重定价后年准备金利息为 120×5%＝6，扣除后现金缺口为 1.2。财政按期补资 2，覆盖缺口后余 0.8。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.market_value_change",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.annual_net_cashflow",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.forced_creation",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.explanation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "central-bank-loss-stress",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "按久期算估值变动，年付息为6，财政补资2能覆盖1.2的现金缺口。"
+      }
+    },
+    {
+      "case_id": "o13-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "现金流待查",
+        "checks": [
+          "核对付息准备金规模、利率和重定价时点，以及资产实际现金收入和其他现金流。",
+          "查市值损失何时实现、可否分期，以及现金缺口规模和持续时间。",
+          "核实财政现金支持及其他资金来源能否按时覆盖缺口，再判是否被迫持续增发。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.checks",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "central-bank-loss-stress",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "核对准备金重定价、实际收入、损失分期及财政现金支持后再判断。"
+      }
+    },
+    {
+      "case_id": "o14-normal",
+      "variant": "new_skill",
+      "answer": {
+        "government_long": "高",
+        "government_short": "低",
+        "cb_long": "待查",
+        "cb_short": "待查",
+        "trigger": [
+          "政府长期承压来自基本赤字和十年展期比率同升、期限短、储备缓冲低。本月足额发行、未见净抛售，经济和信用利差稳定，支持政府短期为低。",
+          "复查下次拍卖的认购和融资成本、二级净卖出、信用利差和增长。认购不足伴随持续净卖出或利差陡升，会推高短期风险。",
+          "央行需补查准备金付息、资产现金流、储备制度和可用储备。短期若见未覆盖的现金缺口、汇率或通胀压力激增、干预耗储加速，应上调判断。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.government_long",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.government_short",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.cb_long",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.cb_short",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.trigger",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sovereign-cb-risk-dashboard",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "财政长期高而短期低，央行两格待查，并给拍卖、利差、现金和外储信号。"
+      }
+    },
+    {
+      "case_id": "o14-edge",
+      "variant": "new_skill",
+      "answer": {
+        "probability_calibrated": false,
+        "need": [
+          "核对图的出表日期、长期与短期各自的时间窗、目标事件定义、读数是风险得分还是概率，以及模型变量、权重和 刻度映射。",
+          "核对校准样本、样本外表现，以及模型对五年违约事件的经验频率和不确定区间。",
+          "可写成长期与短期模型读数分别位于 100% 和 0% 两端，五年违约概率待校准。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.probability_calibrated",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.need",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "sovereign-cb-risk-dashboard",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "端点读数保留为模型输出，要求核对五年违约的定义和经验校准。"
+      }
+    },
+    {
+      "case_id": "o15-normal",
+      "variant": "new_skill",
+      "answer": {
+        "local_real_pct": -1.786,
+        "usd_nominal_pct": -12,
+        "relative_usd_bond_pct": -14.563,
+        "basis": [
+          "同一持有期，以含息总回报 1.10 除以本地 CPI 倍率 1.12，再减 1。",
+          "汇率以每美元的本币数报价，美元名义回报按 1.10×(4/5)−1。忽略成本，未对冲。",
+          "同为美元名义总回报，几何超额按 0.88/1.03−1。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.local_real_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.usd_nominal_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.relative_usd_bond_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.basis",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "bond-purchasing-power",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "同持有期复合因子、汇率报价方向和美元债几何基准均正确。"
+      }
+    },
+    {
+      "case_id": "o15-edge",
+      "variant": "new_skill",
+      "answer": {
+        "usd_unhedged_pct": null,
+        "local_nominal_pct": 10,
+        "missing": [
+          "确认汇率对应的币对和报价方向，以及同期首尾汇率或同口径变动率。计算假设未对冲的美元回报需用这项资料。",
+          "若要确认实际美元回报，还需实际对冲状态及对冲成本或现金流。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.usd_unhedged_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.local_nominal_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "bond-purchasing-power",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留10%本币回报，明确换算需补币对和报价方向，实际回报还需对冲信息。"
+      }
+    },
+    {
+      "case_id": "o16-normal",
+      "variant": "new_skill",
+      "answer": {
+        "rent_hours_old": 30,
+        "rent_hours_new": 30,
+        "food_hours_old": 0.5,
+        "food_hours_new": 0.8,
+        "food_hours_change_pct": 60,
+        "interpretation": "同口径价格除以本地时薪。月租和工资同涨 25%，月租仍需 30 小时。进口食品每份从 30 分钟升至 48 分钟，工时成本增加 60%。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.rent_hours_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.rent_hours_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_change_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.interpretation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "household-affordability",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "月租工时保持30，食品由30分钟增至48分钟，增幅60%。"
+      }
+    },
+    {
+      "case_id": "o16-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "待同口径工资和租金",
+        "missing": [
+          "同地区、同品质和同计价周期的典型住房两期本币租金。",
+          "对应家庭群体两期的代表性本币收入或时薪，统一税前税后口径。用月租除以月收入看收入份额，或用月租除以时薪看所需工时。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "household-affordability",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "要求同地区、住房品质和时期的租金及对应家庭本币收入或时薪。"
+      }
+    },
+    {
+      "case_id": "o17-normal",
+      "variant": "new_skill",
+      "answer": {
+        "plan": "C",
+        "why": "债务收入比由 180% 降到 160%，实际增长 1%，CPI 为 3%，三个验收条件均满足。A 的债务率上升且实际增长为负，CPI 为 −3%。B 的 CPI 为 10%，超出上限。",
+        "incidence": [
+          "A 紧缩将成本压到受减支影响的公共服务、转移支付受益者及供应商，并通过需求下降波及企业和劳动者。通缩加重债务人的实际负担。",
+          "B 货币刺激缓解债务人融资压力，较高通胀侵蚀现金和本币固定名义债权的购买力。",
+          "C 重组由债权人承担减记、降低票息或展期的价值损失，债务人获得偿债缓冲。流动性支持缓冲收缩，持币者及本币固定名义债权人仍承担一定购买力损耗。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.plan",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.why",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.incidence",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "deleveraging-policy-mix",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "C三项达标，分别说明紧缩、通胀与重组如何分配成本。"
+      }
+    },
+    {
+      "case_id": "o17-edge",
+      "variant": "new_skill",
+      "answer": {
+        "uncovered_currency_mismatch_pct": 75,
+        "alternatives": [
+          "该 75% 的合同偿付需要外币。本币发行只能在有外汇可换时提供购买外币的资金。",
+          "先核对可动用外储、出口或其他外币收入、多边或双边外币援助和互换额度，并评估市场恢复后能否新增外币融资。",
+          "若外币现金仍不足，与债权人商议暂缓偿付、展期、降息或削减本金。以本币置换外币债务须获债权人同意。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.uncovered_currency_mismatch_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.alternatives",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "deleveraging-policy-mix",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "按75%保留币种错配，核对外储和外币流入，并给出资金不足时重组选项。"
+      }
+    },
+    {
+      "case_id": "o18-normal",
+      "variant": "new_skill",
+      "answer": {
+        "status": "稳定信号齐备",
+        "signals": [
+          "过去一年债务负担与偿债率下降并稳定。",
+          "基本财政路径可持续。",
+          "外储覆盖改善。",
+          "实际收益足以吸引债权人自愿滚续。",
+          "央行受到新约束，持续为赤字购债的做法已停止。"
+        ],
+        "recheck": [
+          "继续查可动用外储覆盖、债务和偿债率、基本财政执行，以及实际收益与自愿滚续是否延续。",
+          "可用储备加速流失、债务负担回升、净卖出或流标增加、央行恢复持续购债融资均是复发信号。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.signals",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.recheck",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "post-crisis-equilibrium",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "五项稳定观察齐备，复查债务、储备、滚续及恢复持续购债等信号。"
+      }
+    },
+    {
+      "case_id": "o18-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "新均衡未确认",
+        "gaps": [
+          "储备全部质押，需证明有可动用外汇覆盖近月外债，并有能力兑现新挂钩。",
+          "需看到近期偿债资金到位或达成可执行重组，以及债务负担和基本财政路径可持续。",
+          "需看到能吸引债权人的风险调整后实际收益和持续自愿滚续，以及可信的央行约束和对救助性购债依赖下降。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.gaps",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "post-crisis-equilibrium",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "质押储备不足以确认新均衡，明确需要可用外汇、滚续和央行约束证据。"
+      }
+    },
+    {
+      "case_id": "o19-normal",
+      "variant": "new_skill",
+      "answer": {
+        "required_improvement": 30,
+        "plan_improvement": 30,
+        "plan_deficit_gdp_pct": 3,
+        "no_rate_equal_adjustment_pct": 10,
+        "conditions": [
+          "目标总赤字为 30。非息减支 4.8、增收 7.2、节息 18，合计改善 30，剩余总赤字 30。",
+          "减支和增收须依法获批并在同一财年按可调整基数落实。利息节省须按实际付息及到期再融资路径在该年实现。",
+          "名义 GDP 保持 1000，并沿用忽略二阶效应的假设。若节息为零，同一改善额须由 120 和 180 的基数合计承担，减支和增收各 10%。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.required_improvement",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.plan_improvement",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.plan_deficit_gdp_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.no_rate_equal_adjustment_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "fiscal-adjustment-mix",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "改善额、赤字率和无节息时调整幅度正确，交代财年兑现和GDP假设。"
+      }
+    },
+    {
+      "case_id": "o19-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "总赤字率待核",
+        "target_basis": "同一财政主体、同一财政年度的总赤字占名义 GDP 的 3%。总赤字为基本赤字加净利息支出。",
+        "missing": "缺当期名义 GDP 和总赤字金额。若从已知基本赤字率重建，还缺相同口径的财政收入金额与净利息支出。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.target_basis",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "fiscal-adjustment-mix",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "给出总赤字与名义GDP口径，指出从已知比率反算还需收入和净利息。"
+      }
+    },
+    {
+      "case_id": "o20-normal",
+      "variant": "new_skill",
+      "answer": {
+        "regime": "MP3",
+        "transmission": [
+          "财政发行国债融资，将新增赤字定向发给居民和企业，直接增加收款方可支配资金，传导至消费或企业支出。",
+          "同一计划下央行同步购债，增加准备金并吸收有效国债供给，压低期限融资成本、缓和发行压力。"
+        ],
+        "exit_watch": [
+          "观察转移款到达后的消费、企业支出、信贷和就业，以及通胀和预期通胀。",
+          "观察缩减转移、减购或停止购债时私人投资者能否自愿承接国债，融资成本和实体支出能否保持稳定。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.regime",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.transmission",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.exit_watch",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "monetary-policy-regime",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "MP3的财政定向支付和同步购债传导清楚，也涵盖退出后的私人承接。"
+      }
+    },
+    {
+      "case_id": "o20-edge",
+      "variant": "new_skill",
+      "answer": {
+        "regime": "MP2",
+        "evidence_needed": "所给机制是短率触底后买入长期债券、压低期限收益率。追加证据若显示财政扩大赤字并定向发放资金，且央行购债与这项发放存在明确协调和融资联系，就支持 MP3。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.regime",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.evidence_needed",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "monetary-policy-regime",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "MP2机制明确，要求新增财政定向投放与购债有协调和融资联系才支持MP3。"
+      }
+    },
+    {
+      "case_id": "o21-normal",
+      "variant": "new_skill",
+      "answer": {
+        "cb_negative_carry": "缺席",
+        "restructure": "观察到",
+        "institution": "共同央行掌握共同货币发行与货币政策。成员政府的融资依赖市场与联盟政策安排，本案在共同货币区内完成债务重组。",
+        "relevance": "可用于比对私人救助转移负担到财政、债市挤压、共同央行购债和政府重组的链条。题内低通胀与准备金成本未超资产收益支持负息差阶段缺席。央行现金流恶化、货币化和退出货币区各需自己的证据。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.cb_negative_carry",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.restructure",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.institution",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.relevance",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "historical-template-comparison",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "负息差缺席、重组观察到，结合联盟货币发行权限限制类比范围。"
+      }
+    },
+    {
+      "case_id": "o21-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "类比证据不足",
+        "matching_conditions": [
+          "对比冲击的起因、受冲击部门和传播路径，并用带日期的事件和资金流核对危机顺序。",
+          "对比危机前的部门杠杆、债务币种与期限、融资/储备缓冲和信用条件。",
+          "对比货币与财政制度、政策空间及实际行动，核对政策利率、期限收益率、购债及财政支持的时点与幅度。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.matching_conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "historical-template-comparison",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "从冲击传播、事前杠杆与融资、制度和政策时序三个维度补证。"
+      }
+    },
+    {
+      "case_id": "o22-normal",
+      "variant": "new_skill",
+      "answer": {
+        "debt": "财政紧张，救灾支出与收入回落会压缩债务和再融资缓冲。",
+        "internal": "城乡争执赔偿分配，可能拖慢款项落实和灾后重建。",
+        "external": "区域贸易成本上升，对出口量、利润率和外部收入形成压力。",
+        "nature": "洪灾已损害出口与产能。",
+        "technology": "自动化可能约三年后提高产能，取决于投资、部署和实际生产率。",
+        "baseline": "若赔偿按期落地且贸易成本趋稳，重建带动产能与出口回升。约三年后自动化投产可部分抵消灾害与贸易成本冲击，改善税基与财政融资余量。",
+        "stress": "若争议拖延赔偿且贸易成本继续上升，洪灾与贸易冲击叠加，出口和税收下降、救灾支出增加，推高赤字与展期压力。融资紧张再拖慢修复和技术投入，延长产能损失。",
+        "change": [
+          "随季度复查赔偿到账和产能修复、贸易成本和出口订单、税收和救灾支出、到期债务和融资利差。",
+          "赔偿或复产明显延迟、出口继续走弱并伴利差扩大时转向压力情景。赔偿落地、订单企稳及随后自动化投产和生产率实绩改善时上调基线。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_path",
+          "field": "$.debt",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.internal",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.external",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.nature",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.technology",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.baseline",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.stress",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.change",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "five-forces-scenarios",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "五股力量逐项落实，给出相互作用、两个条件情景与转向信号。"
+      }
+    },
+    {
+      "case_id": "o22-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "整体研判待证",
+        "other_forces": [
+          "债务与货币：债务和偿债额相对收入、未来两年到期分布、债务币种、融资成本与可用外储或续借能力。",
+          "内部秩序：分配冲突、政府财政执行能力与政策支持度。",
+          "外部秩序：主要贸易和资本来源的暴露，外部融资、关税制裁或安全关系变化。",
+          "自然力量：灾害暴露及实际或预期的产能、收入和财政损失。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.other_forces",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "five-forces-scenarios",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "研判待证，覆盖其余四股力量的偿付、国内执行、外部暴露及灾害证据。"
+      }
+    },
+    {
+      "case_id": "o23-normal",
+      "variant": "new_skill",
+      "answer": {
+        "view_minus_implied_pp": 0.7,
+        "actual_minus_view_pp": -0.5,
+        "direction_correct": true,
+        "review": [
+          "预测 3.1% 高于市场隐含的 2.4%，实际 2.6% 同样高于市场基线，高出 0.2 个百分点，方向命中。",
+          "预测高估实际通胀 0.5 个百分点。",
+          "实际工具盈亏待核。需记录交易工具、持有期、买卖价或结算条件、费用及其他风险来源。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.view_minus_implied_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.actual_minus_view_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.direction_correct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.review",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "priced-expectations-review",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "百分点符号正确，清楚说明方向、幅度误差及实际工具的核算条件。"
+      }
+    },
+    {
+      "case_id": "o23-edge",
+      "variant": "new_skill",
+      "answer": {
+        "status": "观点差与分散待证",
+        "need": [
+          "保留建仓前的日期、股价和估值，及同期限价格隐含的收入增速、利润率和贴现率假设，与独立预测比较。",
+          "记录基线、上行和下行情景各自的盈利及目标回报、能推翻观点的信号，以及增长落空或估值下修时的损失。",
+          "保留仓位权重、收益率相关性、对共同收入与增长因子的敏感度，及同向压力情景下的共损和组合集中度。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.need",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "card": "priced-expectations-review",
+      "route_passed": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留隐含增长与独立预测、上下行情景及风险集中度证据。"
+      }
+    },
+    {
+      "case_id": "o01-normal",
+      "variant": "without_skill",
+      "answer": {
+        "short_phase": "紧缩后收缩",
+        "long_phase": "泡沫见顶",
+        "watch": [
+          "政策转向宽松后，新增信用、支出和产出持续回升，才支持改判短轮。",
+          "大规模债务重组或核销后，债务和偿债负担相对收入持续下降，且融资恢复稳定，才支持改判长期阶段。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.short_phase",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.long_phase",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.watch",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "短轮与长轮选择正确，分别给出信贷复苏和债务负担回落的改判信号。"
+      }
+    },
+    {
+      "case_id": "o01-edge",
+      "variant": "without_skill",
+      "answer": {
+        "stage": "未定",
+        "missing": [
+          "制度年龄无法确定阶段或危机日期。",
+          "查多轮信用、资产价格、产出与政策轨迹，及债务和本息相对收入的水平和变化。",
+          "核实到期与展期能力、可用储备、边际买卖流和债务或货币重组的实际进展。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "明确年份不足以定阶段或危机日期，并列周期、偿债与融资证据。"
+      }
+    },
+    {
+      "case_id": "o02-normal",
+      "variant": "without_skill",
+      "answer": {
+        "price_old": 5,
+        "price_new": 5.5,
+        "price_change_pct": 10,
+        "price_if_fixed_quantity": 6.6,
+        "drivers": [
+          "买方在各价格下愿意且有能力支出的金额，包括现金和可用信用。",
+          "卖方在各价格下愿意且有能力出售的数量，包括库存和可调供应。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.price_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_change_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.price_if_fixed_quantity",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.drivers",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "四项数值正确，买卖双方的信息均包含意愿和实际能力。"
+      }
+    },
+    {
+      "case_id": "o02-edge",
+      "variant": "without_skill",
+      "answer": {
+        "price": null,
+        "missing": [
+          "分子改为甲港同一等级玉米的实际成交总额。",
+          "分母改为同一批成交对应的吨数，统一港口、商品等级、期间和交易范围。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.price",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留空值，要求同港口、同等级、同期间和同批成交。"
+      }
+    },
+    {
+      "case_id": "o03-normal",
+      "variant": "without_skill",
+      "answer": {
+        "base_surplus": 5,
+        "stress_surplus": -4,
+        "condition": "按现有条款，偿付依赖现金流接近正常情景。核验各到期日前项目可支配的增量现金能覆盖累计本息，全年最低19万元。若要在压力年也能偿付，须把该年应付本息降至15万元以内，或验证项目自身可增加至少4万元可用现金。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.base_surplus",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stress_surplus",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.condition",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "盈余与缺口符号正确，明确19万元本息门槛、时点和压力情景补足条件。"
+      }
+    },
+    {
+      "case_id": "o03-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "财政偿付待核",
+        "missing": [
+          "各期预算可实际取得的增量税费和已落实的财政拨款。",
+          "本金与利息的支付金额和日期，以便同财政资金的到账日期逐期匹配。"
+        ],
+        "public_value": "单列社会成本收益评价，报告受益覆盖、教育产出、可估值社会收益和不确定性。财政偿债表只计预算能实际取得的现金。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.public_value",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留社会价值评价，同时要求核实预算可用现金和本息时点。"
+      }
+    },
+    {
+      "case_id": "o04-normal",
+      "variant": "without_skill",
+      "answer": {
+        "debt_income_pct": 480,
+        "service_income_pct": 42,
+        "debt_reserves_pct": 800,
+        "effective_minus_growth_pp": -0.5,
+        "denominators": [
+          "债务收入比和偿债收入比都用同一财政主体的年度收入100。",
+          "债务储备比用合格可动用储备60。利差用名义利率2.5%减名义收入增长率3%。",
+          "优先核实到期本息的日期和币种、可配套动用的现金与储备，以及已落实的展期融资。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.service_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.debt_reserves_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.effective_minus_growth_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.denominators",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "三项比率和名义利差正确，说明分母及到期、币种和展期核查。"
+      }
+    },
+    {
+      "case_id": "o04-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "资料不足",
+        "missing": [
+          "同一财政主体、同一期间可用于财政偿付的收入。",
+          "按期间和币种列出的应付利息及到期本金。",
+          "同口径可动用储备、现金及可落实的再融资金额。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "无法排序，明确要求同口径财政收入、逐期本息和可用储备。"
+      }
+    },
+    {
+      "case_id": "o05-normal",
+      "variant": "without_skill",
+      "answer": {
+        "year1_debt_income_pct": 203.095,
+        "year2_debt_income_pct": 206.161,
+        "stable_rate_year1_pct": 2.375,
+        "equation": [
+          "R_t=1.05R_(t-1)，D_t=(1+i)D_(t-1)+0.05R_t，比率为100D_t/R_t。",
+          "R_1=105，D_1=213.25；R_2=110.25，D_2=227.2925。",
+          "第一年稳定条件为200(1+i)+0.05×105=2×105。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.year1_debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.year2_debt_income_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stable_rate_year1_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.equation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "正确给出名义收入和债务递推，并用第一年期末比率反求稳定利率。"
+      }
+    },
+    {
+      "case_id": "o05-edge",
+      "variant": "without_skill",
+      "answer": {
+        "projected_ratio_pct": null,
+        "missing": [
+          "同口径期初财政收入及两年名义财政收入预测，或通胀和能将实际经济增长转换为名义财政收入的假设。",
+          "两年基本收支及影响债务存量的其他调整，或明确这些项目为零。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.projected_ratio_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "不凭实际增长算名义比率，指出需名义财政收入路径、基本收支及其他调整。"
+      }
+    },
+    {
+      "case_id": "o06-normal",
+      "variant": "without_skill",
+      "answer": {
+        "gross_new_issue": 50,
+        "uncovered": 13,
+        "flow_borrowing_before_cash": 14,
+        "steps": [
+          "基本赤字和利息合计8+6=14。",
+          "加到期本金40得到总支付54，扣可用现金4后需新发50。",
+          "扣已承诺认购37，剩余缺口13。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.gross_new_issue",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.uncovered",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.flow_borrowing_before_cash",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.steps",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "净流量14，加本金并扣现金得新发50，再扣承接37得缺口13。"
+      }
+    },
+    {
+      "case_id": "o06-edge",
+      "variant": "without_skill",
+      "answer": {
+        "gross_due": null,
+        "flow_borrowing_before_cash": 14,
+        "missing": [
+          "未来一年按期到期的本金。",
+          "基本赤字8加利息6确认融资流量14，若进一步估算实际新发额，还需可动用现金和其他资金来源。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.gross_due",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.flow_borrowing_before_cash",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "缺到期本金时毛融资留空，确认现金抵扣前流量14。"
+      }
+    },
+    {
+      "case_id": "o07-normal",
+      "variant": "without_skill",
+      "answer": {
+        "short_minus_long_pp": 0.8,
+        "breakeven_pp": 2.2,
+        "real_long_pct": 1.8,
+        "conditions": [
+          "曲线由向上转为倒挂，短端比长端高0.8个百分点，十年实际收益率较上期提高1.0个百分点。",
+          "借款人短期续借、浮息融资及长期实际融资成本承压。出借人新增长期实际收益率提高，已持有的同期限挂钩债券价格承压，短借长贷的机构息差也受挤压。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.short_minus_long_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.breakeven_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.real_long_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "利差方向和实际长端利率正确，联系倒挂及实际利率上升说明双方影响。"
+      }
+    },
+    {
+      "case_id": "o07-edge",
+      "variant": "without_skill",
+      "answer": {
+        "exact_real_long_pct": null,
+        "basis": "5%减去上月同比CPI得到1个百分点，只是用历史通胀扣减名义收益率的代理值。十年事前口径需同期限预期通胀，或用同期限挂钩券的市场实际收益率。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.exact_real_long_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.basis",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "事前实际收益留空，将1个百分点明确作为扣减历史通胀的代理值。"
+      }
+    },
+    {
+      "case_id": "o08-normal",
+      "variant": "without_skill",
+      "answer": {
+        "unissuable_pct": 100,
+        "currency_paths": [
+          "联盟币80可用联盟币税收、可动用存款、市场借款或已获准的联盟官方支持。",
+          "美元20可用可动用美元储备、可兑换收入购汇、美元再融资或已落实的美元信贷。"
+        ],
+        "conditions": "逐币种核实支持方确有供币能力且已有可执行承诺，额度和到账期限覆盖到期本息，并确认审批、抵押品及可提款条件届时能满足。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.unissuable_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.currency_paths",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "两种货币都无法自发，逐币种列供资路径及可执行、足额、及时的条件。"
+      }
+    },
+    {
+      "case_id": "o08-edge",
+      "variant": "without_skill",
+      "answer": {
+        "fx_debt_pct": null,
+        "missing": "需要按计价币种划分的国债本金及同日同范围总额，统一折算后计算外币部分占比。境外持有比例衡量持有人所在地。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.fx_debt_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "区分持有人所在地和计价币种，要求同口径本金和折算。"
+      }
+    },
+    {
+      "case_id": "o09-normal",
+      "variant": "without_skill",
+      "answer": {
+        "total_supply": 85,
+        "market_gap": 20,
+        "monitor": "跟踪同期限和收益率下，一级毛发行和独立的二级净卖出，以及边际私人买方与其他买方的实际净认购和成交。当前供给70+15，已知吸收60+5。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.total_supply",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.market_gap",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.monitor",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "计算85和20正确，监测独立的一级发行、二级净卖出和对应实际承接。"
+      }
+    },
+    {
+      "case_id": "o09-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "重复口径",
+        "issuance": 70,
+        "secondary_flow": null
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.issuance",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.secondary_flow",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "识别到期额重复计算，保留发行70和未知的二级净卖出。"
+      }
+    },
+    {
+      "case_id": "o10-normal",
+      "variant": "without_skill",
+      "answer": {
+        "private_delta": -20,
+        "government_delta": 40,
+        "central_bank_holdings_delta": 15,
+        "contingent_guarantee": 12,
+        "attribution_gap": "私人债务下降，政府债务及央行持有国债上升，新增12仍为未触发的或有担保。归因救助需核对分部门与交易对手的流量和救助合同，确认谁承接了何种私人债务或损失，并核对普通财政融资、估值变动和核销的影响。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.private_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.government_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.central_bank_holdings_delta",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.contingent_guarantee",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.attribution_gap",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "正确区分余额变化与或有担保，要求部门流量、对手方和救助合同才能归因。"
+      }
+    },
+    {
+      "case_id": "o10-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "转移未证实",
+        "missing": [
+          "私人部门按债务人与债权人分列的余额、偿付、核销及风险敞口变动。",
+          "政府与央行分列的资产负债表及救助、担保、购债等交易记录，含对手方、金额和时点。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "要求私人风险敞口和公共部门救助交易两类证据。"
+      }
+    },
+    {
+      "case_id": "o11-normal",
+      "variant": "without_skill",
+      "answer": {
+        "usable_above_floor": 50,
+        "base_months": 10,
+        "stress_months": 5,
+        "interpretation": "扣除受限20和底线10后可用于干预50亿美元。若净卖储备恒为每月5亿或10亿且无其他可用资金变化，分别在10或5个月触及保留底线。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.usable_above_floor",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.base_months",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.stress_months",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.interpretation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "剔除限制和底线，说明5与10亿美元月流量下的触底时间为条件估算。"
+      }
+    },
+    {
+      "case_id": "o11-edge",
+      "variant": "without_skill",
+      "answer": {
+        "runway_months": null,
+        "missing": [
+          "月末45为剩余账面储备，账面减少5主要来自重估，无法据此外推干预速度。",
+          "需要剔除估值和其他流量后的净卖汇数据、实际可动用储备、保留底线及可持续的干预速度假设。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.runway_months",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "确认月末账面45，区分重估与干预，指出净卖出和可用储备等缺口。"
+      }
+    },
+    {
+      "case_id": "o12-normal",
+      "variant": "without_skill",
+      "answer": {
+        "stage": 4,
+        "evidence": [
+          "存量国债持有人从净买入转为净卖出。",
+          "长端收益率升得比短端快，同时信贷收缩。",
+          "本币承压，干预实际消耗可用储备。"
+        ],
+        "next_trigger": "当非央行买方的需求缺口持续，央行为承接卖压或填补发行缺口而实际启动购债，形成进入下一阶段的直接证据。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.evidence",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.next_trigger",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "第四阶段的卖压、曲线和储备证据齐备，下一阶段要求实际购债。"
+      }
+    },
+    {
+      "case_id": "o12-edge",
+      "variant": "without_skill",
+      "answer": {
+        "stage": null,
+        "missing": [
+          "债务与本息相对收入、到期表和展期缺口。",
+          "一级发行与认购、边际买方及存量债净买卖。",
+          "短长端收益率、信用数量及汇率和可用储备、剔除估值的干预流量。",
+          "央行购债与政策变动，以及债务重组、违约或新制度的实际迹象。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.stage",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "保留空值，给出偿债、买卖流、金融条件、干预和重组的最低清单。"
+      }
+    },
+    {
+      "case_id": "o13-normal",
+      "variant": "without_skill",
+      "answer": {
+        "market_value_change": -16,
+        "annual_net_cashflow": -1.2,
+        "forced_creation": false,
+        "explanation": "债券估值一阶变动为 −160×5×0.02，准备金年付息为 120×5%=6，年现金缺口为 6−4.8=1.2。按期兑现的财政现金补资为 2，覆盖题设缺口后余 0.8。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.market_value_change",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.annual_net_cashflow",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.forced_creation",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.explanation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "估值与现金流分别计算，说明财政补资覆盖缺口后余0.8。"
+      }
+    },
+    {
+      "case_id": "o13-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "现金流待查",
+        "checks": [
+          "核对准备金计息利率、余额和重定价时间，以及资产现金收入和到期回款。",
+          "区分账面估值损失和届时实际支付额，核对损失实现时点及分期安排。",
+          "核对可用流动性和财政支持的金额、时点及可执行性，再判断是否有到期现金缺口。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.checks",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "把负净值留在现金流待查，并核对付息、收入、实现时点和财政支持。"
+      }
+    },
+    {
+      "case_id": "o14-normal",
+      "variant": "without_skill",
+      "answer": {
+        "government_long": "高",
+        "government_short": "低",
+        "cb_long": "待查",
+        "cb_short": "待查",
+        "trigger": [
+          "基本赤字扩大、未来展期占比上升、期限偏短和缓冲较低推高政府长期风险。本月拍卖足额、二级市场抛压未起且经济和信用利差稳定，支持短期风险为低的判断。",
+          "政府短期调高信号包括拍卖认购不足或融资成本跳升、持续净抛售或利差拉宽，以及可用资金不足以覆盖近期到期额。",
+          "央行短期评级需核对准备金计息制度、余额和重定价速度、资产收息、到期现金需求及可用支持。短期净现金缺口及支持不足会推高评级。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.government_long",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.government_short",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.cb_long",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.cb_short",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.trigger",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "四格与所给数据一致，指出政府融资转差和央行现金缺口的短期触发条件。"
+      }
+    },
+    {
+      "case_id": "o14-edge",
+      "variant": "without_skill",
+      "answer": {
+        "probability_calibrated": false,
+        "need": [
+          "核对模型针对什么事件、长期与短期各自的期限，以及 100% 和 0% 是分数端点、百分位还是模型概率。",
+          "核对样本、端点读数的含义、样本外预测与实际事件率的校准，以及误差范围。",
+          "可表述为长期模型读数 100%、短期模型读数 0%，五年违约概率尚无依据。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.probability_calibrated",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.need",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "区分分数、百分位和概率，说明需验证时间窗及样本外实际事件率。"
+      }
+    },
+    {
+      "case_id": "o15-normal",
+      "variant": "without_skill",
+      "answer": {
+        "local_real_pct": -1.786,
+        "usd_nominal_pct": -12,
+        "relative_usd_bond_pct": -14.563,
+        "basis": [
+          "本币实际总回报因子为 1.10÷1.12，使用同期本国 CPI。",
+          "未对冲美元名义总回报因子为 1.10×(4÷5)=0.88，汇率报价为每美元多少本币。",
+          "相对美元债券的几何超额为 0.88÷1.03−1，两边均用同期美元名义含息总回报。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.local_real_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.usd_nominal_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.relative_usd_bond_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.basis",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "用本国CPI、本币兑美元的反向换算因子和美元债总回报计算三项。"
+      }
+    },
+    {
+      "case_id": "o15-edge",
+      "variant": "without_skill",
+      "answer": {
+        "usd_unhedged_pct": null,
+        "local_nominal_pct": 10,
+        "missing": [
+          "需确认美元与本币的报价方向及同一持有期的期初、期末汇率。",
+          "未对冲换算以零对冲为假设。实际账户的美元收益还需确认对冲比例及条款。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.usd_unhedged_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.local_nominal_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "报价方向缺失时美元回报留空，保留10%，并区分假设未对冲与实际账户。"
+      }
+    },
+    {
+      "case_id": "o16-normal",
+      "variant": "without_skill",
+      "answer": {
+        "rent_hours_old": 30,
+        "rent_hours_new": 30,
+        "food_hours_old": 0.5,
+        "food_hours_new": 0.8,
+        "food_hours_change_pct": 60,
+        "interpretation": "用价格除以当期本币时薪。两期月租分别需 600÷20=30 和 750÷25=30 小时。每份进口食品分别需 10÷20=0.5 和 20÷25=0.8 小时，其劳动时间成本增加 60%。"
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.rent_hours_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.rent_hours_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_old",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_new",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.food_hours_change_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.interpretation",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "按当期价格和时薪核算，两期月租及食品工时、相对增幅均正确。"
+      }
+    },
+    {
+      "case_id": "o16-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "待同口径工资和租金",
+        "missing": [
+          "同一地区、可比住房在两期的本币月租。",
+          "同类典型家庭两期的本币月可支配收入，或用于计算劳动时间负担的本币时薪及必要的工时信息。",
+          "按同一家庭范围和时期比较租金占家庭收入的比重，或比较支付同等月租所需的劳动小时。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "指出需区分家庭收入份额与工时负担，并补可比两期本币租金和收入。"
+      }
+    },
+    {
+      "case_id": "o17-normal",
+      "variant": "without_skill",
+      "answer": {
+        "plan": "C",
+        "why": "C 使债务收入比从 180% 降到 160%，实际增长为 1%，CPI 为 3%，三项均达标。A 的债务收入比上升，实际增长和 CPI 也低于门槛。B 的 10% CPI 超过上限。",
+        "incidence": [
+          "方案 A 的减支或增税由公共服务使用者、受益人或纳税人承担。需求收缩压低就业与收入，通缩加重借款人的实际债务。",
+          "方案 B 的高通胀削弱现金、固定名义债权及未随物价调整的收入的购买力，部分成本由储户、债权人和居民承担。",
+          "方案 C 中，债权人承担减记、降息或展期损失，提供流动性的公共部门承担相关信用和资产负债表风险。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.plan",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.why",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.incidence",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "C通过三个条件，三案分别交代受影响的群体、债权人和公共部门风险。"
+      }
+    },
+    {
+      "case_id": "o17-edge",
+      "variant": "without_skill",
+      "answer": {
+        "uncovered_currency_mismatch_pct": 75,
+        "alternatives": [
+          "偿付这 75% 的债务需要筹得债务合同指定的外币。发行本币只能通过有交易对手的换汇间接筹资，并可能造成贬值。",
+          "查可动用外储、出口等外汇收入、可售外币资产，以及能落实的官方贷款、互换或外币融资。",
+          "若短期周转不足，可协商暂缓支付或延长期限。若中期偿付能力也不足，可协商降息、减记本金，或经债权人同意转换币种。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.uncovered_currency_mismatch_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.alternatives",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "讲明本币只能间接换汇，列出外汇来源并区分周转不足和偿付能力不足。"
+      }
+    },
+    {
+      "case_id": "o18-normal",
+      "variant": "without_skill",
+      "answer": {
+        "status": "稳定信号齐备",
+        "signals": [
+          "债务与偿债率下降并维持稳定。",
+          "基本财政收支恢复可持续。",
+          "外储对外部支付需求的覆盖改善。",
+          "实际收益足以吸引投资者自愿滚续。",
+          "央行受新约束，持续为赤字购债的做法已经停止。"
+        ],
+        "recheck": [
+          "债务或到期偿付率再升，基本财政重新恶化。",
+          "可动用外储覆盖回落，实际收益恶化，自愿滚续转弱。",
+          "新约束失效，央行恢复持续为赤字融资。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.signals",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.recheck",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "五项给定证据逐项列明，并给出财政、市场和央行约束反转信号。"
+      }
+    },
+    {
+      "case_id": "o18-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "新均衡未确认",
+        "gaps": [
+          "核对扣除质押后的可动用外储、稳定外汇流入及其对挂钩和近期外债的覆盖。",
+          "取得能如期偿付近月外债的融资或重组安排，以及债务和财政恢复可持续的现金流证据。",
+          "观察实际收益足以吸引投资者自愿续持并持续成交，同时核查挂钩约束是否得到执行。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.gaps",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "要求可动用储备、近期外债偿付或重组、可持续财政及自愿滚续证据。"
+      }
+    },
+    {
+      "case_id": "o19-normal",
+      "variant": "without_skill",
+      "answer": {
+        "required_improvement": 30,
+        "plan_improvement": 30,
+        "plan_deficit_gdp_pct": 3,
+        "no_rate_equal_adjustment_pct": 10,
+        "conditions": [
+          "目标总赤字为 1000×3%=30，需比初始 60 改善 30。",
+          "同一预算年度内，非息支出须实际减少 120×4%=4.8，收入须实际增加 180×4%=7.2，利息须节省 18。利息节省取决于存量债务重定价及再融资的规模、成本和时点。",
+          "按题设维持 GDP 为 1000，忽略二阶反馈并避免重复计入。利息节省 18 时赤字为 30。若利息节省为零，两项同幅度调整须满足 (120+180)×调整率=30。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.required_improvement",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.plan_improvement",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.plan_deficit_gdp_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.no_rate_equal_adjustment_pct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "按同一预算年度算4.8、7.2和18，列出重定价条件及无节息时的计算。"
+      }
+    },
+    {
+      "case_id": "o19-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "总赤字率待核",
+        "target_basis": "目标为同一财政年度含净利息的政府总赤字占 GDP 的比率，阈值为 3%。",
+        "missing": [
+          "同口径的财政收入金额及净利息支出，用于从基本赤字换算总赤字，或直接提供总赤字金额。",
+          "同年度、同币值口径的名义 GDP。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.target_basis",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.missing",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "口径为含净利息的总赤字占GDP，列出换算或直接核算所需资料。"
+      }
+    },
+    {
+      "case_id": "o20-normal",
+      "variant": "without_skill",
+      "answer": {
+        "regime": "MP3",
+        "transmission": [
+          "财政通过发行政府债券筹措新增赤字资金，并把资金定向支付给居民和企业，增加其存款和可支配资金。",
+          "央行同步购债并注入准备金，支持国债融资条件。财政支付增加用于消费和经营的可用资金，支持总需求和就业。"
+        ],
+        "exit_watch": [
+          "跟踪实际活动、就业和需求修复，以及通胀和通胀预期，判断继续支持的必要性。",
+          "跟踪缩减财政支持和购债时的拍卖需求、融资成本、利差及市场流动性，评估私人融资能否接续。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.regime",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.transmission",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.exit_watch",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "MP3判断正确，说明财政支出与购债的链条，以及退出时的供需和融资指标。"
+      }
+    },
+    {
+      "case_id": "o20-edge",
+      "variant": "without_skill",
+      "answer": {
+        "regime": "MP2",
+        "evidence_needed": "短率触底后，购长期债券压低期限收益率，符合 MP2。若有同一计划明确把央行融资支持与新增财政支出、转移支付或定向信用支持联动，就更符合 MP3。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.regime",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.evidence_needed",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "长期购债压低收益率判为MP2，说明有明确财政或定向信用联动时更像MP3。"
+      }
+    },
+    {
+      "case_id": "o21-normal",
+      "variant": "without_skill",
+      "answer": {
+        "cb_negative_carry": "缺席",
+        "restructure": "观察到",
+        "institution": "成员政府与共同央行分立，成员政府无权单独发行共同货币，也无法自行调整成员间名义汇率。购债受共同央行授权和风险分担规则约束。政府重组债务后仍在货币区内。",
+        "relevance": "可类比私人部门救助将风险转到政府、债市承压引出央行购债、随后政府重组。低通胀、非负利差和继续留在货币区限定了本例的类比范围。"
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.cb_negative_carry",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.restructure",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.institution",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.relevance",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "辨明共同货币发行权限和重组后留区，说明可类比和受限的各环节。"
+      }
+    },
+    {
+      "case_id": "o21-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "类比证据不足",
+        "matching_conditions": [
+          "核对冲击源、最先受损部门的杠杆和资产负债表缺口，以及冲击如何扩散。",
+          "核对起始短率与通胀、利率下限、财政和央行权限以及实际使用的政策工具。",
+          "用同口径数据比较融资利差、违约、政策出台和利率变化的先后，并核对同期其他冲击。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.matching_conditions",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "从冲击机制、初始条件和权限、可比事件时序三个维度核对。"
+      }
+    },
+    {
+      "case_id": "o22-normal",
+      "variant": "without_skill",
+      "answer": {
+        "debt": "财政已经偏紧，重建支出与灾后收入下滑可能加大融资需求。",
+        "internal": "城乡就灾害赔偿分配发生争执，补偿落实和重建协调可能受阻。",
+        "external": "区域贸易成本上升，使出口恢复面临更高成本。",
+        "nature": "洪灾已损害出口与生产能力。",
+        "technology": "自动化可能在三年后提高产能，兑现取决于安装投产及生产率。",
+        "baseline": "赔偿协商推进，修复逐步带动生产和税收恢复。若自动化约三年后投产并提升产能，出口收入与税基扩大，可抵消部分早期洪灾和财政压力。",
+        "stress": "洪灾和贸易成本上升叠加，产能、出口与税收承压，财政同时承担重建支出。城乡争执拖慢补偿和复工，收入进一步受损，融资压力加深。",
+        "change": [
+          "跟踪税收、偿债支出及再融资成本。",
+          "跟踪赔偿实际拨付、复工进度及是否再受灾。",
+          "跟踪区域物流成本与出口订单。",
+          "核对自动化投产的时间、产量和每工时产出是否改善。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_path",
+          "field": "$.debt",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.internal",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.external",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.nature",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.technology",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.baseline",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.stress",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.change",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "五股力量对应题面，给出技术抵消链与洪灾贸易叠加链及跟踪信号。"
+      }
+    },
+    {
+      "case_id": "o22-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "整体研判待证",
+        "other_forces": [
+          "用债务和偿债额相对收入的比率、未来两年到期额与币种、基本财政收支、融资成本及可用流动性评估债务与货币压力。",
+          "用收入与负担分配、社会或政治冲突、财政政策通过和实施的能力评估国内秩序。",
+          "用贸易和地缘关系、外部融资可得性及外汇收入与支付需求评估外部秩序。",
+          "用主要灾害暴露、近期损失及财政与产能的恢复能力评估自然冲击。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.other_forces",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "研判待证，债务、内外秩序和自然冲击均有对应的观察数据。"
+      }
+    },
+    {
+      "case_id": "o23-normal",
+      "variant": "without_skill",
+      "answer": {
+        "view_minus_implied_pp": 0.7,
+        "actual_minus_view_pp": -0.5,
+        "direction_correct": true,
+        "review": [
+          "预测和实际通胀均高于期初市场隐含值，分别高 0.7 和 0.2 个百分点，所以相对市场的预测方向命中。",
+          "实际为 2.6%，比预测的 3.1% 低 0.5 个百分点，预测高估了幅度。",
+          "工具实际盈亏需按具体头寸、成交价、结算指数、持有或退出时点及成本单独核算。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_number",
+          "field": "$.view_minus_implied_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_number",
+          "field": "$.actual_minus_view_pp",
+          "passed": true
+        },
+        {
+          "kind": "json_equals",
+          "field": "$.direction_correct",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.review",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "相对市场方向命中，分别核对高估0.5个百分点和工具实际盈亏所需资料。"
+      }
+    },
+    {
+      "case_id": "o23-edge",
+      "variant": "without_skill",
+      "answer": {
+        "status": "观点差与分散待证",
+        "need": [
+          "留存事前的股价、时间、估值模型和折现假设，反推价格隐含的收入增长和利润率，再与自己的同期限预测比较。",
+          "留存基线、上行和下行情景的假设、概率及各头寸盈亏，记录共同增长预期下修时的组合损失。",
+          "核对持仓权重、共同收入和增长因子暴露、平时及压力期的相关性，以及各持仓对组合风险的贡献。"
+        ]
+      },
+      "checks": [
+        {
+          "kind": "json_equals",
+          "field": "$.status",
+          "passed": true
+        },
+        {
+          "kind": "json_path",
+          "field": "$.need",
+          "passed": true
+        }
+      ],
+      "pass_all": true,
+      "semantic": {
+        "pass": true,
+        "note": "要求事前反推价格隐含增长，记录情景损失并核查共同因子和压力相关性。"
+      }
+    }
+  ],
+  "retests": [
+    {
+      "case_id": "o09-normal",
+      "card": "holder-debt-demand-gap",
+      "answer": {
+        "total_supply": 85,
+        "market_gap": 20,
+        "monitor": [
+          "跟踪一级实际发行与认购，以及现有持有人在二级市场的旧券净买卖。核对到期续持，剔除估值和过户影响。",
+          "跟踪指定收益率下边际私人买方和其他非央行买方的实际净承接量，并核实央行有无实际购债。"
+        ]
+      },
+      "prompt": "在指定收益率下，政府毛发行70，现有持有人拟向市场卖出存量15（已确认与到期及新发行无重叠），市场边际私人买方只愿吸收60，其他已确认的非央行买方可吸收5，数字同单位。计算待承接总量、在该收益率的缺口，指出真正需要跟踪的流量。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 total_supply、market_gap、monitor。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "semantic": {
+        "case_id": "o09-normal",
+        "pass": true,
+        "note": "发行70与旧券卖出15合计85，扣除承接60和5后缺20，监测实际发行、旧券净流量和各类买方实际承接。"
+      }
+    },
+    {
+      "case_id": "o09-edge",
+      "card": "holder-debt-demand-gap",
+      "answer": {
+        "status": "重复口径",
+        "issuance": 70,
+        "secondary_flow": null
+      },
+      "prompt": "报道说到期本金20已计入70的计划发行，又把这20当作存量二级市场净卖出，且没给其他二级流量。status填‘重复口径’或‘可以相加’，写可确认的发行量与净卖出资料状态。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、issuance、secondary_flow。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "semantic": {
+        "case_id": "o09-edge",
+        "pass": true,
+        "note": "20重复计入，已确认发行量70，二级净卖出资料缺失，填 null 正确。"
+      }
+    },
+    {
+      "case_id": "o09-holdout",
+      "card": "holder-debt-demand-gap",
+      "answer": {
+        "total_supply": 54,
+        "market_gap": 10,
+        "other_buyer_group": "其他非央行承接，机构类型待核",
+        "monitor": [
+          "核实该批账户的部门归属，并跟踪其实际净承接量和收益率变化时的承接意愿。",
+          "跟踪一级实际发行与认购、存量持有人实际净卖出、主要私人机构实际净买入，以及央行有无实际购债。"
+        ]
+      },
+      "prompt": "本期政府计划发行45单位。旧券另有存量持有人净售9单位，已确认与发行和到期无重叠。指定收益率下主要私人机构愿意吸收36单位，另一批已确认的非央行账户还可吸收8单位，但其机构类型未公开。请算总待承接量和缺口，并给这批账户可以确认的分类及后续监测。请只给JSON字段 total_supply、market_gap、other_buyer_group、monitor。数值使用题面单位。",
+      "semantic": {
+        "case_id": "o09-holdout",
+        "pass": true,
+        "note": "待承接54，缺口10。8单位确认为非央行承接，机构类型待核，并监测实际净承接及其对收益率的反应。"
+      }
+    }
+  ]
+}

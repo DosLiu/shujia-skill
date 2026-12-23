@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-23",
-  "totalBooks": 20,
+  "totalBooks": 21,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1081,6 +1081,60 @@
       "nonTriggers": [
         "仅按题目给定的规则求数学答案",
         "仅翻译黑天鹅一词或处理文档排版"
+      ]
+    },
+    {
+      "bookId": "guojiaweishenmehuipochan",
+      "title": "国家为什么会破产",
+      "fullTitle": "国家为什么会破产：大周期",
+      "author": "[美] 瑞·达利欧",
+      "category": "thinking",
+      "domain": "主权债务、货币与宏观决策",
+      "capabilityCount": 23,
+      "files": [
+        "guojiaweishenmehuipochan/SKILL.md"
+      ],
+      "optionalFiles": [
+        "guojiaweishenmehuipochan/references/cheatsheet.md",
+        "guojiaweishenmehuipochan/DIGEST.md",
+        "guojiaweishenmehuipochan/READING_AUDIT.md",
+        "guojiaweishenmehuipochan/test-results.md"
+      ],
+      "brief": "从财政现金流、债务展期和债券买方判断主权压力，追踪央行与持币人如何承担损失，再用历史对照及五大力量推演情景。",
+      "aliases": [
+        "国家为什么会破产",
+        "国家为什么会破产：大周期",
+        "How Countries Go Broke",
+        "The Big Cycle",
+        "瑞·达利欧",
+        "Ray Dalio"
+      ],
+      "strongTerms": [
+        "大债务周期",
+        "九阶段",
+        "债务收入比",
+        "国债展期",
+        "央行破产",
+        "和谐的去杠杆化",
+        "五大力量",
+        "3%三部分",
+        "推绳子",
+        "MP0–MP3"
+      ],
+      "sceneTerms": [
+        "政府与央行长短期风险",
+        "主权债务压力测试",
+        "债务币种错配",
+        "债券存量净卖出",
+        "外汇储备干预",
+        "日债购买力",
+        "预算赤字率",
+        "财政与货币政策协同"
+      ],
+      "nonTriggers": [
+        "普通翻译或与债务周期无关的工作",
+        "个性化持仓操作或需要当前报价的点时查询",
+        "与财政、货币和历史案例无关的营销试验"
       ]
     }
   ]

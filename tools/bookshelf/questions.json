@@ -89,5 +89,10 @@
     "scene": "书店为读书会准备了两套报名方案。",
     "question": "如果两套方案共用的平台停了，书店还能接多少报名？",
     "card": "stress-dependencies"
+  },
+  "guojiaweishenmehuipochan": {
+    "scene": "一张国债按时付了息，持有人随后把钱换成美元。",
+    "question": "这笔回报还剩多少？",
+    "card": "bond-purchasing-power"
   }
 }

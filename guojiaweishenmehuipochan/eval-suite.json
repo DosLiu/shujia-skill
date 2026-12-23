@@ -1,0 +1,1289 @@
+{
+  "schema_version": 1,
+  "suite_id": "guojiaweishenmehuipochan-zh-v1",
+  "target": "guojiaweishenmehuipochan",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "请按达利欧的大债务周期做一张政府与央行长短期风险四格表。",
+      "expected": "should_trigger",
+      "expected_card": "sovereign-cb-risk-dashboard",
+      "runs": 1
+    },
+    {
+      "case_id": "r02",
+      "prompt": "我们在固定汇率下估算交易性卖储备后能守几个月。",
+      "expected": "should_trigger",
+      "expected_card": "reserve-defense-runway",
+      "runs": 1
+    },
+    {
+      "case_id": "r03",
+      "prompt": "请梳理《国家为什么会破产》的整书框架、主要章节和适用范围。",
+      "expected": "should_trigger",
+      "expected_card": "overview",
+      "runs": 1
+    },
+    {
+      "case_id": "r04",
+      "prompt": "我拿到还本期限、利息、基本赤字与银行承销额度，想算实际毛融资缺口。",
+      "expected": "should_trigger",
+      "expected_card": "rollover-financing-gap",
+      "runs": 1
+    },
+    {
+      "case_id": "r05",
+      "prompt": "欧元区成员财政能自己发行欧元吗？读达利欧的时候我想做一张债务币种与偿债能力表。",
+      "expected": "should_trigger",
+      "expected_card": "debt-currency-regime",
+      "runs": 1
+    },
+    {
+      "case_id": "r06",
+      "prompt": "日元债券这段持有期名义回报正，可是我想换成美元，与美国债券对比。",
+      "expected": "should_trigger",
+      "expected_card": "bond-purchasing-power",
+      "runs": 1
+    },
+    {
+      "case_id": "r07",
+      "prompt": "只知道高债务/GDP与账面亏损，能否说央行经营现金流已经不够付息？",
+      "expected": "edge_case",
+      "expected_card": "central-bank-loss-stress",
+      "runs": 1
+    },
+    {
+      "case_id": "r08",
+      "prompt": "请按出租房的租金和时薪算一下这几年日本的本地住房负担。",
+      "expected": "should_trigger",
+      "expected_card": "household-affordability",
+      "runs": 1
+    },
+    {
+      "case_id": "r09",
+      "prompt": "按同一财政基线模拟税收、支出和实际利率三种杠杆。",
+      "expected": "should_trigger",
+      "expected_card": "fiscal-adjustment-mix",
+      "runs": 1
+    },
+    {
+      "case_id": "r10",
+      "prompt": "把‘谢谢你帮我照顾小狗’翻译成法语。",
+      "expected": "should_not_trigger",
+      "expected_card": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "r11",
+      "prompt": "教我拍摄雪天里狗奔跑的画面。",
+      "expected": "should_not_trigger",
+      "expected_card": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "r12",
+      "prompt": "什么时候需要给番茄搭架子？",
+      "expected": "should_not_trigger",
+      "expected_card": "none",
+      "runs": 1
+    },
+    {
+      "case_id": "r13",
+      "prompt": "用债务期限、利率和供需数据，告诉我是主权危机末期九阶段的哪一步。",
+      "expected": "should_trigger",
+      "expected_card": "crisis-nine-stage",
+      "runs": 1
+    },
+    {
+      "case_id": "r14",
+      "prompt": "只听到加息，缺通胀和换汇资料。想用日债的国内实际与美元计价回报判断已经亏了多少。",
+      "expected": "edge_case",
+      "expected_card": "bond-purchasing-power",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01-normal",
+      "capability": "debt-cycle-stage",
+      "prompt": "甲国过去三个短轮的债务峰值分别为财政收入的110%、155%、210%。最后一轮经历信贷廉价、资产过热、央行加息，随后信用、产出和价格转弱。无跨周期的大规模债务核销，储备和展期暂无危机信号。标出短轮状态和长期债务阶段，并写两条会改变判断的信号。short_phase 从‘紧缩后收缩’和‘新一轮宽松’中选，long_phase 从‘泡沫见顶’和‘重建新均衡’中选。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 short_phase、long_phase、watch。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.short_phase",
+          "expected": "紧缩后收缩"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.long_phase",
+          "expected": "泡沫见顶"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.watch"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01-edge",
+      "capability": "debt-cycle-stage",
+      "prompt": "只知道乙国距货币制度创设已80年。能否确定大债务周期阶段及危机日期？stage填‘未定’或具体阶段，给出下一步要的证据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 stage、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.stage",
+          "expected": "未定"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-normal",
+      "capability": "spending-price-decomposition",
+      "prompt": "同等级玉米在同一市场上期成交100吨、支出500元，本期成交120吨、支出660元。计算各期均价、均价相对变化百分数，并估算若本期多出的资金仍只有100吨可成交时的条件均价。说明做价格预测还要知道的两类参与者信息。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 price_old、price_new、price_change_pct、price_if_fixed_quantity、drivers。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.price_old",
+          "expected": 5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.price_new",
+          "expected": 5.5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.price_change_pct",
+          "expected": 10,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.price_if_fixed_quantity",
+          "expected": 6.6,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.drivers"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02-edge",
+      "capability": "spending-price-decomposition",
+      "prompt": "支出是甲港所有谷物的月度支付额，数量是乙港某一等级玉米季度出货吨数。能否相除得到甲港玉米成交均价？price填数值或null，并指出需要修复的口径。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 price、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.price",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-normal",
+      "capability": "productive-credit-test",
+      "prompt": "某项目正常年可用于偿债的增量现金流24万元，压力年15万元。每年增量债务利息4万元、应还本金15万元，其他资金不得用于这个项目。用同一单位算正常和压力年的缺口或盈余，给出贷款是否依赖正常情景及可验证条件。正数表示盈余。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 base_surplus、stress_surplus、condition。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.base_surplus",
+          "expected": 5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.stress_surplus",
+          "expected": -4,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.condition"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03-edge",
+      "capability": "productive-credit-test",
+      "prompt": "政府打算借款建学校，材料只报告受益人数与未来社会收益，未估计预算能获得的税费或财政调拨，也未给偿债时点。状态只能填‘财政偿付待核’或‘已证实可偿付’，并给出保留社会收益评价的办法。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、missing、public_value。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "财政偿付待核"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.public_value"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-normal",
+      "capability": "sovereign-debt-snapshot",
+      "prompt": "甲国同一公开财政主体期初债务480，年度收入100，利息12，到期本金30，合格可动用储备60。有效名义利率2.5%，通胀2%，名义收入增长3%。计算 debt_income_pct、service_income_pct、debt_reserves_pct、effective_minus_growth_pp，另写分母和优先调查问题。金额同币种，百分比用百分数。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 debt_income_pct、service_income_pct、debt_reserves_pct、effective_minus_growth_pp、denominators。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.debt_income_pct",
+          "expected": 480,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.service_income_pct",
+          "expected": 42,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.debt_reserves_pct",
+          "expected": 800,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.effective_minus_growth_pp",
+          "expected": -0.5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.denominators"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04-edge",
+      "capability": "sovereign-debt-snapshot",
+      "prompt": "两国只给政府债务/GDP分别150%、80%，未给收入、到期本金与储备。判断是否能据此给两国偿付能力排序，status填‘资料不足’或‘可排序’，给出缺失字段。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "资料不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-normal",
+      "capability": "debt-path-simulation",
+      "prompt": "期初债务200，期初名义财政收入100，收入每年增5%，债务有效利率每年4%，当期基本赤字恒为当期收入的5%，全额借新债，无其他调整。用年末债务/当年收入复算两年比率（百分数），反求第一年稳定在200%所需有效名义利率（百分数）。列出递推。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 year1_debt_income_pct、year2_debt_income_pct、stable_rate_year1_pct、equation。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。 非整值可保留三位小数。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.year1_debt_income_pct",
+          "expected": 203.0952381,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.year2_debt_income_pct",
+          "expected": 206.1609977,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.stable_rate_year1_pct",
+          "expected": 2.375,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.equation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05-edge",
+      "capability": "debt-path-simulation",
+      "prompt": "给定名义债务、名义利率与预计实际增长率，未给通胀或名义财政收入轨迹。问应否直接算两年名义债务收入比。projected_ratio_pct填数字或null，列可继续的条件。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 projected_ratio_pct、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.projected_ratio_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-normal",
+      "capability": "rollover-financing-gap",
+      "prompt": "明年同币种的基本赤字8、利息6、到期本金40，可以确定动用现金4，已承诺买方可吸收新发行37，除此无资金。给出为支付本息和赤字所需的新发债量及未覆盖金额，另列仅基本赤字和利息形成的净需求。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 gross_new_issue、uncovered、flow_borrowing_before_cash、steps。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.gross_new_issue",
+          "expected": 50,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.uncovered",
+          "expected": 13,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.flow_borrowing_before_cash",
+          "expected": 14,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.steps"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06-edge",
+      "capability": "rollover-financing-gap",
+      "prompt": "报告只给总债务存量100、基本赤字8和利息6，没给未来一年到期表。能否报全年毛展期融资额？gross_due填数字或null，列当前能确认的经营收支借款额。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 gross_due、flow_borrowing_before_cash、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.gross_due",
+          "expected": null
+        },
+        {
+          "kind": "json_number",
+          "value": "$.flow_borrowing_before_cash",
+          "expected": 14,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-normal",
+      "capability": "lender-borrower-conditions",
+      "prompt": "同日同币种3个月利率4.8%、10年名义收益率4.0%、10年通胀挂钩债券实际收益率1.8%。算短减长利差和盈亏平衡通胀近似值（百分点）。结合上一期实际收益0.8%、曲线向上，描述本期资金条件以及对双方的影响。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 short_minus_long_pp、breakeven_pp、real_long_pct、conditions。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.short_minus_long_pp",
+          "expected": 0.8,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.breakeven_pp",
+          "expected": 2.2,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.real_long_pct",
+          "expected": 1.8,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditions"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07-edge",
+      "capability": "lender-borrower-conditions",
+      "prompt": "只给10年名义收益率5%和上个月同比CPI 4%，无当期10年通胀预期或同期限挂钩券。问10年事前实际收益 exact_real_long_pct 填数字或null，并说明另一个可计算的量属于哪个口径。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 exact_real_long_pct、basis。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.exact_real_long_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-normal",
+      "capability": "debt-currency-regime",
+      "prompt": "甲政府是共同货币区成员，自己不能发行联盟货币，也不能发行美元。存量债务80单位以联盟币计价、20单位以美元计价，美元额已折算。给不能自行创造偿付货币的比例（百分数）、各自可能资金来源和最重要的承诺条件。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 unissuable_pct、currency_paths、conditions。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.unissuable_pct",
+          "expected": 100,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.currency_paths"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditions"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08-edge",
+      "capability": "debt-currency-regime",
+      "prompt": "某国40%的国债由境外投资者持有，未披露币种。问能否把外币计价债务比例写成40%。fx_debt_pct填数字或null，说明还需什么数据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 fx_debt_pct、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.fx_debt_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-normal",
+      "capability": "holder-debt-demand-gap",
+      "prompt": "在指定收益率下，政府毛发行70，现有持有人拟向市场卖出存量15（已确认与到期及新发行无重叠），市场边际私人买方只愿吸收60，其他已确认的非央行买方可吸收5，数字同单位。计算待承接总量、在该收益率的缺口，指出真正需要跟踪的流量。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 total_supply、market_gap、monitor。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.total_supply",
+          "expected": 85,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.market_gap",
+          "expected": 20,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.monitor"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09-edge",
+      "capability": "holder-debt-demand-gap",
+      "prompt": "报道说到期本金20已计入70的计划发行，又把这20当作存量二级市场净卖出，且没给其他二级流量。status填‘重复口径’或‘可以相加’，写可确认的发行量与净卖出资料状态。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、issuance、secondary_flow。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "重复口径"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.issuance",
+          "expected": 70,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.secondary_flow",
+          "expected": null
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-normal",
+      "capability": "sector-risk-transfer",
+      "prompt": "同一时窗私人债务200降到180，政府债务100升到140，央行持有政府债券10升到25，且政府新增12的未触发担保。金额同口径且可比。给 private_delta、government_delta、central_bank_holdings_delta、contingent_guarantee，并说明已观察到的变化及还需什么证据才能归因救助。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 private_delta、government_delta、central_bank_holdings_delta、contingent_guarantee、attribution_gap。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.private_delta",
+          "expected": -20,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.government_delta",
+          "expected": 40,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.central_bank_holdings_delta",
+          "expected": 15,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.contingent_guarantee",
+          "expected": 12,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.attribution_gap"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10-edge",
+      "capability": "sector-risk-transfer",
+      "prompt": "该国只披露全经济总债务不变。新闻说全部私人风险已转给央行。status填‘转移未证实’或‘转移已证实’，写需要的两类部门证据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "转移未证实"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-normal",
+      "capability": "reserve-defense-runway",
+      "prompt": "外储80亿美元，20亿美元受限，最多可动用金额还须保留10亿美元底线。按剔除了估值和其他流量的每月卖储备5亿美元及压力情景10亿美元，算可用于干预的预算和两个可维持月数。说明两个时间值如何解释。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 usable_above_floor、base_months、stress_months、interpretation。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.usable_above_floor",
+          "expected": 50,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.base_months",
+          "expected": 10,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.stress_months",
+          "expected": 5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11-edge",
+      "capability": "reserve-defense-runway",
+      "prompt": "储备美元账面余额一个月从50降到45，主要因汇率重估，但没有干预交易流量。只给剩余账面储备。runway_months填数字或null，写出能否外推和所需数据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 runway_months、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.runway_months",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-normal",
+      "capability": "crisis-nine-stage",
+      "prompt": "国债存量由买入转为净卖出，长端利率上升快于短端，本币承压、干预导致可用储备下降，信贷收缩。还未见央行因需求缺口启动购债。按书中危机末期九阶段给出已有直接证据的首选阶段编号、三项证据和进入下一阶段的触发。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 stage、evidence、next_trigger。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.stage",
+          "expected": 4,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_trigger"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12-edge",
+      "capability": "crisis-nine-stage",
+      "prompt": "只知道某国债务/GDP 135%，没有任何买卖流、储备、央行、周期或重组资料。按九阶段书中框架给出 stage 整数或null，并提供最低监测清单。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 stage、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.stage",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-normal",
+      "capability": "central-bank-loss-stress",
+      "prompt": "某央行固定利率债券市值160，修正久期5。收益率上行2个百分点，资产年现金收入4.8维持不变。付息准备金120，重定价为5%，其他现金流为零。财政已书面确认按期提供2单位现金补资。算一阶按市值变动和补资前净现金流，判断根据给定金额是否被迫新增货币弥补本次缺口。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 market_value_change、annual_net_cashflow、forced_creation、explanation。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.market_value_change",
+          "expected": -16,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.annual_net_cashflow",
+          "expected": -1.2,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.forced_creation",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.explanation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13-edge",
+      "capability": "central-bank-loss-stress",
+      "prompt": "央行按市值净值变负，未提供准备金计息、资产现金收入、政府支持与可分期的损失。status填‘现金流待查’或‘已进入央行破产’，给关键观察。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、checks。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "现金流待查"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.checks"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-normal",
+      "capability": "sovereign-cb-risk-dashboard",
+      "prompt": "财政年度基本赤字和十年展期比率双升，期限偏短，储备缓冲低。但本月拍卖足额、二级净抛售未见，经济和信用利差稳定。未给央行付息、资产现金流及储备制度。请给政府长期、政府短期、央行长期、央行短期这四格，每格标签选高、低、待查，另列改变短期标签的观测。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 government_long、government_short、cb_long、cb_short、trigger。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.government_long",
+          "expected": "高"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.government_short",
+          "expected": "低"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.cb_long",
+          "expected": "待查"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.cb_short",
+          "expected": "待查"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.trigger"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14-edge",
+      "capability": "sovereign-cb-risk-dashboard",
+      "prompt": "图中的某政府长期风险模型读数为100%、短期为0%，无校准信息。能否等同5年内必然违约或绝不违约？probability_calibrated填true/false，写出要核对的信息和表述。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 probability_calibrated、need。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.probability_calibrated",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.need"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-normal",
+      "capability": "bond-purchasing-power",
+      "prompt": "持有一张本国债券一期的本币含息总回报10%，本国同期CPI上涨12%。汇率由每美元4本币变为每美元5本币。同期美元债券总回报3%，忽略成本且未对冲。用复合因子算本地实际、换成美元的名义回报、相对美元债券的几何超额，百分数。列出口径。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 local_real_pct、usd_nominal_pct、relative_usd_bond_pct、basis。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。 非整值可保留三位小数。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.local_real_pct",
+          "expected": -1.785714,
+          "abs_tol": 0.002
+        },
+        {
+          "kind": "json_number",
+          "value": "$.usd_nominal_pct",
+          "expected": -12,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.relative_usd_bond_pct",
+          "expected": -14.563107,
+          "abs_tol": 0.002
+        },
+        {
+          "kind": "json_path",
+          "value": "$.basis"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15-edge",
+      "capability": "bond-purchasing-power",
+      "prompt": "债券本币持有期总回报10%，题面只写‘汇率上涨20%’且没有报价方向或对冲信息。usd_unhedged_pct填数字或null，保留可确认的本币回报。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 usd_unhedged_pct、local_nominal_pct、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.usd_unhedged_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_number",
+          "value": "$.local_nominal_pct",
+          "expected": 10,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-normal",
+      "capability": "household-affordability",
+      "prompt": "本地工人时薪从20涨到25，本地典型公寓月租从600到750，进口食品每份从10到20，均为本币。计算两期租金和每份食品需要的劳动小时，并给进口食品劳动时间成本增幅（百分数）。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 rent_hours_old、rent_hours_new、food_hours_old、food_hours_new、food_hours_change_pct、interpretation。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.rent_hours_old",
+          "expected": 30,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rent_hours_new",
+          "expected": 30,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.food_hours_old",
+          "expected": 0.5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.food_hours_new",
+          "expected": 0.8,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.food_hours_change_pct",
+          "expected": 60,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16-edge",
+      "capability": "household-affordability",
+      "prompt": "某国GDP以美元换算下降20%，只给汇率和美元金额，问本地典型家庭租金负担是否下降。status填‘待同口径工资和租金’或‘已能判断’，说明还缺哪些字段。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "待同口径工资和租金"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-normal",
+      "capability": "deleveraging-policy-mix",
+      "prompt": "初始债务/收入为180%。在同一合成情景中，A只紧缩的结果是债务/收入185%、实际增长-3%、CPI-3%，B只货币刺激是150%、1%、10%，C重组并提供适量流动性是160%、1%、3%。本币可发行，验收为债务收入比降、实际增长为正、CPI 1%到5%（含）。选合格方案（A/B/C），说明它为何合格，以及分别会把成本转给谁。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 plan、why、incidence。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.plan",
+          "expected": "C"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.why"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.incidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17-edge",
+      "capability": "deleveraging-policy-mix",
+      "prompt": "债务75%是财政和央行都不能创造的外币，处于严重展期冻结。要求只发行本币以直接还清全部外债。uncovered_currency_mismatch_pct填该类债务比重，说明可考虑的资金来源和重组分支。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 uncovered_currency_mismatch_pct、alternatives。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.uncovered_currency_mismatch_pct",
+          "expected": 75,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternatives"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-normal",
+      "capability": "post-crisis-equilibrium",
+      "prompt": "危机后一整年观察到债务与偿债率下降且稳定，基本财政可持续，外储覆盖改善，实际收益足以吸引自愿滚续，央行受新约束且不再为赤字持续购债。按书中第9阶段核查。status从‘稳定信号齐备’和‘新均衡未确认’中选，写出五项观察及复发信号。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、signals、recheck。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "稳定信号齐备"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.signals"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.recheck"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18-edge",
+      "capability": "post-crisis-equilibrium",
+      "prompt": "央行宣布新挂钩，储备数字上升但资金全部质押，政府仍付不起近月外债，债券没人愿意自愿续持。status从‘稳定信号齐备’和‘新均衡未确认’中选，说明尚需什么证据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、gaps。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "新均衡未确认"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gaps"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-normal",
+      "capability": "fiscal-adjustment-mix",
+      "prompt": "合成政府GDP1000，总赤字60，计划降到GDP的3%。可调整的非息支出基数120，可增税的收入基数180。分别按基数减支4%和增收4%，另有模型估计利息能节省18，先忽略二阶效应。算改善额、方案后赤字率和若没有利息配合时两项同比例调整所需百分数，列明实施前提。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 required_improvement、plan_improvement、plan_deficit_gdp_pct、no_rate_equal_adjustment_pct、conditions。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.required_improvement",
+          "expected": 30,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.plan_improvement",
+          "expected": 30,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.plan_deficit_gdp_pct",
+          "expected": 3,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.no_rate_equal_adjustment_pct",
+          "expected": 10,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditions"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19-edge",
+      "capability": "fiscal-adjustment-mix",
+      "prompt": "给的是基本赤字占财政收入2%，无总赤字、利息、财政收入金额和GDP。问是否已经实现第18章的3%指标。status填‘总赤字率待核’或‘已达标’，说明目标口径。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、target_basis、missing。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "总赤字率待核"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.target_basis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-normal",
+      "capability": "monetary-policy-regime",
+      "prompt": "经济冲击中短率已近零，财政把新增赤字定向发给居民和企业，央行同步吸收大量政府债券，并明确这两项属于同一稳定计划。用书中MP0至MP3判主导机制，给资金传导链和退出监控。regime填MP0、MP1、MP2或MP3。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 regime、transmission、exit_watch。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.regime",
+          "expected": "MP3"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.transmission"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.exit_watch"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20-edge",
+      "capability": "monetary-policy-regime",
+      "prompt": "短率到下限，央行在市场购长期债券以压低期限收益率，未给财政支出扩张或协同证据。按已有材料判主导机制，regime填MP0、MP1、MP2或MP3，并写需要何种新信息才更像另一类。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 regime、evidence_needed。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.regime",
+          "expected": "MP2"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-normal",
+      "capability": "historical-template-comparison",
+      "prompt": "合成的乙联盟案例：政府救助私人部门，债市挤压，共同央行购债，通胀依然低、准备金成本没有超过资产收益，政府随后债务重组并留在共同货币区。把共同央行的负现金流步骤和重组步骤各判为‘观察到’‘缺席’或‘无资料’，再写制度差异与类比有效范围。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 cb_negative_carry、restructure、institution、relevance。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.cb_negative_carry",
+          "expected": "缺席"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.restructure",
+          "expected": "观察到"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.institution"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.relevance"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21-edge",
+      "capability": "historical-template-comparison",
+      "prompt": "给出的新案例只有‘2008年有金融冲击，2020年也有’。问能否据此推断同样的政策、利率和危机顺序。status填‘类比证据不足’或‘因果匹配’，列出三个应补的独立条件。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、matching_conditions。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "类比证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.matching_conditions"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-normal",
+      "capability": "five-forces-scenarios",
+      "prompt": "某地财政紧张，洪灾损害出口与产能，区域贸易成本上升，城乡在赔偿分配上争执，自动化技术可能在三年后提高产能。请按本书五股力量各列一条证据，写两条会互相加强或抵消的链，制定基线和压力两个情景及改变判断的信号。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 debt、internal、external、nature、technology、baseline、stress、change。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.debt"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.internal"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.external"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.nature"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.technology"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.baseline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stress"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.change"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22-edge",
+      "capability": "five-forces-scenarios",
+      "prompt": "只知道该国AI投资猛增。有人要用五大力量推定未来两年一定发生债务危机。status填‘整体研判待证’或‘已可确定’，列出其余几股力量最小证据集。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、other_forces。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "整体研判待证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.other_forces"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-normal",
+      "capability": "priced-expectations-review",
+      "prompt": "某年期初市场隐含通胀2.4%，你当时的同期限预测3.1%，后来实际为2.6%。忽略风险溢价只作演练。算 view_minus_implied_pp 与 actual_minus_view_pp，判断相对于市场标尺的预测方向是否正确，并把方向命中与幅度误差、工具实际盈亏分别说明。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 view_minus_implied_pp、actual_minus_view_pp、direction_correct、review。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.view_minus_implied_pp",
+          "expected": 0.7,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.actual_minus_view_pp",
+          "expected": -0.5,
+          "abs_tol": 0.0005
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.direction_correct",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23-edge",
+      "capability": "priced-expectations-review",
+      "prompt": "看到AI公司表现很好，有人为同一收入和增长因子高度相关的15只股票安排同方向押注，还没查价格隐含增长。status填‘观点差与分散待证’或‘已证明可分散’，列出事前需保留的价格、情景及相关性证据。\n\n请完成实际分析。回复一个有效 JSON 对象，字段为 status、need。金额用题面单位，数值字段只填数字，无依据的数值留 null，解释用短文字或数组。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "观点差与分散待证"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.need"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}
