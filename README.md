@@ -1,8 +1,8 @@
 <!-- 由 tools/bookshelf/build.py 生成。正文改 story.md，逐书提问改 questions.json。 -->
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的十九个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的二十个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
 
-**书架**把 **19 本书**里的方法蒸馏成 **411 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
+**书架**把 **20 本书**里的方法蒸馏成 **434 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
 
 ## <img src="assets/readme/chapter-01.svg" width="46" alt="" align="middle">第 21 把椅子
 
@@ -40,7 +40,7 @@
 
 ## <img src="assets/readme/chapter-02.svg" width="46" alt="" align="middle">把书架交给 AI 助手
 
-自己读，直接翻到[书目](#一间书店的十九个问题)。想让助手试试上面这道题，先用 Git 取回方法、索引和评测，跳过原书 PDF。
+自己读，直接翻到[书目](#一间书店的二十个问题)。想让助手试试上面这道题，先用 Git 取回方法、索引和评测，跳过原书 PDF。
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/DosLiu/shujia-skill.git
@@ -71,7 +71,7 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 
 </details>
 
-## <img src="assets/readme/chapter-03.svg" width="46" alt="" align="middle">一间书店的十九个问题
+## <img src="assets/readme/chapter-03.svg" width="46" alt="" align="middle">一间书店的二十个问题
 
 点**书名**看整本书的用法，点**问题**直接翻到那张卡。
 
@@ -94,8 +94,9 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 | [<img src="assets/readme/cloth-01.svg" width="25" align="middle" alt="">启示录](qishilu/SKILL.md)　<sub>41&nbsp;张</sub> | 店员想给读书会加一个自动候补功能。[开工前，先弄清哪四件事？](qishilu/references/capabilities/opportunity-assessment.md) |
 | [<img src="assets/readme/cloth-02.svg" width="25" align="middle" alt="">增长黑客](zengzhangheike/SKILL.md)　<sub>25&nbsp;张</sub> | 老读者转发了读书会邀请。[每一百位读者，带来了多少位新到场的朋友？](zengzhangheike/references/capabilities/referral-loop.md) |
 | [<img src="assets/readme/cloth-03.svg" width="25" align="middle" alt="">流量池](liuliangchi/SKILL.md)　<sub>23&nbsp;张</sub> | 书店给读书会投了一周广告。[平台的点击数和店里的付费报名对不上，先查哪一段？](liuliangchi/references/capabilities/ad-funnel-audit.md) |
-| [<img src="assets/readme/cloth-04.svg" width="25" align="middle" alt="">哈萨比斯：谷歌AI之脑](hasabisigugeAIzhinao/SKILL.md)　<sub>14&nbsp;张</sub> | [怎样把长期难题排成可检验的里程碑？](hasabisigugeAIzhinao/references/capabilities/plan-research-milestones.md) |
-| [<img src="assets/readme/cloth-05.svg" width="25" align="middle" alt="">马斯克原理](makesiyuanli/SKILL.md)　<sub>20&nbsp;张</sub> | [怎样用总效用比较候选项目？](makesiyuanli/references/capabilities/compare-benefit.md) |
+| [<img src="assets/readme/cloth-04.svg" width="25" align="middle" alt="">黑天鹅](heitiane/SKILL.md)　<sub>23&nbsp;张</sub> | 书店为读书会准备了两套报名方案。[如果两套方案共用的平台停了，书店还能接多少报名？](heitiane/references/capabilities/stress-dependencies.md) |
+| [<img src="assets/readme/cloth-05.svg" width="25" align="middle" alt="">哈萨比斯：谷歌AI之脑](hasabisigugeAIzhinao/SKILL.md)　<sub>14&nbsp;张</sub> | [怎样把长期难题排成可检验的里程碑？](hasabisigugeAIzhinao/references/capabilities/plan-research-milestones.md) |
+| [<img src="assets/readme/cloth-06.svg" width="25" align="middle" alt="">马斯克原理](makesiyuanli/SKILL.md)　<sub>20&nbsp;张</sub> | [怎样用总效用比较候选项目？](makesiyuanli/references/capabilities/compare-benefit.md) |
 
 《潜意识》和《潜意识之门》的练习限于自愿的日常反思。《我的奋斗》仅供历史批判研读、史料校勘与宣传识读。
 

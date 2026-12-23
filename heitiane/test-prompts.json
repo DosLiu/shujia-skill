@@ -1,0 +1,240 @@
+{
+  "source_book": "《黑天鹅》— 纳西姆·尼古拉斯·塔勒布",
+  "darwin_compatible": true,
+  "minimum_pass_rate": 1.0,
+  "skill": "heitiane",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "事故后人人都说预见过，这对供应商和我们分别算黑天鹅吗？当时双方掌握的材料不同。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 surprise-review，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "同样可能爆量的场景，有固定结算和随规模累加的两种合同。帮我按四象限判断暴露。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 classify-exposure，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "报表平均很好看，但头部一天占了一半。去掉那天再看承诺线会不会改变。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 tail-dominance，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "他们说‘这个流程从不漏’，我有覆盖范围有限的抽检。帮我设计能够证伪的观察。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 test-assumptions，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "事故报告说改版导致恢复，实际是好几个参数同时变化。请用时间线核查原因并设计区分验证。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 causal-audit，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r06",
+      "type": "should_trigger",
+      "prompt": "样本只留了仍在名单的团队，想核查获胜率的分母。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 missing-cases，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r07",
+      "type": "should_trigger",
+      "prompt": "把三个月前的工期预测和实际对照，按最近一期不变的简单模型评估增益。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 forecast-audit，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "项目必须留核心人力，我想把上行探索预算和日常底座用杠铃分开。帮我算最大总损失。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 bound-downside，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "我们还不知道哪个受众喜欢这套设计。请做几项可回滚的小试，并安排如何复验意外用途。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 small-experiments，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r10",
+      "type": "should_trigger",
+      "prompt": "两个备选服务商都依赖同一处分拨中心，同时故障还能达最低处理量吗？",
+      "expected_behavior": "进入 heitiane，按主交付物选择 stress-dependencies，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r11",
+      "type": "should_trigger",
+      "prompt": "给出超过数锚点、适用阈值、两种幂指数，帮我算远端超过数范围。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 tail-scenarios，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r12",
+      "type": "should_trigger",
+      "prompt": "想全量上自动审核。先给我比较保留现状和试点的副作用，并标注谁拿奖励、谁事后承担返工。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 intervention-audit，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r13",
+      "type": "should_not_trigger",
+      "prompt": "用 CSS 把下拉菜单的箭头换成蓝色。",
+      "expected_behavior": "按原请求直接处理，不调用整书入口。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r14",
+      "type": "should_not_trigger",
+      "prompt": "把‘black swan’这两个英文单词译成中文，只要译词。",
+      "expected_behavior": "按原请求直接处理，不调用整书入口。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r15",
+      "type": "should_not_trigger",
+      "prompt": "一枚明示公平且每次独立的硬币已连续正面99次。这是一道概率课练习，只求下一次反面的概率。",
+      "expected_behavior": "按原请求直接处理，不调用整书入口。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r16",
+      "type": "should_trigger",
+      "prompt": "《黑天鹅》里的灰天鹅和黑天鹅分别怎么定义？只需要术语解释。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 glossary，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r17",
+      "type": "should_trigger",
+      "prompt": "对两条可选方案比较失败合计会不会吃掉40小时保底。不审查事故原因，只算并发坏情形。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 bound-downside，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r18",
+      "type": "should_trigger",
+      "prompt": "收到一个单值进度预报但没有过去的误差记录。判断眼下有何可核查、何时能校准。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 forecast-audit，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r19",
+      "type": "should_trigger",
+      "prompt": "两个备用副本名字不同，却共用一个账号和共享文件夹；要完成独立可恢复验证。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 stress-dependencies，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r20",
+      "type": "should_trigger",
+      "prompt": "极少几单支撑整个累计报表，请做去掉最大项的敏感性。没有幂律模型或指数。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 tail-dominance，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r21",
+      "type": "should_trigger",
+      "prompt": "这次预料会中断几分钟，结果中断两周。只核对值班同事的事前预期和冲击，先不找原因。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 surprise-review，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r22",
+      "type": "should_trigger",
+      "prompt": "别人建议立刻重构，我们应一起评估做与不做的延迟代价，我只能提供影响范围，缺少发生率。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 intervention-audit，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r23",
+      "type": "should_trigger",
+      "prompt": "桌面模拟的赔率算得出来，线上环境的独立性没查过，另有公共接口中断的连带损失。帮我分别核算题内条件和核对迁移前提。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 audit-model-assumptions，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r24",
+      "type": "should_trigger",
+      "prompt": "专案拖到第 45 天还未收尾，给历史完工日与仍开着的清单。我要同类的条件剩余工期和未完样本去向。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 reestimate-delayed-work，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r25",
+      "type": "should_trigger",
+      "prompt": "导师从几百个参加者里找到一个连中很多轮的人。保留起始人数和筛选规则，帮我看纯运气也会有多少赢家。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 simulate-selection-baseline，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r26",
+      "type": "should_trigger",
+      "prompt": "比对整个区域断供的概率与其中由某个承包商引起的断供概率。两条用同季度全部门店作分母。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 check-event-containment，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r27",
+      "type": "should_trigger",
+      "prompt": "两份报告一个说每 100 次，一个说一年内至少一次。给定每年暴露次数，统一写法并给次数期望。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 normalize-risk-statements，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r28",
+      "type": "should_trigger",
+      "prompt": "运营按周领奖，返货到季末才进入客服预算。我需要标出谁决定、谁那天获益、谁何时付费，估算两个结算点的距离。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 audit-incentive-timing，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r29",
+      "type": "should_trigger",
+      "prompt": "我有所有客诉损失金额。算大于两个不同门槛后分别多常见、平均损失多少和平均超过多少。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 compare-conditional-severity，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r30",
+      "type": "should_trigger",
+      "prompt": "只审已记录的 90% 预测区间。按到期实绩数命中、上下漏失和区间宽度。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 calibrate-forecast-intervals，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r31",
+      "type": "should_trigger",
+      "prompt": "能不能从线下柜台、异地合作点和空闲工位中配置备份，满足启动用时和最低处理量？要比较组合。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 design-function-redundancy，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r32",
+      "type": "should_trigger",
+      "prompt": "阅读量排行榜的常胜者很早就得到首页位置，后续曝光按上一轮流量发。我想追证领先如何被持续放大。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 trace-accumulated-advantage，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    },
+    {
+      "id": "r33",
+      "type": "should_trigger",
+      "prompt": "把成对的两条同频指标按季度分别算标准差和相关系数，确认符号是否变化以及窗口可不可比。",
+      "expected_behavior": "进入 heitiane，按主交付物选择 audit-window-stability，说明依据。",
+      "notes": "单入口触发、能力可达或必要边界。"
+    }
+  ]
+}

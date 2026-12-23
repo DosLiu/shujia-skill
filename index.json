@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-23",
-  "totalBooks": 19,
+  "totalBooks": 20,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1029,6 +1029,58 @@
       "nonTriggers": [
         "纯翻译或文案校对且没有明确获客、承接或业务目标",
         "专门做 ICE 排序、北极星指标或产品价值门槛试验时优先看《增长黑客》"
+      ]
+    },
+    {
+      "bookId": "heitiane",
+      "title": "黑天鹅",
+      "fullTitle": "黑天鹅：如何应对不可预知的未来",
+      "author": "[美] 纳西姆·尼古拉斯·塔勒布",
+      "category": "thinking",
+      "domain": "不确定性、尾部风险与稳健决策",
+      "capabilityCount": 23,
+      "files": [
+        "heitiane/SKILL.md"
+      ],
+      "optionalFiles": [
+        "heitiane/references/cheatsheet.md",
+        "heitiane/DIGEST.md",
+        "heitiane/READING_AUDIT.md"
+      ],
+      "brief": "复原事前能知道什么，检查预测、样本和模型的适用条件，找出极端损失与共同故障，再用限损、独立冗余和可回滚试验处理不确定性。",
+      "aliases": [
+        "黑天鹅",
+        "黑天鹅：如何应对不可预知的未来",
+        "塔勒布黑天鹅",
+        "塔勒布",
+        "The Black Swan"
+      ],
+      "strongTerms": [
+        "黑天鹅事件",
+        "灰天鹅",
+        "平均斯坦",
+        "极端斯坦",
+        "第四象限",
+        "游戏谬误",
+        "沉默的证据",
+        "叙述谬误",
+        "反图书馆",
+        "杠铃策略",
+        "尾部风险"
+      ],
+      "sceneTerms": [
+        "谁在事前预料到这个幅度",
+        "去掉最大值结论还成立吗",
+        "只看成功者怎么补分母",
+        "项目拖期后还剩多久",
+        "历史预测区间有没有覆盖",
+        "备份共用平台停机会怎样",
+        "两项试验一起失败会损失多少",
+        "怎么划出不可损失的底线"
+      ],
+      "nonTriggers": [
+        "仅按题目给定的规则求数学答案",
+        "仅翻译黑天鹅一词或处理文档排版"
       ]
     }
   ]

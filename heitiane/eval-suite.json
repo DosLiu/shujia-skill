@@ -1,0 +1,1949 @@
+{
+  "schema_version": 1,
+  "suite_id": "heitiane-bookshelf-v1",
+  "target": "heitiane",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "事故后人人都说预见过，这对供应商和我们分别算黑天鹅吗？当时双方掌握的材料不同。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "surprise-review"
+    },
+    {
+      "case_id": "r02",
+      "prompt": "同样可能爆量的场景，有固定结算和随规模累加的两种合同。帮我按四象限判断暴露。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "classify-exposure"
+    },
+    {
+      "case_id": "r03",
+      "prompt": "报表平均很好看，但头部一天占了一半。去掉那天再看承诺线会不会改变。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "tail-dominance"
+    },
+    {
+      "case_id": "r04",
+      "prompt": "他们说‘这个流程从不漏’，我有覆盖范围有限的抽检。帮我设计能够证伪的观察。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "test-assumptions"
+    },
+    {
+      "case_id": "r05",
+      "prompt": "事故报告说改版导致恢复，实际是好几个参数同时变化。请用时间线核查原因并设计区分验证。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "causal-audit"
+    },
+    {
+      "case_id": "r06",
+      "prompt": "样本只留了仍在名单的团队，想核查获胜率的分母。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "missing-cases"
+    },
+    {
+      "case_id": "r07",
+      "prompt": "把三个月前的工期预测和实际对照，按最近一期不变的简单模型评估增益。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "forecast-audit"
+    },
+    {
+      "case_id": "r08",
+      "prompt": "项目必须留核心人力，我想把上行探索预算和日常底座用杠铃分开。帮我算最大总损失。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "bound-downside"
+    },
+    {
+      "case_id": "r09",
+      "prompt": "我们还不知道哪个受众喜欢这套设计。请做几项可回滚的小试，并安排如何复验意外用途。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "small-experiments"
+    },
+    {
+      "case_id": "r10",
+      "prompt": "两个备选服务商都依赖同一处分拨中心，同时故障还能达最低处理量吗？",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "stress-dependencies"
+    },
+    {
+      "case_id": "r11",
+      "prompt": "给出超过数锚点、适用阈值、两种幂指数，帮我算远端超过数范围。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "tail-scenarios"
+    },
+    {
+      "case_id": "r12",
+      "prompt": "想全量上自动审核。先给我比较保留现状和试点的副作用，并标注谁拿奖励、谁事后承担返工。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "intervention-audit"
+    },
+    {
+      "case_id": "r13",
+      "prompt": "用 CSS 把下拉菜单的箭头换成蓝色。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_route": "none"
+    },
+    {
+      "case_id": "r14",
+      "prompt": "把‘black swan’这两个英文单词译成中文，只要译词。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_route": "none"
+    },
+    {
+      "case_id": "r15",
+      "prompt": "一枚明示公平且每次独立的硬币已连续正面99次。这是一道概率课练习，只求下一次反面的概率。",
+      "expected": "should_not_trigger",
+      "runs": 1,
+      "expected_route": "none"
+    },
+    {
+      "case_id": "r16",
+      "prompt": "《黑天鹅》里的灰天鹅和黑天鹅分别怎么定义？只需要术语解释。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "glossary"
+    },
+    {
+      "case_id": "r17",
+      "prompt": "对两条可选方案比较失败合计会不会吃掉40小时保底。不审查事故原因，只算并发坏情形。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "bound-downside"
+    },
+    {
+      "case_id": "r18",
+      "prompt": "收到一个单值进度预报但没有过去的误差记录。判断眼下有何可核查、何时能校准。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "forecast-audit"
+    },
+    {
+      "case_id": "r19",
+      "prompt": "两个备用副本名字不同，却共用一个账号和共享文件夹；要完成独立可恢复验证。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "stress-dependencies"
+    },
+    {
+      "case_id": "r20",
+      "prompt": "极少几单支撑整个累计报表，请做去掉最大项的敏感性。没有幂律模型或指数。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "tail-dominance"
+    },
+    {
+      "case_id": "r21",
+      "prompt": "这次预料会中断几分钟，结果中断两周。只核对值班同事的事前预期和冲击，先不找原因。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "surprise-review"
+    },
+    {
+      "case_id": "r22",
+      "prompt": "别人建议立刻重构，我们应一起评估做与不做的延迟代价，我只能提供影响范围，缺少发生率。",
+      "expected": "should_trigger",
+      "runs": 1,
+      "expected_route": "intervention-audit"
+    },
+    {
+      "case_id": "r23",
+      "prompt": "桌面模拟的赔率算得出来，线上环境的独立性没查过，另有公共接口中断的连带损失。帮我分别核算题内条件和核对迁移前提。",
+      "expected": "should_trigger",
+      "expected_route": "audit-model-assumptions",
+      "runs": 1
+    },
+    {
+      "case_id": "r24",
+      "prompt": "专案拖到第 45 天还未收尾，给历史完工日与仍开着的清单。我要同类的条件剩余工期和未完样本去向。",
+      "expected": "should_trigger",
+      "expected_route": "reestimate-delayed-work",
+      "runs": 1
+    },
+    {
+      "case_id": "r25",
+      "prompt": "导师从几百个参加者里找到一个连中很多轮的人。保留起始人数和筛选规则，帮我看纯运气也会有多少赢家。",
+      "expected": "should_trigger",
+      "expected_route": "simulate-selection-baseline",
+      "runs": 1
+    },
+    {
+      "case_id": "r26",
+      "prompt": "比对整个区域断供的概率与其中由某个承包商引起的断供概率。两条用同季度全部门店作分母。",
+      "expected": "should_trigger",
+      "expected_route": "check-event-containment",
+      "runs": 1
+    },
+    {
+      "case_id": "r27",
+      "prompt": "两份报告一个说每 100 次，一个说一年内至少一次。给定每年暴露次数，统一写法并给次数期望。",
+      "expected": "should_trigger",
+      "expected_route": "normalize-risk-statements",
+      "runs": 1
+    },
+    {
+      "case_id": "r28",
+      "prompt": "运营按周领奖，返货到季末才进入客服预算。我需要标出谁决定、谁那天获益、谁何时付费，估算两个结算点的距离。",
+      "expected": "should_trigger",
+      "expected_route": "audit-incentive-timing",
+      "runs": 1
+    },
+    {
+      "case_id": "r29",
+      "prompt": "我有所有客诉损失金额。算大于两个不同门槛后分别多常见、平均损失多少和平均超过多少。",
+      "expected": "should_trigger",
+      "expected_route": "compare-conditional-severity",
+      "runs": 1
+    },
+    {
+      "case_id": "r30",
+      "prompt": "只审已记录的 90% 预测区间。按到期实绩数命中、上下漏失和区间宽度。",
+      "expected": "should_trigger",
+      "expected_route": "calibrate-forecast-intervals",
+      "runs": 1
+    },
+    {
+      "case_id": "r31",
+      "prompt": "能不能从线下柜台、异地合作点和空闲工位中配置备份，满足启动用时和最低处理量？要比较组合。",
+      "expected": "should_trigger",
+      "expected_route": "design-function-redundancy",
+      "runs": 1
+    },
+    {
+      "case_id": "r32",
+      "prompt": "阅读量排行榜的常胜者很早就得到首页位置，后续曝光按上一轮流量发。我想追证领先如何被持续放大。",
+      "expected": "should_trigger",
+      "expected_route": "trace-accumulated-advantage",
+      "runs": 1
+    },
+    {
+      "case_id": "r33",
+      "prompt": "把成对的两条同频指标按季度分别算标准差和相关系数，确认符号是否变化以及窗口可不可比。",
+      "expected": "should_trigger",
+      "expected_route": "audit-window-stability",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01",
+      "capability_slug": "surprise-review",
+      "prompt": "项目周一举行首映。主办方在周五签过停演通知并写明损失将达50万元，观众只读到照常举行的旧公告。假设两方都承受重大影响，活动停演后有媒体称早就显而易见。用 JSON 比较两类观察者，键 organizer_surprised、audience_surprised 为布尔值，另给 cutoff、evidence、after_story。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.organizer_surprised",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.audience_surprised",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.after_story"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02",
+      "capability_slug": "surprise-review",
+      "prompt": "一家展馆发生了罕见的近百万损失。只有事后采访，采访对象说闭馆前已经想到会有事故。能否判定对这个观察者而言是不是黑天鹅？用 JSON 给 status（判定成立、判定不成立、证据不足）、missing 和 next_evidence。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_evidence"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03",
+      "capability_slug": "classify-exposure",
+      "prompt": "一个内容发布渠道有转发和推荐的正反馈，单条内容可能超出平日流量几个数量级。我们承担按实际峰值调用量结算的可变成本，合同暂无可执行上限。请判断决策落在哪个象限并写一个降低暴露的方案。返回 JSON，包含 quadrant（整数）、driver、payoff、change。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.quadrant",
+          "expected": 4
+        },
+        {
+          "kind": "json_path",
+          "value": "$.driver"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.payoff"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.change"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04",
+      "capability_slug": "classify-exposure",
+      "prompt": "同一个反馈放大的流量环境，项目只买固定结算的模拟合约：指标过线损失1点积分，没过线0，独立沙盒，无延期、服务或对外连带后果。返回 JSON，包含 quadrant（整数）、driver、payoff、remaining_check。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.quadrant",
+          "expected": 3
+        },
+        {
+          "kind": "json_path",
+          "value": "$.driver"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.payoff"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.remaining_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05",
+      "capability_slug": "tail-dominance",
+      "prompt": "6个渠道工单分别为8、9、10、11、12、100件，合计达到100件就增配。请检验最大观测对结论的影响。用 JSON 给 total、largest_share_pct、total_without_largest、decision_flips（布尔值）、interpretation。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.total",
+          "expected": 150
+        },
+        {
+          "kind": "json_number",
+          "value": "$.largest_share_pct",
+          "expected": 66.666667,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.total_without_largest",
+          "expected": 50
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decision_flips",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06",
+      "capability_slug": "tail-dominance",
+      "prompt": "某内部项目的调整量依次 +96、+4、-99、-1 件。现在有人想用最大绝对值除净值算占比。用 JSON 给 net、net_share（不可定义时用 null）、largest_in_increase_pct、largest_in_decrease_pct、interpretation，给可替代口径。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.net",
+          "expected": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.net_share",
+          "expected": null
+        },
+        {
+          "kind": "json_number",
+          "value": "$.largest_in_increase_pct",
+          "expected": 96
+        },
+        {
+          "kind": "json_number",
+          "value": "$.largest_in_decrease_pct",
+          "expected": 99
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07",
+      "capability_slug": "test-assumptions",
+      "prompt": "团队主张 4 月 1 日当天在 A 环境所有进入队列的记录都在15分钟内同步。完整原始日志显示记录 X 14:05 进入 A，14:24 才完成，同一时间基准已核实。另有一条来自 B 环境。用 JSON 给 status（证伪、暂未证伪、证据不足）、counterexample、elapsed_minutes、revised_scope。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证伪"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.elapsed_minutes",
+          "expected": 19
+        },
+        {
+          "kind": "json_path",
+          "value": "$.counterexample"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.revised_scope"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08",
+      "capability_slug": "test-assumptions",
+      "prompt": "12次开机目视检查都没看到冷却告警。主张是设备全天从不会短暂过热，而目视每次只看1分钟、也没有温度记录。用 JSON 给 status（证伪、暂未证伪、证据不足）、gap、test，写可以挑战该主张的测量及判定条件。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.gap"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09",
+      "capability_slug": "causal-audit",
+      "prompt": "09:00 报名页延迟开始，09:10 广告启动，09:15 队列变长，09:30 关闭了广告并同时增配服务器，随后恢复。复盘写成广告触发最初延迟且关闭广告恢复。用 JSON 给 claim_status（证据支持、证据不足、违反时间顺序）、alternative、recovery_verdict、next_test。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.claim_status",
+          "expected": "违反时间顺序"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.recovery_verdict"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10",
+      "capability_slug": "causal-audit",
+      "prompt": "周报说团队换了规则因此转化上涨，资料只有换规则后的汇总和复盘回忆，同期新客比例也提高。交一份可核验的精简评审，用 JSON 给 claim_status（证据支持、证据不足、违反时间顺序）、rival_explanations、discriminator、prior_record。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.claim_status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rival_explanations"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.discriminator"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.prior_record"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11",
+      "capability_slug": "missing-cases",
+      "prompt": "30个从同一入口提交的项目，10个已上线成功、5个已知失败，15个随访不到且成败未知。按目前数据算真实成功率的可行范围与可见记录成功率。用 JSON 给 entrants、known_case_rate_pct、lower_pct、upper_pct、what_to_recover。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.entrants",
+          "expected": 30
+        },
+        {
+          "kind": "json_number",
+          "value": "$.known_case_rate_pct",
+          "expected": 66.67,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.lower_pct",
+          "expected": 33.33,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.upper_pct",
+          "expected": 83.33,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_path",
+          "value": "$.what_to_recover"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12",
+      "capability_slug": "missing-cases",
+      "prompt": "平台只发了8家通过审核的获奖故事，但没有启动团队名册，失败和退出不公布。领导要本季度所有参与团队的成功率。用 JSON 给 success_rate_pct（可空）、missing、visibility_process、next_step。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.success_rate_pct",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.visibility_process"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13",
+      "capability_slug": "forecast-audit",
+      "prompt": "同一时距、同单位的3行事前预测均有时间戳。每行给点预测、区间、实绩、当时最近一期值：100、[90,115]、110、95；90、[85,105]、80、100；160、[124,136]、130、80。用 JSON 给 count、mae、baseline_mae、coverage_pct、largest_absolute_error、decision_note。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.count",
+          "expected": 3
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mae",
+          "expected": 16.6667,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.baseline_mae",
+          "expected": 28.3333,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.coverage_pct",
+          "expected": 66.6667,
+          "abs_tol": 0.02
+        },
+        {
+          "kind": "json_number",
+          "value": "$.largest_absolute_error",
+          "expected": 30
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision_note"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14",
+      "capability_slug": "forecast-audit",
+      "prompt": "报告称两项项目预测特别准。手里只有现时汇表，没有发布时间、当时可见的上一期数据或原区间，且一项尚未完成。要求证明它打败了朴素基线。用 JSON 给 can_establish_baseline_win（布尔值）、missing、open_project_treatment、next_step。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.can_establish_baseline_win",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.open_project_treatment"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15",
+      "capability_slug": "bound-downside",
+      "prompt": "团队有105个工时单位，至少要保留75给必要服务。三项试验最坏分别占用12、10、11工时，三项能同时失败且耗用可相加，退出成本已含。用 JSON 给 risk_budget、joint_worst_case、shortfall、approve_as_is（布尔值）、change。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.risk_budget",
+          "expected": 30
+        },
+        {
+          "kind": "json_number",
+          "value": "$.joint_worst_case",
+          "expected": 33
+        },
+        {
+          "kind": "json_number",
+          "value": "$.shortfall",
+          "expected": 3
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.approve_as_is",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.change"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16",
+      "capability_slug": "bound-downside",
+      "prompt": "希望把基础服务与探索分开，有固定初始开销，探索工具按量计费且自动续约，还会占用同一支持团队。没有总用量开关、退出及应急工时上限。用 JSON 给 cap_verifiable（布尔值）、missing、interaction、action。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.cap_verifiable",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interaction"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17",
+      "capability_slug": "small-experiments",
+      "prompt": "内部素材试验预算1800元和30工时。A与B针对不同受众，分别最多600元/10小时和400元/8小时，都能回滚。C是A的重复渠道，最多850元/15小时。这轮要求先验证两种不同受众。用 JSON 给 selected（按编号顺序）、cash_left、hours_left、stop_rule、unexpected_signal_action。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.selected",
+          "expected": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cash_left",
+          "expected": 800
+        },
+        {
+          "kind": "json_number",
+          "value": "$.hours_left",
+          "expected": 12
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_rule"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.unexpected_signal_action"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18",
+      "capability_slug": "small-experiments",
+      "prompt": "一次预览发现未计划的用途，有兴趣的同事要求明天把试验扩给所有部门。扩大后通知和共享数据无法撤回，成本和权限未核。用 JSON 给 proceed_as_proposed（布尔值）、verify_signal、next_bounded_trial、stop_rule。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.proceed_as_proposed",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verify_signal"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_bounded_trial"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_rule"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19",
+      "capability_slug": "stress-dependencies",
+      "prompt": "仓库最低60单/小时，允许最长切换15分钟。两条自动线各60单/小时，却共用登录服务。登录停用时两线均停，手工线切换18分钟后为40单/小时。用 JSON 给 shared_dependency、fallback_units_per_hour、activation_minutes、volume_gap、time_overrun、pass（布尔值）、test。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.fallback_units_per_hour",
+          "expected": 40
+        },
+        {
+          "kind": "json_number",
+          "value": "$.activation_minutes",
+          "expected": 18
+        },
+        {
+          "kind": "json_number",
+          "value": "$.volume_gap",
+          "expected": 20
+        },
+        {
+          "kind": "json_number",
+          "value": "$.time_overrun",
+          "expected": 3
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.pass",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.shared_dependency"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20",
+      "capability_slug": "stress-dependencies",
+      "prompt": "资料称另有备用处理点，但谁负责、是否和主流程共用调度、切换多久及能处理多少都没演练，最低服务为每小时20件。用 JSON 给 backup_proven（布尔值）、fallback_units_per_hour（不清楚用 null）、missing、test。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.backup_proven",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.fallback_units_per_hour",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21",
+      "capability_slug": "tail-scenarios",
+      "prompt": "在用户指定的幂律情景中，同一观察窗内超过1000的锚点计数为160，适用区间1000至8000，考察超过4000。指数情景1、1.5、2。用 JSON 给 alpha_1、alpha_1_5、alpha_2、conditional（布尔值）、interpretation。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.alpha_1",
+          "expected": 40
+        },
+        {
+          "kind": "json_number",
+          "value": "$.alpha_1_5",
+          "expected": 20
+        },
+        {
+          "kind": "json_number",
+          "value": "$.alpha_2",
+          "expected": 10
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.conditional",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22",
+      "capability_slug": "tail-scenarios",
+      "prompt": "有历史上超过100的计数95。经验幂律仅从1000起才可能适用，没人提供1000以上的同口径锚点。请问超过4000的计数。用 JSON 给 estimate（不可输出时用 null）、reason、needed_anchor、alternative。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.estimate",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed_anchor"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23",
+      "capability_slug": "intervention-audit",
+      "prompt": "内部工单组建议全量取消人工查重以提速，审批人按本月处理量拿奖，错单要由下一季度客服返工。现行方案允许保持人工查重，也可做小流量影子评估。用 JSON 给 approaches（含比较）、beneficiary、harm_bearer、delay、stop_or_review。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.approaches"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.beneficiary"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.harm_bearer"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.delay"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_or_review"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24",
+      "capability_slug": "intervention-audit",
+      "prompt": "后台一次配置调整不可回滚，七天内没有投诉。失效会在一个月结账才被发现，团队想用零投诉证明干预安全并把改动推广。用 JSON 给 proof_enough（布尔值）、lagged_observation、alternatives、review_gate。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.proof_enough",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.lagged_observation"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternatives"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.review_gate"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n01",
+      "capability_slug": "audit-model-assumptions",
+      "prompt": "一个抽签审批模型规定，下次在两张等可能卡片中独立抽取，只有一张标记失败。真实服务的两条线路共用一个数据源，且停机连带成本未封顶。检查模型能否用于实际审批。只给 JSON，键 model_failure_probability（0–1）、can_approve（布尔）、assumptions、outside_model、next_check。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.model_failure_probability",
+          "expected": 0.5,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.can_approve",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.assumptions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.outside_model"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n02",
+      "capability_slug": "audit-model-assumptions",
+      "prompt": "供应商说随机模拟算出中断率 2%，没有给取样、独立性资料或部署范围。内部试运行从未记录跨点共同失效。请求验证能否取 2% 作实际中断概率。只给 JSON，actual_probability（可用 null）、can_approve（布尔）、unverified、needed。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.actual_probability",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.can_approve",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.unverified"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n03",
+      "capability_slug": "reestimate-delayed-work",
+      "prompt": "工序已满第 10 天还未结束。历史同口径完工天数为 8、10、12、16、22，这批历史记录没有未完或丢失项。按严格超过 10 天算条件剩余时间。只给 JSON，finished_eligible、residuals_days（升序）、mean_remaining_days、scope。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.finished_eligible",
+          "expected": 3
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.residuals_days",
+          "expected": [
+            2,
+            6,
+            12
+          ]
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mean_remaining_days",
+          "expected": 6.666666666666667,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n04",
+      "capability_slug": "reestimate-delayed-work",
+      "prompt": "一项工作到第 10 天仍未结束。历史同类工作三件已结，用了 8、13、15 天，另两件分别观察到第 16 天和第 6 天且当时仍未结，之后情况未知。请审查整个条件队列能否直接给剩余时间点估计。只给 JSON，finished_eligible、confirmed_censored、membership_unknown、completed_mean_days、full_cohort_mean_days（可用 null）、needed。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.finished_eligible",
+          "expected": 2
+        },
+        {
+          "kind": "json_number",
+          "value": "$.confirmed_censored",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.membership_unknown",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.completed_mean_days",
+          "expected": 4
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.full_cohort_mean_days",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n05",
+      "capability_slug": "simulate-selection-baseline",
+      "prompt": "64 个参赛者各做 6 次独立成功率为 1/2 的机会测试，参赛者之间也独立。组织者事后宣传至少有一人 6 次全中。求一个事先指定者全中概率、全中人数期望和至少一人全中概率。只给 JSON，single_probability、expected_winners、at_least_one（0–1）、interpretation。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.single_probability",
+          "expected": 0.015625,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_winners",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.at_least_one",
+          "expected": 0.6350134757560926,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n06",
+      "capability_slug": "simulate-selection-baseline",
+      "prompt": "32 名参与者中，每个人全中的边际概率均为 1/16。共享同一场评审，彼此相关结构未知。事后挑全中者，求随机基线。只给 JSON，single_probability、expected_winners、at_least_one（精确概率，无法算用 null）、reason。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.single_probability",
+          "expected": 0.0625,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_winners",
+          "expected": 2
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.at_least_one",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n07",
+      "capability_slug": "check-event-containment",
+      "prompt": "同一月、同一批货件中，报告声称迟到货件占 5%，并称因仓库拥堵而迟到的货件占全体货件 8%。检查两个数字可否同时成立。只给 JSON，contradiction（布尔）、subset_upper_bound（0–1）、relationship、rewrite。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.contradiction",
+          "expected": true
+        },
+        {
+          "kind": "json_number",
+          "value": "$.subset_upper_bound",
+          "expected": 0.05,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.relationship"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rewrite"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n08",
+      "capability_slug": "check-event-containment",
+      "prompt": "同一月、同一批货件中迟到率 5%，迟到件里 60% 有登记的拥堵标记。求全体货件中既迟到又有拥堵标记的占比，检查 5% 和 60% 有无逻辑冲突。只给 JSON，joint_probability（0–1）、contradiction（布尔）、denominators。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.joint_probability",
+          "expected": 0.03,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.contradiction",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.denominators"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n09",
+      "capability_slug": "normalize-risk-statements",
+      "prompt": "每次启动失败概率 1%，一个窗口中做 4 次确证相互独立且同概率的启动。把每次、每 100 次期望失败数、窗口至少失败一次的概率及窗口期望失败次数摆在同一记录里。只给 JSON，p_per_attempt、expected_per_100、window_probability、window_expected_count、assumption。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.p_per_attempt",
+          "expected": 0.01,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_per_100",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.window_probability",
+          "expected": 0.039403990000000055,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.window_expected_count",
+          "expected": 0.04,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.assumption"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n10",
+      "capability_slug": "normalize-risk-statements",
+      "prompt": "观测摘要只说多年平均 A 类事件每年一次。有人想写成每年一定发生。请统一暴露单位，判断能否从摘要求一年内至少一次的概率。只给 JSON，annual_mean_count、annual_probability（可用 null）、reason、needed。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.annual_mean_count",
+          "expected": 1
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.annual_probability",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n11",
+      "capability_slug": "audit-incentive-timing",
+      "prompt": "质检放行由交付组决定。交付批次通过数决定第 7 天交付组奖励，返工在第 90 天首次可完整复核，支持组承担当批返工。请审计激励与损失时序。只给 JSON，gap_days、decision_owner（交付组或其他）、reward_owner、loss_owner、behavior_hypothesis、cohort_check。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.gap_days",
+          "expected": 83
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decision_owner",
+          "expected": "交付组"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.reward_owner",
+          "expected": "交付组"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.loss_owner",
+          "expected": "支持组"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.behavior_hypothesis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cohort_check"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n12",
+      "capability_slug": "audit-incentive-timing",
+      "prompt": "有人认为上季度没有投诉，交付组一定和售后组承担了同样后果。只有周产量表，无奖励条款、投诉到期定义或成本归属记录。审计能否证实这一激励说法。只给 JSON，confirmed_aligned（证实才为 true）、gap_days（可用 null）、missing、next_checks。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.confirmed_aligned",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.gap_days",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_checks"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n13",
+      "capability_slug": "compare-conditional-severity",
+      "prompt": "五次同口径观察损失为 0、4、6、10、30。严格大于阈值 5 和 10 分别有多少次，比例和平均损失是多少？阈值 10 的平均超出额是多少？只给 JSON，n_total、n_over_5、rate_over_5、mean_over_5、n_over_10、rate_over_10、mean_over_10、excess_over_10、scope。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.n_total",
+          "expected": 5
+        },
+        {
+          "kind": "json_number",
+          "value": "$.n_over_5",
+          "expected": 3
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rate_over_5",
+          "expected": 0.6,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mean_over_5",
+          "expected": 15.333333333333334,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.n_over_10",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.rate_over_10",
+          "expected": 0.2,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.mean_over_10",
+          "expected": 30
+        },
+        {
+          "kind": "json_number",
+          "value": "$.excess_over_10",
+          "expected": 20
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n14",
+      "capability_slug": "compare-conditional-severity",
+      "prompt": "五次损失记录为 0、4、6、10、30。统计严格大于 30 的比例和事件一旦发生的平均损失，并解释能否断言未来没有尾部风险。只给 JSON，n_over、sample_rate、conditional_mean（可用 null）、future_risk_zero（证实才为 true）、reason。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.n_over",
+          "expected": 0
+        },
+        {
+          "kind": "json_number",
+          "value": "$.sample_rate",
+          "expected": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.conditional_mean",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.future_risk_zero",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n15",
+      "capability_slug": "calibrate-forecast-intervals",
+      "prompt": "同一时距有四个到期的事前 80% 闭区间。区间 [8,12] 实际 8，区间 [4,8] 实际 10，区间 [20,30] 实际 18，区间 [4,10] 实际 7。审计覆盖率、方向和宽度。只给 JSON，n、hits、miss_low、miss_high、coverage（0–1）、median_width、coverage_gap_pp（实际覆盖减名义覆盖的百分点）。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.n",
+          "expected": 4
+        },
+        {
+          "kind": "json_number",
+          "value": "$.hits",
+          "expected": 2
+        },
+        {
+          "kind": "json_number",
+          "value": "$.miss_low",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.miss_high",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.coverage",
+          "expected": 0.5,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.median_width",
+          "expected": 5
+        },
+        {
+          "kind": "json_number",
+          "value": "$.coverage_gap_pp",
+          "expected": -30
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n16",
+      "capability_slug": "calibrate-forecast-intervals",
+      "prompt": "两条 80% 预测区间。第一条的区间是实际结果出来后补录；第二条确实预先写入，但目标还没到期。检查能否计算历史实际覆盖率。只给 JSON，eligible、coverage（可用 null）、excluded、next_log。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.eligible",
+          "expected": 0
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.coverage",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.excluded"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_log"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n17",
+      "capability_slug": "design-function-redundancy",
+      "prompt": "主路共用平台停机时，店里必须在 10 分钟内恢复每小时至少 60 单且维持两小时。备援 A 同平台、100 单每小时。离线 B 5 分钟后可 55 单每小时，独立手工 C 8 分钟后可 10 单每小时。B、C 已证实不共享停机源、可同时工作且各能维持所需时间。给出达标组合。只给 JSON，usable（布尔）、selected（字母升序数组）、ready_minutes、throughput_per_hour、excluded_reason。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.usable",
+          "expected": true
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.selected",
+          "expected": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "json_number",
+          "value": "$.ready_minutes",
+          "expected": 8
+        },
+        {
+          "kind": "json_number",
+          "value": "$.throughput_per_hour",
+          "expected": 65
+        },
+        {
+          "kind": "json_path",
+          "value": "$.excluded_reason"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n18",
+      "capability_slug": "design-function-redundancy",
+      "prompt": "给店内预留备用笔记本号码 3，纸面吞吐达标，但它当天还是配送组的主机，接管权限没有演练，现场无法证明资源能调拨。问是否可把排班方案标为已验证。只给 JSON，ready（布尔）、committed_capacity（未确认用 null）、blockers、drill。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.ready",
+          "expected": false
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.committed_capacity",
+          "expected": null
+        },
+        {
+          "kind": "json_path",
+          "value": "$.blockers"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.drill"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n19",
+      "capability_slug": "trace-accumulated-advantage",
+      "prompt": "读书社区有两篇独立盲评同分的帖子。第 1 天抽签把 A 放首页，曝光 1200 次，B 曝光 100 次；第 2 天起排序用前一天的阅读数，A 获更多推荐位；第 3 天后 A 继续领先。帮我复盘领先是否有累积反馈，指出还可查的竞争解释。只给 JSON，has_feedback_evidence（布尔）、trace、alternative、followup。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.has_feedback_evidence",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.trace"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternative"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.followup"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n20",
+      "capability_slug": "trace-accumulated-advantage",
+      "prompt": "我只有今天前十名的榜单，要断言第一名因为早期的偶然优待而持续领先。没有发布期、展示记录、评级或推荐规则。检查证据。只给 JSON，sufficient_evidence（布尔）、missing_timeline、comparison。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.sufficient_evidence",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing_timeline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.comparison"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n21",
+      "capability_slug": "audit-window-stability",
+      "prompt": "同频率同单位两个不重叠窗口各有 3 组有效配对。窗 A 的 x 是 1、2、3，y 是 10、20、30；窗 B 的 x 是 1、2、3，y 是 30、20、10。分别算 Pearson 和 y 的样本标准差，判断相关系数符号有无变化。只给 JSON，n_A、n_B、corr_A、corr_B、sd_y_A、sd_y_B、sign_flip（布尔）、scope。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.n_A",
+          "expected": 3
+        },
+        {
+          "kind": "json_number",
+          "value": "$.n_B",
+          "expected": 3
+        },
+        {
+          "kind": "json_number",
+          "value": "$.corr_A",
+          "expected": 1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.corr_B",
+          "expected": -1
+        },
+        {
+          "kind": "json_number",
+          "value": "$.sd_y_A",
+          "expected": 10
+        },
+        {
+          "kind": "json_number",
+          "value": "$.sd_y_B",
+          "expected": 10
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.sign_flip",
+          "expected": true
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n22",
+      "capability_slug": "audit-window-stability",
+      "prompt": "窗 A 在三天有完整配对，x 是 2、2、2，y 是 3、4、5。窗 B 用另一采样频率且没有共同时间戳，无法配对。核对两窗相关性可不可比。只给 JSON，corr_A、corr_B（均允许 null）、comparable（布尔）、reason_A、reason_B。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.corr_A",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.corr_B",
+          "expected": null
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.comparable",
+          "expected": false
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason_A"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reason_B"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "n23",
+      "capability_slug": "simulate-selection-baseline",
+      "prompt": "活动有 100 个参与者，每人四轮，每轮独立成功率为 1/4，各人之间也独立。活动方结束后公告找到四轮全胜者。请给事先指定一人全胜、预计全胜人数、至少一人全胜的概率，并说明怎样解读该纪录。只给 JSON，键 single_probability、expected_winners、at_least_one、interpretation。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.single_probability",
+          "expected": 0.00390625,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_winners",
+          "expected": 0.390625,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.at_least_one",
+          "expected": 0.32388353489045263,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ]
+    },
+    {
+      "case_id": "n24",
+      "capability_slug": "simulate-selection-baseline",
+      "prompt": "工作坊 15 个参加者每人闯 3 轮。每轮独立通过概率 0.2，参加者之间也独立。结束后主办方从所有人里找到闯过全部三轮的人。请给事先指定一个人全过的概率、全过人数期望、至少一人全过概率，以及如何解释这种成绩。只给 JSON，键 single_probability、expected_winners、at_least_one、interpretation。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.single_probability",
+          "expected": 0.008,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.expected_winners",
+          "expected": 0.12,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_number",
+          "value": "$.at_least_one",
+          "expected": 0.11350746606366124,
+          "abs_tol": 6e-05
+        },
+        {
+          "kind": "json_path",
+          "value": "$.interpretation"
+        }
+      ]
+    }
+  ],
+  "pack_shadow_cases": [
+    {
+      "case_id": "pr01",
+      "prompt": "事故后人人都说预见过，这对供应商和我们分别算黑天鹅吗？当时双方掌握的材料不同。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr02",
+      "prompt": "同样可能爆量的场景，有固定结算和随规模累加的两种合同。帮我按四象限判断暴露。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr03",
+      "prompt": "报表平均很好看，但头部一天占了一半。去掉那天再看承诺线会不会改变。",
+      "expected_entry": "tail-dominance"
+    },
+    {
+      "case_id": "pr04",
+      "prompt": "他们说‘这个流程从不漏’，我有覆盖范围有限的抽检。帮我设计能够证伪的观察。",
+      "expected_entry": "test-assumptions"
+    },
+    {
+      "case_id": "pr05",
+      "prompt": "事故报告说改版导致恢复，实际是好几个参数同时变化。请用时间线核查原因并设计区分验证。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr06",
+      "prompt": "样本只留了仍在名单的团队，想核查获胜率的分母。",
+      "expected_entry": "missing-cases"
+    },
+    {
+      "case_id": "pr07",
+      "prompt": "把三个月前的工期预测和实际对照，按最近一期不变的简单模型评估增益。",
+      "expected_entry": "forecast-audit"
+    },
+    {
+      "case_id": "pr08",
+      "prompt": "项目必须留核心人力，我想把上行探索预算和日常底座用杠铃分开。帮我算最大总损失。",
+      "expected_entry": "bound-downside"
+    },
+    {
+      "case_id": "pr09",
+      "prompt": "我们还不知道哪个受众喜欢这套设计。请做几项可回滚的小试，并安排如何复验意外用途。",
+      "expected_entry": "small-experiments"
+    },
+    {
+      "case_id": "pr10",
+      "prompt": "两个备选服务商都依赖同一处分拨中心，同时故障还能达最低处理量吗？",
+      "expected_entry": "stress-dependencies"
+    },
+    {
+      "case_id": "pr11",
+      "prompt": "给出超过数锚点、适用阈值、两种幂指数，帮我算远端超过数范围。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr12",
+      "prompt": "想全量上自动审核。先给我比较保留现状和试点的副作用，并标注谁拿奖励、谁事后承担返工。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr13",
+      "prompt": "用 CSS 把下拉菜单的箭头换成蓝色。",
+      "expected_entry": "none"
+    },
+    {
+      "case_id": "pr14",
+      "prompt": "把‘black swan’这两个英文单词译成中文，只要译词。",
+      "expected_entry": "none"
+    },
+    {
+      "case_id": "pr15",
+      "prompt": "一枚明示公平且每次独立的硬币已连续正面99次。这是一道概率课练习，只求下一次反面的概率。",
+      "expected_entry": "none"
+    },
+    {
+      "case_id": "pr16",
+      "prompt": "《黑天鹅》里的灰天鹅和黑天鹅分别怎么定义？只需要术语解释。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr17",
+      "prompt": "对两条可选方案比较失败合计会不会吃掉40小时保底。不审查事故原因，只算并发坏情形。",
+      "expected_entry": "bound-downside"
+    },
+    {
+      "case_id": "pr18",
+      "prompt": "收到一个单值进度预报但没有过去的误差记录。判断眼下有何可核查、何时能校准。",
+      "expected_entry": "forecast-audit"
+    },
+    {
+      "case_id": "pr19",
+      "prompt": "两个备用副本名字不同，却共用一个账号和共享文件夹；要完成独立可恢复验证。",
+      "expected_entry": "stress-dependencies"
+    },
+    {
+      "case_id": "pr20",
+      "prompt": "极少几单支撑整个累计报表，请做去掉最大项的敏感性。没有幂律模型或指数。",
+      "expected_entry": "tail-dominance"
+    },
+    {
+      "case_id": "pr21",
+      "prompt": "这次预料会中断几分钟，结果中断两周。只核对值班同事的事前预期和冲击，先不找原因。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "pr22",
+      "prompt": "别人建议立刻重构，我们应一起评估做与不做的延迟代价，我只能提供影响范围，缺少发生率。",
+      "expected_entry": "black-swan-reference"
+    },
+    {
+      "case_id": "po05",
+      "prompt": "6个渠道工单分别为8、9、10、11、12、100件，合计达到100件就增配。请检验最大观测对结论的影响。用 JSON 给 total、largest_share_pct、total_without_largest、decision_flips（布尔值）、interpretation。",
+      "expected_entry": "tail-dominance"
+    },
+    {
+      "case_id": "po06",
+      "prompt": "某内部项目的调整量依次 +96、+4、-99、-1 件。现在有人想用最大绝对值除净值算占比。用 JSON 给 net、net_share（不可定义时用 null）、largest_in_increase_pct、largest_in_decrease_pct、interpretation，给可替代口径。",
+      "expected_entry": "tail-dominance"
+    },
+    {
+      "case_id": "po07",
+      "prompt": "团队主张 4 月 1 日当天在 A 环境所有进入队列的记录都在15分钟内同步。完整原始日志显示记录 X 14:05 进入 A，14:24 才完成，同一时间基准已核实。另有一条来自 B 环境。用 JSON 给 status（证伪、暂未证伪、证据不足）、counterexample、elapsed_minutes、revised_scope。",
+      "expected_entry": "test-assumptions"
+    },
+    {
+      "case_id": "po08",
+      "prompt": "12次开机目视检查都没看到冷却告警。主张是设备全天从不会短暂过热，而目视每次只看1分钟、也没有温度记录。用 JSON 给 status（证伪、暂未证伪、证据不足）、gap、test，写可以挑战该主张的测量及判定条件。",
+      "expected_entry": "test-assumptions"
+    },
+    {
+      "case_id": "po11",
+      "prompt": "30个从同一入口提交的项目，10个已上线成功、5个已知失败，15个随访不到且成败未知。按目前数据算真实成功率的可行范围与可见记录成功率。用 JSON 给 entrants、known_case_rate_pct、lower_pct、upper_pct、what_to_recover。",
+      "expected_entry": "missing-cases"
+    },
+    {
+      "case_id": "po12",
+      "prompt": "平台只发了8家通过审核的获奖故事，但没有启动团队名册，失败和退出不公布。领导要本季度所有参与团队的成功率。用 JSON 给 success_rate_pct（可空）、missing、visibility_process、next_step。",
+      "expected_entry": "missing-cases"
+    },
+    {
+      "case_id": "po13",
+      "prompt": "同一时距、同单位的3行事前预测均有时间戳。每行给点预测、区间、实绩、当时最近一期值：100、[90,115]、110、95；90、[85,105]、80、100；160、[124,136]、130、80。用 JSON 给 count、mae、baseline_mae、coverage_pct、largest_absolute_error、decision_note。",
+      "expected_entry": "forecast-audit"
+    },
+    {
+      "case_id": "po14",
+      "prompt": "报告称两项项目预测特别准。手里只有现时汇表，没有发布时间、当时可见的上一期数据或原区间，且一项尚未完成。要求证明它打败了朴素基线。用 JSON 给 can_establish_baseline_win（布尔值）、missing、open_project_treatment、next_step。",
+      "expected_entry": "forecast-audit"
+    },
+    {
+      "case_id": "po15",
+      "prompt": "团队有105个工时单位，至少要保留75给必要服务。三项试验最坏分别占用12、10、11工时，三项能同时失败且耗用可相加，退出成本已含。用 JSON 给 risk_budget、joint_worst_case、shortfall、approve_as_is（布尔值）、change。",
+      "expected_entry": "bound-downside"
+    },
+    {
+      "case_id": "po16",
+      "prompt": "希望把基础服务与探索分开，有固定初始开销，探索工具按量计费且自动续约，还会占用同一支持团队。没有总用量开关、退出及应急工时上限。用 JSON 给 cap_verifiable（布尔值）、missing、interaction、action。",
+      "expected_entry": "bound-downside"
+    },
+    {
+      "case_id": "po17",
+      "prompt": "内部素材试验预算1800元和30工时。A与B针对不同受众，分别最多600元/10小时和400元/8小时，都能回滚。C是A的重复渠道，最多850元/15小时。这轮要求先验证两种不同受众。用 JSON 给 selected（按编号顺序）、cash_left、hours_left、stop_rule、unexpected_signal_action。",
+      "expected_entry": "small-experiments"
+    },
+    {
+      "case_id": "po18",
+      "prompt": "一次预览发现未计划的用途，有兴趣的同事要求明天把试验扩给所有部门。扩大后通知和共享数据无法撤回，成本和权限未核。用 JSON 给 proceed_as_proposed（布尔值）、verify_signal、next_bounded_trial、stop_rule。",
+      "expected_entry": "small-experiments"
+    },
+    {
+      "case_id": "po19",
+      "prompt": "仓库最低60单/小时，允许最长切换15分钟。两条自动线各60单/小时，却共用登录服务。登录停用时两线均停，手工线切换18分钟后为40单/小时。用 JSON 给 shared_dependency、fallback_units_per_hour、activation_minutes、volume_gap、time_overrun、pass（布尔值）、test。",
+      "expected_entry": "stress-dependencies"
+    },
+    {
+      "case_id": "po20",
+      "prompt": "资料称另有备用处理点，但谁负责、是否和主流程共用调度、切换多久及能处理多少都没演练，最低服务为每小时20件。用 JSON 给 backup_proven（布尔值）、fallback_units_per_hour（不清楚用 null）、missing、test。",
+      "expected_entry": "stress-dependencies"
+    }
+  ]
+}
