@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-25",
-  "totalBooks": 25,
+  "totalBooks": 26,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1361,6 +1361,56 @@
         "无关著作查询或原书逐字翻译",
         "无关的系统实现与常规编程请求",
         "临床诊断、合同法律裁定或具体投资决定"
+      ]
+    },
+    {
+      "bookId": "shendugongzuo",
+      "title": "深度工作",
+      "fullTitle": "深度工作：如何有效使用每一点脑力",
+      "author": "卡尔·纽波特著 / 宋伟译",
+      "category": "thinking",
+      "domain": "知识工作、专注训练、时间管理与协作",
+      "capabilityCount": 25,
+      "files": [
+        "shendugongzuo/SKILL.md"
+      ],
+      "optionalFiles": [
+        "shendugongzuo/references/cheatsheet.md",
+        "shendugongzuo/DIGEST.md",
+        "shendugongzuo/READING_AUDIT.md",
+        "shendugongzuo/test-results.md"
+      ],
+      "brief": "先判断成果需要的认知深度和响应义务，再用专注时段、技能反馈、工具取舍和沟通规则保障实际交付。",
+      "aliases": [
+        "深度工作：如何有效使用每一点脑力",
+        "Deep Work",
+        "卡尔·纽波特",
+        "Cal Newport"
+      ],
+      "strongTerms": [
+        "深度工作",
+        "浮浅工作预算",
+        "拥抱无聊",
+        "注意力残留",
+        "个人4DX",
+        "完工仪式",
+        "流程导向邮件",
+        "手艺人方法"
+      ],
+      "sceneTerms": [
+        "集中推进复杂成果",
+        "给受打断的日程重排时间块",
+        "带反馈的刻意练习",
+        "按时收工",
+        "估算邮件工时",
+        "评估数字工具的净收益",
+        "减少即时消息和邮件往返",
+        "保留必要的值班响应"
+      ],
+      "nonTriggers": [
+        "与深度工作方法无关的简单事实查询、翻译或常规执行",
+        "需要持久在线的岗位按明确的响应义务和覆盖安排判断",
+        "某条公式的逐字复现与全文复刻"
       ]
     }
   ]

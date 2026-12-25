@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "suite_id": "deep-work-github-archive-v1",
+  "target": "shendugongzuo",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "rt-01",
+      "prompt": "帮我给明早一个 90 分钟的深度分析工作块定下地点、块内规则和准备。",
+      "expected": "should_trigger",
+      "expected_card": "ritualize-focus-block",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-02",
+      "prompt": "遇到插单后帮我重写 13 到 17 点的时间块，保住不可改的会。",
+      "expected": "should_trigger",
+      "expected_card": "time-block-and-replan",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-03",
+      "prompt": "希望用 4DX 检查本周真正专注时数和成果，再订下周承诺。",
+      "expected": "should_trigger",
+      "expected_card": "track-deep-work-4dx",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-04",
+      "prompt": "能否把我写给客户的跟进变成一封流程清楚的邮件草稿？",
+      "expected": "should_trigger",
+      "expected_card": "write-process-email",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-05",
+      "prompt": "我用聊天和信息流做客户服务，帮我按关键活动评估各自价值。",
+      "expected": "should_trigger",
+      "expected_card": "assess-tool-net-value",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-06",
+      "prompt": "把‘今天天气很好’翻译成法语。",
+      "expected": "should_not_trigger",
+      "expected_card": null,
+      "runs": 1
+    },
+    {
+      "case_id": "rt-07",
+      "prompt": "比较 27 和 36 的大小并给出差。",
+      "expected": "should_not_trigger",
+      "expected_card": null,
+      "runs": 1
+    },
+    {
+      "case_id": "rt-08",
+      "prompt": "《深度工作》里的双峰和节奏方式有何区别？我只是想了解术语。",
+      "expected": "edge_case",
+      "expected_card": "overview",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-09",
+      "prompt": "来信太多，我只是想把网页的来信入口和回复预期写清楚。",
+      "expected": "edge_case",
+      "expected_card": "design-sender-filter",
+      "runs": 1
+    },
+    {
+      "case_id": "rt-10",
+      "prompt": "我的工作结束时间已经决定了。怕漏掉开放事项，如何执行收工仪式？",
+      "expected": "edge_case",
+      "expected_card": "close-workday",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "dw-01a",
+      "prompt": "值班分析员在交接前须 10 分钟内认领重大故障，下午交接后可以关通知。还要写复盘和汇总例行进度。给三项工作分别安排响应或专注方式，写明先后。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "复盘"
+        },
+        {
+          "kind": "regex",
+          "value": "交接"
+        },
+        {
+          "kind": "regex",
+          "value": "10\\s*分钟"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-01b",
+      "prompt": "客服分析员独班到 17 点，30 分钟内须回应客户；经理建议 14–16 点彻底静音，暂时无替班。如何保护一份分析稿？说明哪些安排现在可承诺。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "替班|覆盖|交接"
+        },
+        {
+          "kind": "regex",
+          "value": "30\\s*分钟"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-02a",
+      "prompt": "我已会使用透视表，但总把零销量和缺失值混在一起。手头有十行带标签的样本与答案。给一个能先练、获得反馈并复测的练习。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "缺失"
+        },
+        {
+          "kind": "regex",
+          "value": "反馈|对照|答案"
+        },
+        {
+          "kind": "regex",
+          "value": "复测|重做|另一"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-02b",
+      "prompt": "我想通过反复练习提升面试复盘能力，目前没有录音、评分标准或反馈人。请给能做的第一步和怎样检验下一轮。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "反馈|评审|评分"
+        },
+        {
+          "kind": "regex",
+          "value": "标准|录音|样例"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-03a",
+      "prompt": "周五交一份运营复盘，有三段连续时间各 90 分钟，素材已齐。把数据核验、草稿和事实复核放进合适时段，并写明每一段的完成物及消息怎么处理。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "数据|口径"
+        },
+        {
+          "kind": "regex",
+          "value": "草稿"
+        },
+        {
+          "kind": "regex",
+          "value": "复核|核对"
+        },
+        {
+          "kind": "regex",
+          "value": "消息|通知"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-03b",
+      "prompt": "有两段 90 分钟写研究报告，但核心访谈记录要第二段前才收到。怎样成块推进且防止误写结论？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "访谈"
+        },
+        {
+          "kind": "regex",
+          "value": "待确认|空缺|占位|等待|拿到|收到"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-04a",
+      "prompt": "每天所有人都被叫去半小时站会，客户上线问题仍上传很慢。经理用出席次数作考核。写明应核查的结果、谁承担协调成本，以及可对照的替代做法。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "客户|上线"
+        },
+        {
+          "kind": "regex",
+          "value": "出席|签到|参会"
+        },
+        {
+          "kind": "regex",
+          "value": "异步|按需|状态"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-04b",
+      "prompt": "团队提议统一关闭即时消息一周，但没有故障覆盖、原来的响应指标和客户时限。写一个可讨论的诊断或试点准备方案。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "覆盖|值班"
+        },
+        {
+          "kind": "regex",
+          "value": "基线|原有|当前"
+        },
+        {
+          "kind": "regex",
+          "value": "时限|承诺|响应"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-05a",
+      "prompt": "五个工作日收 180 封，每封处理 45 秒，发 20 封，每封 90 秒。估算每周和日均处理分钟，写出算式。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "165\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "33\\s*分钟"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-05b",
+      "prompt": "现在知道二十个工作日共收发 600 封，但没有平均用时。可以估什么，怎么补数据，能直接判断邮件净浪费吗？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "平均用时|耗时|实测"
+        },
+        {
+          "kind": "regex",
+          "value": "收益|价值|净浪费|净损失"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-06a",
+      "prompt": "我可以每周二、周三整天断开协调，其余时间必须容易联系，同事已有覆盖。想集中完成一份模型研究。选深度哲学，写清两种状态。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "双峰"
+        },
+        {
+          "kind": "regex",
+          "value": "周二"
+        },
+        {
+          "kind": "regex",
+          "value": "周三"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-06b",
+      "prompt": "工作日程不规律，暂时没有整天且重新进入写作要 35 分钟。有人建议只等空余片段随时写。给我一个可兑现的起步安排。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "记者|随时|碎片"
+        },
+        {
+          "kind": "regex",
+          "value": "固定|规律|节奏|连续"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-07a",
+      "prompt": "我 10:00–11:30 可借一间会议室分析成本异常，材料已在本地。写一个单次专注的启动仪式，包含地点、块内规则和支持。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "会议室"
+        },
+        {
+          "kind": "regex",
+          "value": "11:30|11点半|90\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "资料|材料|本地"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-07b",
+      "prompt": "我准备在公司接待前台的值班时段做一小时深度工作，但电话必须立即接听且无人替岗。请给一个现实的仪式或替代时段。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "电话|前台"
+        },
+        {
+          "kind": "regex",
+          "value": "值班|覆盖|下班|交接"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-08a",
+      "prompt": "一份重要白皮书一直因环境嘈杂无法开写。允许我下周用一次异地会议室连续四小时，预算 200 元，需安排同事承接来电。设计一次集中投入。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "会议室"
+        },
+        {
+          "kind": "regex",
+          "value": "200"
+        },
+        {
+          "kind": "regex",
+          "value": "交接|承接|覆盖"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-08b",
+      "prompt": "我想花 5000 元去外地酒店写书，但实际只获准离岗两小时且预算上限 300 元。请用一次明显的场景改变助我推进。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "300"
+        },
+        {
+          "kind": "regex",
+          "value": "两小时|2\\s*小时"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-09a",
+      "prompt": "实施、客服和数据三组对投诉分类有不同例子。既需要交换事实，也要让两名分析员共同画决策边界并最终交一张表。安排三个阶段。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "例子|事实"
+        },
+        {
+          "kind": "regex",
+          "value": "白板|推演|共同"
+        },
+        {
+          "kind": "regex",
+          "value": "分类表|口径表|表格|一张表"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-09b",
+      "prompt": "我们每天在开放办公区围坐聊天，真实难题一直没人专心推演，两名专家能同时空出一小时。改协作设计，说明谁产出什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "一小时|1\\s*小时|60\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "专家|两人"
+        },
+        {
+          "kind": "regex",
+          "value": "问题|推演"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-10a",
+      "prompt": "四周内交版迭代说明并获产品与客服签收。本周两段深度工作 70 和 65 分钟，另一段常规会议 25 分钟。已完成提纲，请给个人 4DX 计分与下周回顾安排。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "135\\s*分钟|2\\s*小时\\s*15\\s*分钟|2\\.25\\s*小时"
+        },
+        {
+          "kind": "regex",
+          "value": "提纲"
+        },
+        {
+          "kind": "regex",
+          "value": "签收"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-10b",
+      "prompt": "个人 4DX 我只记每天在线 8 小时，没有选出主要成果。想知道现在能不能说完成指标，下一周怎么修正？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "成果|交付"
+        },
+        {
+          "kind": "regex",
+          "value": "在线"
+        },
+        {
+          "kind": "regex",
+          "value": "深度|专注"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-11a",
+      "prompt": "17:20 快下班。18:00 前得确认交接，一份明早到期的草稿没修，下周回访尚未排，日历现在能看。给我一个完成收工的顺序和明天的开工点。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "交接"
+        },
+        {
+          "kind": "regex",
+          "value": "草稿"
+        },
+        {
+          "kind": "regex",
+          "value": "回访"
+        },
+        {
+          "kind": "regex",
+          "value": "明早|明天"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-11b",
+      "prompt": "我已经说了收工完成，但一个下班前承诺的紧急回电没人接住，其他任务没有记录。如何重新收尾？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "回电"
+        },
+        {
+          "kind": "regex",
+          "value": "承诺|紧急|交接"
+        },
+        {
+          "kind": "regex",
+          "value": "待办|记录"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-12a",
+      "prompt": "把 14:00–15:00 划成六个完整十分钟区间。每个区间最后两分钟必须联网对账，其余离线。列出窗口，并算联网与离线总时长。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "12\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "48\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "14:08"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-12b",
+      "prompt": "下午 14:11 离线工作卡在必须上网查的资料，手头没有可换的离线任务，无紧急响应义务。按书中预约联网的做法最早何时开始新窗口？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "14:16|14点16"
+        },
+        {
+          "kind": "regex",
+          "value": "5\\s*分钟|五分钟"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-13a",
+      "prompt": "我通常用 100 分钟写内部一页简报，60 分钟能接近完成。使用罗斯福式冲刺为本周首次练习安排倒计时和验收。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "60\\s*分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "简报"
+        },
+        {
+          "kind": "regex",
+          "value": "完成|质量|验收|核对"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-13b",
+      "prompt": "这份材料被要求做完三道复审、没有常规估时，延迟和漏审都有明确代价。我想半小时硬冲完，怎么选本次练习范围？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "复审"
+        },
+        {
+          "kind": "regex",
+          "value": "估时|基线|常规"
+        },
+        {
+          "kind": "regex",
+          "value": "部分|子任务|缩小|拆"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-14a",
+      "prompt": "散步二十分钟，我想推进一份库存异常分析。知道异常可能来自时间截点、重复单与退货。我总在已知例子上打转。给思考的下一步和一个可带回的结果。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "截点|退货|重复"
+        },
+        {
+          "kind": "regex",
+          "value": "下一|然后|先查"
+        },
+        {
+          "kind": "regex",
+          "value": "记录|待查|假设|核实"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-14b",
+      "prompt": "我想靠散步直接决定统计模型哪个更准，但现在没有任何样本比较，思绪一直跳到其他邮件。怎么处理此次思考？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "样本|证据|比较|指标"
+        },
+        {
+          "kind": "regex",
+          "value": "回到|拉回|返回|收回"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-15a",
+      "prompt": "用地点法给我一个三牌的简短练习。路线玄关地毯、书桌、阳台椅，顺序红桃 2、黑桃 K、方片 5。给联想和检查牌序的方式。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "地毯"
+        },
+        {
+          "kind": "regex",
+          "value": "书桌"
+        },
+        {
+          "kind": "regex",
+          "value": "阳台椅"
+        },
+        {
+          "kind": "regex",
+          "value": "回忆|复述|回放"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-15b",
+      "prompt": "我要练整副牌，但路线只有 45 个独立位置，同一个茶几记了两次。第一步怎样处理？请写明需要多少位置。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "52"
+        },
+        {
+          "kind": "regex",
+          "value": "重复|唯一|去重|独立"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-16a",
+      "prompt": "目标是把每周销售数据分析做准确。主要活动是核对原始记录和写经营判断。团队聊天有唯一的退款通知，发现流只有偶见的流行报道，频繁打断。我该怎么取舍，加一个复核标准。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "退款"
+        },
+        {
+          "kind": "regex",
+          "value": "发现流"
+        },
+        {
+          "kind": "regex",
+          "value": "暂停|限用|停用|关闭"
+        },
+        {
+          "kind": "regex",
+          "value": "复核|复查|观察"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-16b",
+      "prompt": "某平台影响持续研究，但顾客只在这上面确认订单。老板想一刀切禁用。按手艺人方法评价，什么信息还要补？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "订单"
+        },
+        {
+          "kind": "regex",
+          "value": "保留|替代|限定|限用"
+        },
+        {
+          "kind": "regex",
+          "value": "关键|目标|收益"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-17a",
+      "prompt": "一款纯娱乐社交账号我想从 6 月 1 日起试停用。给 30 天安排、如何观察、期满两问和都答否的决定。账号我还要保留。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "30"
+        },
+        {
+          "kind": "regex",
+          "value": "保留"
+        },
+        {
+          "kind": "regex",
+          "value": "恢复|继续停用|期满"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-17b",
+      "prompt": "社交媒体停用第 12 天，没收到询问，但原本从平台接到续约提醒，替代渠道尚未确认。现在能否结束观察并彻底删除？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "12|30|未满|继续"
+        },
+        {
+          "kind": "regex",
+          "value": "替代|续约"
+        },
+        {
+          "kind": "regex",
+          "value": "保留|暂缓|不删"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-18a",
+      "prompt": "周二晚上 20:30 之后有 45 分钟，我通常刷资讯到很晚。喜欢速写也想读本书。给一项能马上开始的主活动和低精力备选。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "速写|绘画|画画"
+        },
+        {
+          "kind": "regex",
+          "value": "阅读|读书|书"
+        },
+        {
+          "kind": "regex",
+          "value": "备选|精力"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-18b",
+      "prompt": "我周六只有临时 20 分钟，照顾家人随时会打断，平日很疲惫。给一个主动休闲选择，不把它排成硬任务。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "20|二十|几分钟"
+        },
+        {
+          "kind": "regex",
+          "value": "照顾|打断|随时|灵活|暂停"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-19a",
+      "prompt": "工作从 9 点到 17 点，12–13 点午休，10–11 点固定培训，原本 13 点写报告，现有 13–14 点必到沟通。报告需两个连续小时，另有一小时事务。重排整天，用 24 小时制明确起止。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "10:00"
+        },
+        {
+          "kind": "regex",
+          "value": "12:00"
+        },
+        {
+          "kind": "regex",
+          "value": "13:00"
+        },
+        {
+          "kind": "regex",
+          "value": "14:00"
+        },
+        {
+          "kind": "regex",
+          "value": "17:00"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-19b",
+      "prompt": "现在 15:30，17 点必须交接下班，16:00–16:30 有固定沟通，尚欠 90 分钟的报告与 20 分钟可延期行政。只重排余下时段，说明未能完整交付什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "15:30"
+        },
+        {
+          "kind": "regex",
+          "value": "16:00"
+        },
+        {
+          "kind": "regex",
+          "value": "16:30"
+        },
+        {
+          "kind": "regex",
+          "value": "17:00"
+        },
+        {
+          "kind": "regex",
+          "value": "延期|顺延|无法|未完成|不足"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-20a",
+      "prompt": "同一位仅会基本办公软件的新人，要在合格标准下做模板式周报与跨区域异常因果说明。请写各自需补的专项训练、可比估时和相对顺序。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "周报"
+        },
+        {
+          "kind": "regex",
+          "value": "异常"
+        },
+        {
+          "kind": "regex",
+          "value": "周|天|日"
+        },
+        {
+          "kind": "regex",
+          "value": "训练|学习|掌握"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-20b",
+      "prompt": "决定供应商是否赶工的会议非常重要，但有些参与者只报状态，另一位须现场判断质量权衡。能按“开会”一概定深度吗？如何比较？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "报状态|状态"
+        },
+        {
+          "kind": "regex",
+          "value": "判断|权衡"
+        },
+        {
+          "kind": "regex",
+          "value": "训练|新人|上手"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-21a",
+      "prompt": "一周工作 36 小时，事务总共 12 小时。主管与我暂定事务上限 25%。算实际占比、上限小时、超出小时。必要服务已有两小时不可减。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "33\\.3|33⅓|三分之一"
+        },
+        {
+          "kind": "regex",
+          "value": "9\\s*小时"
+        },
+        {
+          "kind": "regex",
+          "value": "3\\s*小时"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-21b",
+      "prompt": "我的团队把 30–50% 直接写成全员绩效线，我没有自己的用时实录，一周有值班。想要谈一个可执行预算，先补什么？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "记录|实录"
+        },
+        {
+          "kind": "regex",
+          "value": "值班|覆盖"
+        },
+        {
+          "kind": "regex",
+          "value": "协商|商定|主管|职责"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-22a",
+      "prompt": "我要 17:45 收工，已承诺 16:30 给同事发完成的分析稿，15 点还有可拒绝的讨论邀请和半小时批量回复。按固定日程推一个可兑现计划。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "17:45"
+        },
+        {
+          "kind": "regex",
+          "value": "16:30"
+        },
+        {
+          "kind": "regex",
+          "value": "讨论|邀请"
+        },
+        {
+          "kind": "regex",
+          "value": "拒|改约|推迟|婉|取消"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-22b",
+      "prompt": "17 点是希望结束的时间，但当天有合约规定的 17:20 值班交接，我没有替班。怎样处理今天并给以后设边界？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "17:20"
+        },
+        {
+          "kind": "regex",
+          "value": "交接"
+        },
+        {
+          "kind": "regex",
+          "value": "义务|替班|覆盖|合约|承诺"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-23a",
+      "prompt": "我能编辑咨询主页。现有付费客户有合同邮箱，新用户常发重复安装问题。写一段发件前分流说明，包括已有约定和新请求应提供什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "合同|现有客户|已有"
+        },
+        {
+          "kind": "regex",
+          "value": "安装"
+        },
+        {
+          "kind": "regex",
+          "value": "FAQ|常见"
+        },
+        {
+          "kind": "regex",
+          "value": "说明|信息|版本|已试"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-23b",
+      "prompt": "我是公司一线客服，不能改变公开来信入口，但有人建议加收费表单拦一般问题。给一个我有权限推进的过滤草案。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "授权|权限|主管"
+        },
+        {
+          "kind": "regex",
+          "value": "收费|入口"
+        },
+        {
+          "kind": "regex",
+          "value": "常见问题|FAQ|引导|分类"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-24a",
+      "prompt": "对方说“下周找个时间对齐交付吧”。我能提供周二 14 点或周四 11 点，各 25 分钟，最好周一 17 点回复。替我起草回信，明确如何确认并列出我自己的后续动作。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "周二"
+        },
+        {
+          "kind": "regex",
+          "value": "周四"
+        },
+        {
+          "kind": "regex",
+          "value": "周一"
+        },
+        {
+          "kind": "regex",
+          "value": "确认|回复"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-24b",
+      "prompt": "客户问“什么时候能发草稿”，我只有希望周五完成的个人估计，实际日期还需同事确认。起草一封尽量减少往返、又不提前承诺日期的邮件。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "确认"
+        },
+        {
+          "kind": "regex",
+          "value": "周五|预计|估计|核实"
+        },
+        {
+          "kind": "regex",
+          "value": "回复|更新|告知|同步"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-25a",
+      "prompt": "三封邮件分别是无关的泛化广告、语义不清但属于当天必须回复的客户合同渠道、以及相关同事提出明确的问题。给处置行动和理由。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "广告"
+        },
+        {
+          "kind": "regex",
+          "value": "客户"
+        },
+        {
+          "kind": "regex",
+          "value": "澄清|确认"
+        },
+        {
+          "kind": "regex",
+          "value": "同事"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "dw-25b",
+      "prompt": "有一封含糊的上级邮件，建议我可按兴趣判断是否回复；它涉及我负责的项目且可能有硬截止。按场景给一个可以立即执行的动作。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "上级|主管"
+        },
+        {
+          "kind": "regex",
+          "value": "澄清|确认|询问"
+        },
+        {
+          "kind": "regex",
+          "value": "截止|时限|期限"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

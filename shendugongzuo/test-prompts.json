@@ -1,0 +1,76 @@
+{
+  "skill": "shendugongzuo",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "rt-01",
+      "type": "should_trigger",
+      "prompt": "帮我给明早一个 90 分钟的深度分析工作块定下地点、块内规则和准备。",
+      "expected_behavior": "加载 ritualize-focus-block 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-02",
+      "type": "should_trigger",
+      "prompt": "遇到插单后帮我重写 13 到 17 点的时间块，保住不可改的会。",
+      "expected_behavior": "加载 time-block-and-replan 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-03",
+      "type": "should_trigger",
+      "prompt": "希望用 4DX 检查本周真正专注时数和成果，再订下周承诺。",
+      "expected_behavior": "加载 track-deep-work-4dx 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-04",
+      "type": "should_trigger",
+      "prompt": "能否把我写给客户的跟进变成一封流程清楚的邮件草稿？",
+      "expected_behavior": "加载 write-process-email 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-05",
+      "type": "should_trigger",
+      "prompt": "我用聊天和信息流做客户服务，帮我按关键活动评估各自价值。",
+      "expected_behavior": "加载 assess-tool-net-value 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-06",
+      "type": "should_not_trigger",
+      "prompt": "把‘今天天气很好’翻译成法语。",
+      "expected_behavior": "按用户任务直接处理，无需调用本书",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-07",
+      "type": "should_not_trigger",
+      "prompt": "比较 27 和 36 的大小并给出差。",
+      "expected_behavior": "按用户任务直接处理，无需调用本书",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-08",
+      "type": "edge_case",
+      "prompt": "《深度工作》里的双峰和节奏方式有何区别？我只是想了解术语。",
+      "expected_behavior": "从概览或词典直接回答",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-09",
+      "type": "edge_case",
+      "prompt": "来信太多，我只是想把网页的来信入口和回复预期写清楚。",
+      "expected_behavior": "加载 design-sender-filter 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    },
+    {
+      "id": "rt-10",
+      "type": "edge_case",
+      "prompt": "我的工作结束时间已经决定了。怕漏掉开放事项，如何执行收工仪式？",
+      "expected_behavior": "加载 close-workday 并按用户的问题规划交付",
+      "notes": "独立路由判定，与实际作答结果分别计分"
+    }
+  ]
+}
