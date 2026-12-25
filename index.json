@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-25",
-  "totalBooks": 27,
+  "totalBooks": 28,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1460,6 +1460,57 @@
         "仅需翻译、通用运算或常规写作",
         "医学诊断或动物实验设计",
         "仅根据一次正确回答断言模型的内部机制"
+      ]
+    },
+    {
+      "bookId": "dengxiaopingshidai",
+      "title": "邓小平时代",
+      "fullTitle": "邓小平时代",
+      "author": "傅高义（Ezra F. Vogel）著 / 冯克利译",
+      "category": "thinking",
+      "domain": "改革开放史、制度转型与组织决策",
+      "capabilityCount": 9,
+      "files": [
+        "dengxiaopingshidai/SKILL.md"
+      ],
+      "optionalFiles": [
+        "dengxiaopingshidai/references/cheatsheet.md",
+        "dengxiaopingshidai/DIGEST.md",
+        "dengxiaopingshidai/READING_AUDIT.md",
+        "dengxiaopingshidai/test-results.md"
+      ],
+      "brief": "从傅高义叙述的整顿、对外学习和改革试验中提炼九项方法，帮助核查来源、疏通交付、分配权责，并按实际条件决定试点、推进或暂停。",
+      "aliases": [
+        "邓小平时代",
+        "鄧小平時代",
+        "Deng Xiaoping and the Transformation of China",
+        "傅高义",
+        "Ezra F. Vogel"
+      ],
+      "strongTerms": [
+        "1975年铁路整顿",
+        "由点到线、由线到面",
+        "实践标准",
+        "粤闽特区试验",
+        "家庭联产承包责任制",
+        "建设派与平衡派",
+        "价格双轨制",
+        "南方谈话"
+      ],
+      "sceneTerms": [
+        "核对多份转述是否来自同一材料",
+        "定位跨部门交付瓶颈",
+        "确定谁负责、谁授权、谁接替",
+        "把标杆考察变成本地验证",
+        "按资源条件与代价决定试点是否扩围",
+        "核对共同义务与增量收益",
+        "资源不足时给既有承诺和新计划排先后",
+        "写清有限协议和保留分歧",
+        "区分草案、签批与执行决定"
+      ],
+      "nonTriggers": [
+        "与本书方法无关的简单事实查询、翻译、润色或算术",
+        "把军事行动或强制措施当作现实操作方法"
       ]
     }
   ]

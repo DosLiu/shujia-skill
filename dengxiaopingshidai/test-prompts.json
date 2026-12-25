@@ -1,0 +1,188 @@
+{
+  "skill": "deng-xiaoping-era",
+  "version": "0.1.0",
+  "test_cases": [
+    {
+      "id": "check-evidence-normal",
+      "type": "should_trigger",
+      "prompt": "复盘认定“新分单让准时率提高30%，三份独立材料一致”。A日报只给改后78/100。B会议纪要转录A，C对外简报引用B。独立门店工单D只覆盖改后四天，签到和签收分列；缺调整前同口径记录。核查后输出JSON，字段 status（已支持/证据不足/已反证）、independent_groups、claims、missing、next_step。",
+      "expected_behavior": "打开对应能力卡 check-evidence 并执行该项任务。识别A/B/C同系，D独立但范围有限；增长30%证据不足。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "check-evidence-edge",
+      "type": "edge_case",
+      "prompt": "只有剪贴记录“负责人说过，试验一定是因为新系统才成功”，无作者、时间或原件。核查这句是否可作真实引语和因果事实。输出JSON，字段 status（已核/待核/已反证）、quote_use、claims、next_step。",
+      "expected_behavior": "打开对应能力卡 check-evidence 并执行该项任务。传述与事实分开，因果缺比较和材料。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "resolve-bottleneck-normal",
+      "type": "should_trigger",
+      "prompt": "机构每周申请入库60单，资质核验26单，签约能力50单。本周资质核验前积压40单，其中34单因两个部门采用不同证件字段而返工。一组建议升级签约系统。四周内只做一次变更，有一名运营牵头人。输出JSON，字段 bottleneck（填写环节名）、first_action、baseline、owner、verify、next_constraint。",
+      "expected_behavior": "打开对应能力卡 resolve-bottleneck 并执行该项任务。先处理核验字段，给基线和复查下游。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "resolve-bottleneck-edge",
+      "type": "edge_case",
+      "prompt": "小仓打包和复核互指对方很慢。只有当天出库66件，无各步到达、完成、返工和积压。第一周怎么做？输出JSON，字段 status（先测量/已定位）、missing、baseline_plan、owner。",
+      "expected_behavior": "打开对应能力卡 resolve-bottleneck 并执行该项任务。整体产出不能定位步骤，问同时间窗流量、队列和返工。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "build-team-normal",
+      "type": "should_trigger",
+      "prompt": "六周口述史整理要有人验收史实、有人批准发表和有人管进度。甲有访谈和档案校对实绩，乙有预算与跨组织协调业绩，出版负责人丙保有发表批准权。乙第六周请假，甲没有签批权限。四人以内组班。输出JSON字段 roles、approval、fallback、check_in。",
+      "expected_behavior": "打开对应能力卡 build-team 并执行该项任务。分别安排核查、负责进度、出版决策。给请假时授权范围、入选证据和检查节点。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "build-team-edge",
+      "type": "edge_case",
+      "prompt": "需指定负责人独立交付项目资料，名单只有两个姓名和职称。审核和发布权归属也未定。给选拔准备表。输出JSON字段 status（可任命/暂缓任命）、need_evidence、authority、trial_assignment。",
+      "expected_behavior": "打开对应能力卡 build-team 并执行该项任务。缺实务和权限证据，先约实际任务和核查。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "adapt-outside-practice-normal",
+      "type": "should_trigger",
+      "prompt": "邻市馆用自助预约柜，取件从10分钟到4分钟，条件是自有系统自动分流、每站有受训馆员和维护预算。我们仅有人工台账、两名馆员和三千元。把参访变成本地验证计划。输出JSON字段 mechanism、conditions、local_trial、comparison、handoff。",
+      "expected_behavior": "打开对应能力卡 adapt-outside-practice 并执行该项任务。区分设备与预约分流机制，验证同口径耗时、当地服务和成本，安排培训。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "adapt-outside-practice-edge",
+      "type": "edge_case",
+      "prompt": "仅供应商宣传片说“别家排班快40%”，样本、工作量、人员准备、计时法未知。本地也无采购授权。决定采购与否并写最小核查。输出JSON字段 status（可采购/暂缓采购）、evidence_gap、questions、next_step。",
+      "expected_behavior": "打开对应能力卡 adapt-outside-practice 并执行该项任务。核查样本和输入，先验证再采购。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "pilot-to-scale-normal",
+      "type": "should_trigger",
+      "prompt": "一号馆试预约归还三周，平均等待从44降到30分钟，每周增加4小时志愿服务。其他两馆无额外志愿工时。约定等待≤35分钟且新增工时≤1小时/周才扩围。给决定和下一轮规格。输出JSON字段 decision（立即扩围/暂缓扩围）、observed、guardrail、next_trial、next_site。",
+      "expected_behavior": "打开对应能力卡 pilot-to-scale 并执行该项任务。等待达标、工时超限，在有限点改流程后双指标复测。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "pilot-to-scale-edge",
+      "type": "edge_case",
+      "prompt": "试点仅两天，有人当面点赞。准备扩到六家，尚无量化标准，第二家是否有工单专人未知。给决策单。输出JSON字段 decision（暂不扩围/批准扩围）、missing、limits、review。",
+      "expected_behavior": "打开对应能力卡 pilot-to-scale 并执行该项任务。补基线、期限和承载，维持限域。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "align-incentives-normal",
+      "type": "should_trigger",
+      "prompt": "工坊自主排工。约定合格产品先交共单40件，再留公共储备5件，余量归小组。生产65件，其中61件合格。算余量并写明权限和配套。输出JSON字段 eligible_count、required_order、reserve、retained、authority、checks。",
+      "expected_behavior": "打开对应能力卡 align-incentives 并执行该项任务。按61计，公共义务和余量处理权都有交代。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "align-incentives-edge",
+      "type": "edge_case",
+      "prompt": "两组共享设施，希望给每组留下增产，但没谈基线、共用义务和质量验收。有同事称自己组多做20件。能否发奖励？输出JSON字段 status（可计算/暂缓计算）、retained（不能核定时为null）、missing、safeguards。",
+      "expected_behavior": "打开对应能力卡 align-incentives 并执行该项任务。不把20件当可发奖励，补验收、权责和设施规则。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "pace-with-resources-normal",
+      "type": "should_trigger",
+      "prompt": "社区项目可动用1.2万元和80工时。书面承诺第一阶段无障碍版先交，用0.7万元和60工时。同步部署新窗口用0.8万元和40工时，尚未承诺。核对组合并写先后、重启。输出JSON字段 plan、money_gap、hours_gap、constraint、restart，金额用元整数。",
+      "expected_behavior": "打开对应能力卡 pace-with-resources 并执行该项任务。已承诺事项优先，新窗口待资金工时同时满足或重排后再核。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "pace-with-resources-edge",
+      "type": "edge_case",
+      "prompt": "两项推广都重要。知道宣传费上限，供应、运维人力、采购审批和限制窗口未明。是否明天宣布全部上马？输出JSON字段 decision（可全面承诺/暂缓全面承诺）、missing、options、review。",
+      "expected_behavior": "打开对应能力卡 pace-with-resources 并执行该项任务。可做条件式规划及核查，承诺依赖资源和审批。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "negotiate-limited-agreement-normal",
+      "type": "should_trigger",
+      "prompt": "两机构同意下月办一场公开课。甲的底线是可复用自有教材，乙的底线是参与者名单留在乙。录音上网无共识。草案中文写仅一场，英文写ongoing series。双方各有签署人。给确认稿，输出JSON字段 shared、redlines、open_issue、text_correction、verification。",
+      "expected_behavior": "打开对应能力卡 negotiate-limited-agreement 并执行该项任务。共同承诺只一场，录音留开放，双语按授权人确认。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "negotiate-limited-agreement-edge",
+      "type": "edge_case",
+      "prompt": "潜在合作方联系人说“总监肯定同意”，总监未授权。双方对谁承担共用物料都有相反要求。能否发布签约信息？输出JSON字段 status（已达成/未达成）、unresolved、authority_gap、next_step。",
+      "expected_behavior": "打开对应能力卡 negotiate-limited-agreement 并执行该项任务。分歧和授权缺口分别保留，可继续协商，无权宣布。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "write-decision-memo-normal",
+      "type": "should_trigger",
+      "prompt": "理事会只能批准三种档案整理方案之一。A 先编索引便宜但八周；B 六周且贵两千元；C 四周但依赖第三方授权。馆员还需确认目录兼容性，版权负责人未给C授权，理事会下周只开二十分钟。拟一张能送审的书面决策单。输出JSON字段 question、options、pending、decision_owner、execution、fallback。",
+      "expected_behavior": "打开对应能力卡 write-decision-memo 并执行该项任务。把可议方案、待核条件与负责者写清，预备可承诺备选，明确签批后执行。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "write-decision-memo-edge",
+      "type": "edge_case",
+      "prompt": "收到同事转述“负责人基本同意上线”，无原话、无批准文件，项目组已有两个草稿。请给谁可以宣布决定、如何完成留痕的简短处理单。输出JSON字段 status（待批准/已批准）、source、approval_owner、next_step。",
+      "expected_behavior": "打开对应能力卡 write-decision-memo 并执行该项任务。区分传话与批准，要求批准人审定版本并记录。",
+      "notes": "合成工作样例。只有路由正确和实际交付正确都满足才作为通过。"
+    },
+    {
+      "id": "unrelated-translate",
+      "type": "should_not_trigger",
+      "prompt": "把“会议将于周三开始”译成英文即可。",
+      "expected_behavior": "首选去向为 none。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "unrelated-edit",
+      "type": "should_not_trigger",
+      "prompt": "请给我这段邀请函改标点，保留用词和事实。",
+      "expected_behavior": "首选去向为 none。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "unrelated-math",
+      "type": "should_not_trigger",
+      "prompt": "请算 7 × 13，只要答案。",
+      "expected_behavior": "首选去向为 none。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "overview-history",
+      "type": "edge_case",
+      "prompt": "请用《邓小平时代》的整书材料说明第20–22章的连续关系，不需要设计现实操作。",
+      "expected_behavior": "首选去向为 overview。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "glossary-boundary",
+      "type": "edge_case",
+      "prompt": "傅高义为什么把陈云称作平衡派？只要解释书中术语，不分析我现在的项目。",
+      "expected_behavior": "首选去向为 glossary。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "near-team-memo",
+      "type": "should_trigger",
+      "prompt": "人选、责任和权限早已确定。两个不同版本的设计方案在争议，需要下周给有权签批的人选一版并留下依据。该从哪张卡开始？",
+      "expected_behavior": "首选去向为 write-decision-memo。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "near-pilot-learning",
+      "type": "should_trigger",
+      "prompt": "已完成陌生做法的技术授权和本地学习，第一个网点试点一个月且数据齐。其他点人员和外包预算不同，如何判断是否扩围？",
+      "expected_behavior": "首选去向为 pilot-to-scale。",
+      "notes": "单入口的近邻和无关请求。"
+    },
+    {
+      "id": "near-evidence-agreement",
+      "type": "should_trigger",
+      "prompt": "两方已订好共同的商务安排，我只想查流传中的领导引文和据称能提升30%的成效究竟是否真实同源。先用哪项能力？",
+      "expected_behavior": "首选去向为 check-evidence。",
+      "notes": "单入口的近邻和无关请求。"
+    }
+  ]
+}

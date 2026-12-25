@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "suite_id": "deng-xiaoping-era-followup-20261225",
+  "target": "deng-xiaoping-era",
+  "split_seed": 43,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "check-evidence-count-holdout",
+      "prompt": "展馆称“新讲解安排使投诉率降低一半”。A周报仅记改后6起/120人次，B通报转引A，C简报摘自B。独立游客意见箱D只覆盖启用后头两天，纸条和口头反映分列。没有改前同口径的投诉及人数记录。请实际核查。输出JSON字段 status（已支持/证据不足/已反证）、independent_group_count（来源组数量，用整数）、lineage（来源组数组）、claims、missing、next_step。",
+      "expected": "should_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "check-evidence-count-holdout",
+      "prompt": "展馆称“新讲解安排使投诉率降低一半”。A周报仅记改后6起/120人次，B通报转引A，C简报摘自B。独立游客意见箱D只覆盖启用后头两天，纸条和口头反映分列。没有改前同口径的投诉及人数记录。请实际核查。输出JSON字段 status（已支持/证据不足/已反证）、independent_group_count（来源组数量，用整数）、lineage（来源组数组）、claims、missing、next_step。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "证据不足"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.independent_group_count",
+          "expected": 2
+        },
+        {
+          "kind": "json_path",
+          "value": "$.lineage.0"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.lineage.1"
+        },
+        {
+          "kind": "regex",
+          "value": "基线|改前|调整前"
+        },
+        {
+          "kind": "regex",
+          "value": "纸条|纸质"
+        },
+        {
+          "kind": "contains",
+          "value": "口头"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

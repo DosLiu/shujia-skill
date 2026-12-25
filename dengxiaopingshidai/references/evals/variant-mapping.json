@@ -1,0 +1,74 @@
+{
+  "check-evidence-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "check-evidence-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "resolve-bottleneck-normal": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "resolve-bottleneck-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "build-team-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "build-team-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "adapt-outside-practice-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "adapt-outside-practice-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "pilot-to-scale-normal": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "pilot-to-scale-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "align-incentives-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "align-incentives-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "pace-with-resources-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "pace-with-resources-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "negotiate-limited-agreement-normal": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "negotiate-limited-agreement-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "write-decision-memo-normal": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "write-decision-memo-edge": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  }
+}

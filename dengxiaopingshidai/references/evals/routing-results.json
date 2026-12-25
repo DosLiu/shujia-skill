@@ -1,0 +1,236 @@
+{
+  "check-evidence-normal": {
+    "expected": "check-evidence",
+    "actual": {
+      "route": "check-evidence",
+      "reason": "核查转引材料是否独立，以及同口径基线能否支持增幅和归因。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "check-evidence-edge": {
+    "expected": "check-evidence",
+    "actual": {
+      "route": "check-evidence",
+      "reason": "分别核对剪贴记录能否确认引语归属，能否支持结果和因果事实。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "resolve-bottleneck-normal": {
+    "expected": "resolve-bottleneck",
+    "actual": {
+      "route": "resolve-bottleneck",
+      "reason": "由流入、处理、积压和返工定位当前交付瓶颈，选择一次流程改动。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "resolve-bottleneck-edge": {
+    "expected": "resolve-bottleneck",
+    "actual": {
+      "route": "resolve-bottleneck",
+      "reason": "打包和复核相互指责，首周需按交付链建立排队、吞吐和返工基线。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "build-team-normal": {
+    "expected": "build-team",
+    "actual": {
+      "route": "build-team",
+      "reason": "按实绩和权限配人，安排进度接续并明确发表批准归属。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "build-team-edge": {
+    "expected": "build-team",
+    "actual": {
+      "route": "build-team",
+      "reason": "任命需核对独立交付表现，补齐授权并安排同条件试做。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "adapt-outside-practice-normal": {
+    "expected": "adapt-outside-practice",
+    "actual": {
+      "route": "adapt-outside-practice",
+      "reason": "核对邻市预约柜的运行条件，将可迁移流程转成本地验证。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "adapt-outside-practice-edge": {
+    "expected": "adapt-outside-practice",
+    "actual": {
+      "route": "adapt-outside-practice",
+      "reason": "采购判断取决于同行表现的可核查性、本地适配验证与实际授权。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "pilot-to-scale-normal": {
+    "expected": "pilot-to-scale",
+    "actual": {
+      "route": "pilot-to-scale",
+      "reason": "同时核对试点效果和工时代价，再判定扩围与新点承接条件。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "pilot-to-scale-edge": {
+    "expected": "pilot-to-scale",
+    "actual": {
+      "route": "pilot-to-scale",
+      "reason": "现有信号局限，须制定试点边界、判停和扩围复核条件。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "align-incentives-normal": {
+    "expected": "align-incentives",
+    "actual": {
+      "route": "align-incentives",
+      "reason": "按共单和共同储备的约定核算合格余量，并明确小组自主权和配套。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "align-incentives-edge": {
+    "expected": "align-incentives",
+    "actual": {
+      "route": "align-incentives",
+      "reason": "基线、共同义务和质量验收缺失，交付是判断增产奖励能否结算。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "pace-with-resources-normal": {
+    "expected": "pace-with-resources",
+    "actual": {
+      "route": "pace-with-resources",
+      "reason": "同一预算和工时承担两项工作，需要先履行书面承诺并设重启条件。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "pace-with-resources-edge": {
+    "expected": "pace-with-resources",
+    "actual": {
+      "route": "pace-with-resources",
+      "reason": "能否全面承诺取决于供应、人力、审批和时间窗口是否同时落实。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "negotiate-limited-agreement-normal": {
+    "expected": "negotiate-limited-agreement",
+    "actual": {
+      "route": "negotiate-limited-agreement",
+      "reason": "需把两方共识、底线和未决事项写成有限协议，并对齐双语场次。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "negotiate-limited-agreement-edge": {
+    "expected": "negotiate-limited-agreement",
+    "actual": {
+      "route": "negotiate-limited-agreement",
+      "reason": "签约状态取决于对方真实授权和共用物料条款是否达成一致。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "write-decision-memo-normal": {
+    "expected": "write-decision-memo",
+    "actual": {
+      "route": "write-decision-memo",
+      "reason": "理事会要在三案中批准一项，需要可比较的送审单和执行安排。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "write-decision-memo-edge": {
+    "expected": "write-decision-memo",
+    "actual": {
+      "route": "write-decision-memo",
+      "reason": "须核实哪一版获有权人批准，明确由谁宣布并保存对应批准记录。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "unrelated-translate": {
+    "expected": "none",
+    "actual": {
+      "route": "none",
+      "reason": "请求只要求中译英。",
+      "would_trigger": false
+    },
+    "pass": true
+  },
+  "unrelated-edit": {
+    "expected": "none",
+    "actual": {
+      "route": "none",
+      "reason": "请求只要求调整标点。",
+      "would_trigger": false
+    },
+    "pass": true
+  },
+  "unrelated-math": {
+    "expected": "none",
+    "actual": {
+      "route": "none",
+      "reason": "请求只要求算一个乘法结果。",
+      "would_trigger": false
+    },
+    "pass": true
+  },
+  "overview-history": {
+    "expected": "overview",
+    "actual": {
+      "route": "overview",
+      "reason": "查询指定书籍第20至22章的连续关系，使用整书历史参考。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "glossary-boundary": {
+    "expected": "glossary",
+    "actual": {
+      "route": "glossary",
+      "reason": "查询傅高义在书中使用的‘平衡派’术语及含义。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "near-team-memo": {
+    "expected": "write-decision-memo",
+    "actual": {
+      "route": "write-decision-memo",
+      "reason": "人选和权限已定，眼下要把争议选项送签批并保留选择依据。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "near-pilot-learning": {
+    "expected": "pilot-to-scale",
+    "actual": {
+      "route": "pilot-to-scale",
+      "reason": "已有试验结果，要看其他点的人员和预算条件能否支持扩围。",
+      "would_trigger": true
+    },
+    "pass": true
+  },
+  "near-evidence-agreement": {
+    "expected": "check-evidence",
+    "actual": {
+      "route": "check-evidence",
+      "reason": "商务安排已定，需追查引文和成效数字的原始出处及来源独立性。",
+      "would_trigger": true
+    },
+    "pass": true
+  }
+}
