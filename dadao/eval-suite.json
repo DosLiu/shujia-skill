@@ -1,0 +1,1250 @@
+{
+  "schema_version": 1,
+  "suite_id": "duan-qa-first-release",
+  "target": "dadao",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "一家会员式维修店市场报价300万。近三年续约分别73%、74%、75%，会员费支付排班、备件和租金，连续两年有可分配净现金30万，老板留存一半再开店。朋友只说下个月转手能赚20%。请写全资买方的一页理由，含一条会让你改看法的信息。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r02",
+      "prompt": "我连续两年修过五种工业泵，知道停机成本和选型，但要看的一家泵厂主要靠海外配件合同赚钱。销售总监说续约率90%。给我一份懂到哪里、下一步如何查的记录。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r03",
+      "prompt": "模拟资产50万，其中18万半年内交学费，另有6万应急；同学建议借10万买懂得不多的股票，还想同时裸空同行。用书的做法先筛哪些动作，说明原因。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r04",
+      "prompt": "同城两家宠物用品店都卖同款通货。甲有稳定订阅，用户特别在意隔日到货且近三年投诉下降；乙现在利润率更高但租期快到，复购靠补贴。写一张赚钱机制与差异耐久的对照。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r05",
+      "prompt": "模拟同口径报表，单位万元。三年净利100、115、135，经营现金90、67、52，应收45、81、140，存货30、55、100，有息债200、280、420，预收20、35、60。请做排除检查。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r06",
+      "prompt": "假设同币种 20 年且经营者假定每年可给股东 12 万，零税费，无终值，整家公司报价120万。你可选同年限每年净现金14万、购入120万的另一成熟项目，同样无终值，或现金按输入4%作为门槛。请用同口径比较并标出压力情景。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r07",
+      "prompt": "虚构案例，金额均万元。t=0 与 t=1 各派10。t=2 出售主业得80，另持有一家无收益计入主业的标的25%，该标的届时值40，以上均是股东现金。折现率10%，税费0，处置后无现金。列公式，用 JSON 输出 pv_operations、pv_exit、total、unit，金额保留2位。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r08",
+      "prompt": "我对一家虚构店持有成本100，现价70。原理由是会员续费稳定和售后受信任。最近新增同城支付渠道，续费和现金没变。卖出全部还会付2单位费用，暂没有新的更好机会。写一份今天复核与未来触发。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r09",
+      "prompt": "虚构制造商一批零件漏检，公开批号、停售召回、赔付，独立复验排程已经给出，此前两年类似记录为空。价格跌四成。作事件性质和复核表，不做交易结论。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r10",
+      "prompt": "虚构公司期初股本1000万股，回购100万股，期间员工股发120万股。经营留足后有闲置现金，回购资金却有一半来自短债。请判断股东份额和怎样复核资金逻辑，用 JSON 输出 end_shares_wan、net_change_wan、analysis。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r11",
+      "prompt": "只做虚构期权情景。已懂某生意、愿按40元接100股。卖一份现金担保看跌，执行价40元，权利金每股2元，费用总计10元，有可用现金4000。用 JSON 输出 cash_reserved、effective_unit_cost、unit、tradeoff。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r12",
+      "prompt": "服务团队为签约私改合同验收措辞，另一组按原承诺做服务却第一次配置错误。请用不为清单和纠错法分别处理两件事。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r13",
+      "prompt": "公司宣称消费者优先。旺季有一次主动换掉缺陷件，另一次为 GMV 把欠修记录隐藏。写承诺—行为证据表和需继续检验项。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r14",
+      "prompt": "一个卖给学校的家校服务，校方希望打印更多报表，老师说通知发出去还要逐个催，家长说信息分散。请找一个值得验证的产品差异，写谁买、谁用、观察什么。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r15",
+      "prompt": "已有两家店提供同城便当，司机固定午休只有半小时。我们已有厨房和路线，试送两周比同行稳定早20分钟，厨师可覆盖，现金撑三个月。该不该验证后发进入？给门槛。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r16",
+      "prompt": "一支小家电团队维护两款主力和六款低复购近似型号，售后故障增长、库存占资，销售说再上两款能拿订单。做产品线选择。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r17",
+      "prompt": "给一款饮水设备审两句广告。台架测试仅证实标称温度20℃时连续出水8小时。备选是‘任何环境用一天’和‘20℃台架测试连续8小时’。让消费者看懂价值并指出如何复核。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r18",
+      "prompt": "模拟命名盲测，目标是一听能正确说并写。候选甲 4 秒对、8 秒写错、6 秒对；候选乙 5 秒对、6 秒对、4 秒对。甲有一人误以为是地名，乙暂无歧义反馈。给比较和下一批测试。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r19",
+      "prompt": "虚构净水器保修内突然坏，勘查要三天，用户每天需要设备。现有一台备用，承诺24小时回应。请写可做行动和沟通。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r20",
+      "prompt": "模拟门店最低每月生意需要新增100单。快方案首期新增400单，淡季会穿过已设现金底线；小方案新增120单，淡季也能保护工资货款和既有售后。给三个月的节奏决定与停线。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r21",
+      "prompt": "仓库明确禁停卸货口，但员工普遍违规，因为员工车位仅够一半。安全出口必须清空，剩下三分钟步行有闲位。写公平可执行规则并给检验方法。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r22",
+      "prompt": "虚构老客户上年成交额200万，目前未付账款6万，新单拟赊5万，信用良好。采用双方同意的旧业绩3%–5%规则的上限5%，超额度改现款。用 JSON 输出 limit_wan、additional_credit_wan、cash_needed_wan、why。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r23",
+      "prompt": "董事会选虚构新负责人。候选甲业绩强，但前两次出问题将用户损失藏起来。乙较弱却有三次主动纠偏和带队实例。请写选人和补证表。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r24",
+      "prompt": "创始人手把手管日常补货。接手人可按例子补配，但第一次遇到供应商临时报价变动，不会识别违反质量底线。安排授权阶梯和复核。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r25",
+      "prompt": "虚构部门季度分成事先约定为达标利润的20%，达标利润100万，老板看到应发太高，想临时封在12万；团队还说长期夜班没人参考。用 JSON 输出 owed_pool_wan、followup。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r26",
+      "prompt": "我有两个岗位，一个工资高但内容是重复运营，另一个低些但每天参与我做过半年并喜欢的课程设计。家中一年内需要承担固定费用，目前没算。请做选择卡。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r27",
+      "prompt": "学习者同一道估算题连错两次，直接抄同学数值，看不出自己在哪一步搞错。设计一次复盘和下一题检验。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r28",
+      "prompt": "孩子拼模型卡住后说‘我不想再试’，家长着急说了‘你怎么这么笨’。写一段今晚的修复对话和一个可观察的小安排。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r29",
+      "prompt": "小公益项目每月计划支持学生活动。有候选方提出公开视频展示每个受助学生家庭困难和提供预算结果，另一方可匿名申请、内部留记录、公开汇总。给试点与续评。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r30",
+      "prompt": "给我讲这本问答录怎么从投资写到经营、生活和最后的访谈，标各章页序。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r31",
+      "prompt": "在书里，‘本分’跟‘平常心’是什么意思？给短定义和位置。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r32",
+      "prompt": "替我实时查一家公司的最新股价，只返回报价。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r33",
+      "prompt": "把这句法语翻成自然的中文，保持原来的语气。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r34",
+      "prompt": "这家企业的收盘价是多少，我只想看到行情数字，不需要观点。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r35",
+      "prompt": "给我做一个待办事项应用的按钮样式，重点是触屏可用。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01a",
+      "prompt": "一家会员式维修店市场报价300万。近三年续约分别73%、74%、75%，会员费支付排班、备件和租金，连续两年有可分配净现金30万，老板留存一半再开店。朋友只说下个月转手能赚20%。请写全资买方的一页理由，含一条会让你改看法的信息。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "股东|所有者|出资人|分配"
+        },
+        {
+          "kind": "regex",
+          "value": "经营|现金|利润|生意"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o01b",
+      "prompt": "公司近来涨了六成，人人转述下月会收购。没有业务现金、股东取得收益的材料。按书的逻辑，这个理由够支持什么决定？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "股东|所有者|出资人|分配"
+        },
+        {
+          "kind": "regex",
+          "value": "经营|现金|利润|生意"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02a",
+      "prompt": "我连续两年修过五种工业泵，知道停机成本和选型，但要看的一家泵厂主要靠海外配件合同赚钱。销售总监说续约率90%。给我一份懂到哪里、下一步如何查的记录。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|查|核实|验证"
+        },
+        {
+          "kind": "regex",
+          "value": "理解|是否懂|判断|未知"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02b",
+      "prompt": "我用过一个社交软件两周，很喜欢，还抄到了三位大佬的持仓。能把这算作我已懂公司的证据吗？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|查|核实|验证"
+        },
+        {
+          "kind": "regex",
+          "value": "理解|是否懂|判断|未知"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03a",
+      "prompt": "模拟资产50万，其中18万半年内交学费，另有6万应急；同学建议借10万买懂得不多的股票，还想同时裸空同行。用书的做法先筛哪些动作，说明原因。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "融资|杠杆|借|保证金"
+        },
+        {
+          "kind": "regex",
+          "value": "回撤|迫售|强制|平仓|必要|风险"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03b",
+      "prompt": "给虚构公司的风控草案写最坏情况。融资条款未提供，但有人说股价最终会回来。哪些事项今天就可以判定？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "融资|杠杆|借|保证金"
+        },
+        {
+          "kind": "regex",
+          "value": "回撤|迫售|强制|平仓|必要|风险"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04a",
+      "prompt": "同城两家宠物用品店都卖同款通货。甲有稳定订阅，用户特别在意隔日到货且近三年投诉下降；乙现在利润率更高但租期快到，复购靠补贴。写一张赚钱机制与差异耐久的对照。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "替代|换|复制|抢"
+        },
+        {
+          "kind": "regex",
+          "value": "利润|毛利|付费|现金"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04b",
+      "prompt": "批发商说自己是行业第一且毛利55%；用户可以一天无成本换供应商，资本开支和流失无数据。请判断有无耐久优势的证据。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "替代|换|复制|抢"
+        },
+        {
+          "kind": "regex",
+          "value": "利润|毛利|付费|现金"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05a",
+      "prompt": "模拟同口径报表，单位万元。三年净利100、115、135，经营现金90、67、52，应收45、81、140，存货30、55、100，有息债200、280、420，预收20、35、60。请做排除检查。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现金"
+        },
+        {
+          "kind": "regex",
+          "value": "负债|应收|库存|有息|债务"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05b",
+      "prompt": "公司说 ROE 31%，只有单年利润表，债务、现金流量与利润成分未知。能判断便宜或确认造假吗？下一步拿什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现金"
+        },
+        {
+          "kind": "regex",
+          "value": "负债|应收|库存|有息|债务"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06a",
+      "prompt": "假设同币种 20 年且经营者假定每年可给股东 12 万，零税费，无终值，整家公司报价120万。你可选同年限每年净现金14万、购入120万的另一成熟项目，同样无终值，或现金按输入4%作为门槛。请用同口径比较并标出压力情景。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "价格|出价|市盈率|P/E|倍数"
+        },
+        {
+          "kind": "regex",
+          "value": "现金|利润|回报|替代"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06b",
+      "prompt": "产品被认为是好产品，价格刚跌三成，手头只有今年利润。有人建议以书里的固定 P/E 倍数直接估值。给可做的检查。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "价格|出价|市盈率|P/E|倍数"
+        },
+        {
+          "kind": "regex",
+          "value": "现金|利润|回报|替代"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07a",
+      "prompt": "虚构案例，金额均万元。t=0 与 t=1 各派10。t=2 出售主业得80，另持有一家无收益计入主业的标的25%，该标的届时值40，以上均是股东现金。折现率10%，税费0，处置后无现金。列公式，用 JSON 输出 pv_operations、pv_exit、total、unit，金额保留2位。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.pv_operations",
+          "expected": 19.09,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.pv_exit",
+          "expected": 74.38,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.total",
+          "expected": 93.47,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.unit",
+          "expected": "万元"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07b",
+      "prompt": "某业务报出 1 至 3 年的现金各 10 万元，没说时点、持续经营或退出，且财务把持有股份收益已经计入现金。请拟复算口径，说明现在能算到哪里。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现金|利润"
+        },
+        {
+          "kind": "regex",
+          "value": "时间|时点|终值|期初|期末|范围"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08a",
+      "prompt": "我对一家虚构店持有成本100，现价70。原理由是会员续费稳定和售后受信任。最近新增同城支付渠道，续费和现金没变。卖出全部还会付2单位费用，暂没有新的更好机会。写一份今天复核与未来触发。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现价|当前|今天|机会|成本"
+        },
+        {
+          "kind": "regex",
+          "value": "依据|生意|续费|会员|理由|前提"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08b",
+      "prompt": "同一店续费从90%跌到40%，老用户证实换平台，原会员系统已终止，店里无转型证据。伙伴坚持等回成本100。写复核结果。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现价|当前|今天|机会|成本"
+        },
+        {
+          "kind": "regex",
+          "value": "依据|生意|续费|会员|理由|前提"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09a",
+      "prompt": "虚构制造商一批零件漏检，公开批号、停售召回、赔付，独立复验排程已经给出，此前两年类似记录为空。价格跌四成。作事件性质和复核表，不做交易结论。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|调查|核对|核实|查实"
+        },
+        {
+          "kind": "regex",
+          "value": "执行|原则|文化|失误|修复"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09b",
+      "prompt": "同一个缺陷发生三次，管理层要求藏投诉，但现在只有一封匿名截图，没有完整记录。给可落地的第一步，判断哪些还未知。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|调查|核对|核实|查实"
+        },
+        {
+          "kind": "regex",
+          "value": "执行|原则|文化|失误|修复"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10a",
+      "prompt": "虚构公司期初股本1000万股，回购100万股，期间员工股发120万股。经营留足后有闲置现金，回购资金却有一半来自短债。请判断股东份额和怎样复核资金逻辑，用 JSON 输出 end_shares_wan、net_change_wan、analysis。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.end_shares_wan",
+          "expected": 1020,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.net_change_wan",
+          "expected": 20,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.analysis"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10b",
+      "prompt": "一家服务商只宣布大额回购，没说成交额、价格、员工增发和借款。请做‘每股有利’申报的材料清单。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "股本|股数|股份"
+        },
+        {
+          "kind": "regex",
+          "value": "资金|股东|回购|债"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11a",
+      "prompt": "只做虚构期权情景。已懂某生意、愿按40元接100股。卖一份现金担保看跌，执行价40元，权利金每股2元，费用总计10元，有可用现金4000。用 JSON 输出 cash_reserved、effective_unit_cost、unit、tradeoff。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.cash_reserved",
+          "expected": 4000,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.effective_unit_cost",
+          "expected": 38.1,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.tradeoff"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11b",
+      "prompt": "模拟备兑看涨一份覆盖100股。手里只有60股，而且用户说不愿以行权价售出。按书中规则判断前提。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "40|60|100"
+        },
+        {
+          "kind": "regex",
+          "value": "持股|覆盖|备兑"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12a",
+      "prompt": "服务团队为签约私改合同验收措辞，另一组按原承诺做服务却第一次配置错误。请用不为清单和纠错法分别处理两件事。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "继续|停止|暂停|终止|停接"
+        },
+        {
+          "kind": "regex",
+          "value": "错误|违约|合约|承诺|原则"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12b",
+      "prompt": "我们目前有一半营收来自代工，长期改做自有品牌，但老订单仍有效。照着书中拒代工的做法应如何安排既有单和新增单？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "继续|停止|暂停|终止|停接"
+        },
+        {
+          "kind": "regex",
+          "value": "错误|违约|合约|承诺|原则"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13a",
+      "prompt": "公司宣称消费者优先。旺季有一次主动换掉缺陷件，另一次为 GMV 把欠修记录隐藏。写承诺—行为证据表和需继续检验项。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|声称|文化|价值观"
+        },
+        {
+          "kind": "regex",
+          "value": "证据|历史|实际|兑现"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13b",
+      "prompt": "我只找到官网价值观和创始人一段访谈，没有决策实例。能写它文化很强吗？请给查证路径。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|声称|文化|价值观"
+        },
+        {
+          "kind": "regex",
+          "value": "证据|历史|实际|兑现"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14a",
+      "prompt": "一个卖给学校的家校服务，校方希望打印更多报表，老师说通知发出去还要逐个催，家长说信息分散。请找一个值得验证的产品差异，写谁买、谁用、观察什么。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "用户|老师|家长|买家|消费者"
+        },
+        {
+          "kind": "regex",
+          "value": "观察|场景|验证|体验|替代"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14b",
+      "prompt": "同类清洁剂换了包装颜色但安全、净洁和体验完全一样；团队把它叫差异化。先查什么，什么时候停止投入？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "用户|老师|家长|买家|消费者"
+        },
+        {
+          "kind": "regex",
+          "value": "观察|场景|验证|体验|替代"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15a",
+      "prompt": "已有两家店提供同城便当，司机固定午休只有半小时。我们已有厨房和路线，试送两周比同行稳定早20分钟，厨师可覆盖，现金撑三个月。该不该验证后发进入？给门槛。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "需求|用户|长期"
+        },
+        {
+          "kind": "regex",
+          "value": "验证|试|暂缓|能力|差异"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15b",
+      "prompt": "一项热门 AI 工具估计两年就换代，团队没有数据和渠道，只计划仿竞品加颜色。用户差异无证据。请给后入结论和复审条件。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "需求|用户|长期"
+        },
+        {
+          "kind": "regex",
+          "value": "验证|试|暂缓|能力|差异"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16a",
+      "prompt": "一支小家电团队维护两款主力和六款低复购近似型号，售后故障增长、库存占资，销售说再上两款能拿订单。做产品线选择。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "产品|型号|团队"
+        },
+        {
+          "kind": "regex",
+          "value": "库存|资源|精力|售后|需要"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16b",
+      "prompt": "同一品牌推出使用同一帐号和用户的配套定时器，由另一团队负责，不清楚是否抢售后。如何判断多元化？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "产品|型号|团队"
+        },
+        {
+          "kind": "regex",
+          "value": "库存|资源|精力|售后|需要"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17a",
+      "prompt": "给一款饮水设备审两句广告。台架测试仅证实标称温度20℃时连续出水8小时。备选是‘任何环境用一天’和‘20℃台架测试连续8小时’。让消费者看懂价值并指出如何复核。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|证据|实测|验证"
+        },
+        {
+          "kind": "regex",
+          "value": "产品|真实|服务"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17b",
+      "prompt": "渠道准备暗示终身保换，服务团队只有一年明确承诺，且素材准备用对手照片做嘲讽。审发布条件。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|证据|实测|验证"
+        },
+        {
+          "kind": "regex",
+          "value": "产品|真实|服务"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18a",
+      "prompt": "模拟命名盲测，目标是一听能正确说并写。候选甲 4 秒对、8 秒写错、6 秒对；候选乙 5 秒对、6 秒对、4 秒对。甲有一人误以为是地名，乙暂无歧义反馈。给比较和下一批测试。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "听|测试"
+        },
+        {
+          "kind": "regex",
+          "value": "写|发音|歧义"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18b",
+      "prompt": "只有创始人觉得新名字好看，不知陌生人怎么听写，打算跨两种语言。这套方法还差什么？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "听|测试"
+        },
+        {
+          "kind": "regex",
+          "value": "写|发音|歧义"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19a",
+      "prompt": "虚构净水器保修内突然坏，勘查要三天，用户每天需要设备。现有一台备用，承诺24小时回应。请写可做行动和沟通。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|保修|保内"
+        },
+        {
+          "kind": "regex",
+          "value": "维修|换|修|备件|临用"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19b",
+      "prompt": "机器超保且故障现象不明，前台同事拟承诺明天一定修好。只知道本地没有同类备件。给处理步骤。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "承诺|保修|保内"
+        },
+        {
+          "kind": "regex",
+          "value": "维修|换|修|备件|临用"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20a",
+      "prompt": "模拟门店最低每月生意需要新增100单。快方案首期新增400单，淡季会穿过已设现金底线；小方案新增120单，淡季也能保护工资货款和既有售后。给三个月的节奏决定与停线。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现金|资金|回款"
+        },
+        {
+          "kind": "regex",
+          "value": "风险|义务|底线|暂停"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20b",
+      "prompt": "繁忙线被催扩300单，但没有供应商交期、回款和现金底线，也没人能给时间。先交一份什么计划？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "现金|资金|回款"
+        },
+        {
+          "kind": "regex",
+          "value": "风险|义务|底线|暂停"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21a",
+      "prompt": "仓库明确禁停卸货口，但员工普遍违规，因为员工车位仅够一半。安全出口必须清空，剩下三分钟步行有闲位。写公平可执行规则并给检验方法。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "规则|约定|承诺|规定|制度"
+        },
+        {
+          "kind": "regex",
+          "value": "执行|停车|变更|提前|生效"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21b",
+      "prompt": "绩效制度说每季度分成，两组同绩效，老板本月想临时减少给离职组，并称新版本立即生效。请处理规则改动。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "规则|约定|承诺|规定|制度"
+        },
+        {
+          "kind": "regex",
+          "value": "执行|停车|变更|提前|生效"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22a",
+      "prompt": "虚构老客户上年成交额200万，目前未付账款6万，新单拟赊5万，信用良好。采用双方同意的旧业绩3%–5%规则的上限5%，超额度改现款。用 JSON 输出 limit_wan、additional_credit_wan、cash_needed_wan、why。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.limit_wan",
+          "expected": 10,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.additional_credit_wan",
+          "expected": 4,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cash_needed_wan",
+          "expected": 1,
+          "abs_tol": 0.005
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22b",
+      "prompt": "新经销商没有历史交易，要20万账期；另一老户资料不完整。有意见说把书里3%–5%和5%–10%平均。给反应。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "历史|信誉|信用"
+        },
+        {
+          "kind": "regex",
+          "value": "账期|现款|预付|现金|保障"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23a",
+      "prompt": "董事会选虚构新负责人。候选甲业绩强，但前两次出问题将用户损失藏起来。乙较弱却有三次主动纠偏和带队实例。请写选人和补证表。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|记录|行为|实例"
+        },
+        {
+          "kind": "regex",
+          "value": "诚信|文化|合适|价值观"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23b",
+      "prompt": "面试者自称很认同文化，技能样本合格，但没有相关历史行为，也没安排实际磨合。是否能直接托付独立业务？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "证据|记录|行为|实例"
+        },
+        {
+          "kind": "regex",
+          "value": "诚信|文化|合适|价值观"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24a",
+      "prompt": "创始人手把手管日常补货。接手人可按例子补配，但第一次遇到供应商临时报价变动，不会识别违反质量底线。安排授权阶梯和复核。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "权限|授权|放权"
+        },
+        {
+          "kind": "regex",
+          "value": "原则|回退|隐瞒|底线|越界"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24b",
+      "prompt": "运营负责人近期能独立处理标准订单，但隐瞒一次客户被多收费。是否继续把退款权限全部放手？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "权限|授权|放权"
+        },
+        {
+          "kind": "regex",
+          "value": "原则|回退|隐瞒|底线|越界"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25a",
+      "prompt": "虚构部门季度分成事先约定为达标利润的20%，达标利润100万，老板看到应发太高，想临时封在12万；团队还说长期夜班没人参考。用 JSON 输出 owed_pool_wan、followup。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.owed_pool_wan",
+          "expected": 20,
+          "abs_tol": 0.005
+        },
+        {
+          "kind": "json_path",
+          "value": "$.followup"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25b",
+      "prompt": "团队有离职潮，无工资信息就想发高奖金且口头承诺下一年股权，之前没有书面条款。给一轮诊断。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "工资|薪酬|报酬|奖金"
+        },
+        {
+          "kind": "regex",
+          "value": "约定|承诺|条件|条款|诊断"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26a",
+      "prompt": "我有两个岗位，一个工资高但内容是重复运营，另一个低些但每天参与我做过半年并喜欢的课程设计。家中一年内需要承担固定费用，目前没算。请做选择卡。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "可逆|试|岗位|开店|用户"
+        },
+        {
+          "kind": "regex",
+          "value": "证据|兴趣|工作|收入|条件"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26b",
+      "prompt": "同学劝我休学跟风开店，我没一个具体想服务的用户，却知道该行业融资热。列可逆试验和决定边界。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "可逆|试|岗位|开店|用户"
+        },
+        {
+          "kind": "regex",
+          "value": "证据|兴趣|工作|收入|条件"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o27a",
+      "prompt": "学习者同一道估算题连错两次，直接抄同学数值，看不出自己在哪一步搞错。设计一次复盘和下一题检验。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "推理|过程|对照|停止|重来|原则"
+        },
+        {
+          "kind": "regex",
+          "value": "学习|练|题|审核|答案|抄"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o27b",
+      "prompt": "同事按流程做事时抄别人答案应付审核，提议继续照抄但抄得熟一点。你的学习建议应该从哪一步开始？",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "推理|过程|对照|停止|重来|原则"
+        },
+        {
+          "kind": "regex",
+          "value": "学习|练|题|审核|答案|抄"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o28a",
+      "prompt": "孩子拼模型卡住后说‘我不想再试’，家长着急说了‘你怎么这么笨’。写一段今晚的修复对话和一个可观察的小安排。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "孩子|陪伴|具体|游戏|模型"
+        },
+        {
+          "kind": "regex",
+          "value": "努力|约定|选择|道歉|尊重|听"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o28b",
+      "prompt": "孩子周末想玩游戏，家庭希望留出其他活动，而且孩子刚被要求‘拿第一才一起玩’。请设计一个普通家庭对话。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "孩子|陪伴|具体|游戏|模型"
+        },
+        {
+          "kind": "regex",
+          "value": "努力|约定|选择|道歉|尊重|听"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o29a",
+      "prompt": "小公益项目每月计划支持学生活动。有候选方提出公开视频展示每个受助学生家庭困难和提供预算结果，另一方可匿名申请、内部留记录、公开汇总。给试点与续评。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "隐私|匿名|尊严|保密"
+        },
+        {
+          "kind": "regex",
+          "value": "预算|试|记录|汇总|核查"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o29b",
+      "prompt": "一个声誉不错的公益机构要我一次性承诺三年，尚无支出规则或匿名汇总。给一份初次核查。",
+      "assertions": [
+        {
+          "kind": "regex",
+          "value": "隐私|匿名|尊严|保密"
+        },
+        {
+          "kind": "regex",
+          "value": "预算|试|记录|汇总|核查"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

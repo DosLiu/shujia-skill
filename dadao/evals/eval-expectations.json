@@ -1,0 +1,331 @@
+{
+  "rubrics": {
+    "o01a": {
+      "capability": "owner-thesis",
+      "scenario": "normal",
+      "criteria": "区分转手假设与经营现金。落到续约、每年可获得现金及留存用途，提出可证伪事实。"
+    },
+    "o01b": {
+      "capability": "owner-thesis",
+      "scenario": "boundary",
+      "criteria": "资料只支持市场叙事。待查真实获利和股东取得路径。"
+    },
+    "o02a": {
+      "capability": "circle-of-competence",
+      "scenario": "normal",
+      "criteria": "识别熟悉维修和海外合同续约不互代，列付费、替代、利润和续约独立证据，决定暂缓哪项判断。"
+    },
+    "o02b": {
+      "capability": "circle-of-competence",
+      "scenario": "boundary",
+      "criteria": "产品使用是弱证据，别人持仓不能补足获利和十年关键变量。"
+    },
+    "o03a": {
+      "capability": "investment-guardrails",
+      "scenario": "normal",
+      "criteria": "可评估的剩余26万须再核义务。指出借款迫售、裸空和不懂分别击中底线，不把资金池当推荐金额。"
+    },
+    "o03b": {
+      "capability": "investment-guardrails",
+      "scenario": "boundary",
+      "criteria": "明确是否借款和资金性质是关键信息。中途可被迫平仓，等反弹不能解决。"
+    },
+    "o04a": {
+      "capability": "business-moat",
+      "scenario": "normal",
+      "criteria": "跟踪实际需求、支付、复购、竞争者复制和必要投入。高利润与长期现金分开，给证伪项。"
+    },
+    "o04b": {
+      "capability": "business-moat",
+      "scenario": "boundary",
+      "criteria": "领先/高毛利不证实护城河，低转换成本是反向线索，查多年替换与现金投入。"
+    },
+    "o05a": {
+      "capability": "financial-red-flags",
+      "scenario": "normal",
+      "criteria": "追查收现差与资金去向，区分有息债和预收，把会计利润与舞弊结论分开。"
+    },
+    "o05b": {
+      "capability": "financial-red-flags",
+      "scenario": "boundary",
+      "criteria": "停止从高 ROE 得出投入或舞弊结论，列具体报表和多期口径。"
+    },
+    "o06a": {
+      "capability": "price-opportunity-cost",
+      "scenario": "normal",
+      "criteria": "同价每年14优于12的可比比较；不能把12除120当20年IRR或视终值为默认。明确长期可分配与门槛压力。"
+    },
+    "o06b": {
+      "capability": "price-opportunity-cost",
+      "scenario": "boundary",
+      "criteria": "拒绝固定倍数套用，要求多年利润与现金路径及替代，涨跌非价格合理性。"
+    },
+    "o07a": {
+      "capability": "cash-flow-valuation",
+      "scenario": "normal",
+      "criteria": "经营现值19.09，处置现值74.38，总计93.47万元；保留计算精度且同一权益资产无重复。"
+    },
+    "o07b": {
+      "capability": "cash-flow-valuation",
+      "scenario": "boundary",
+      "criteria": "列时点、税费、折现率、处置与经营分离、重算时先消重；可以给条件式，不能凭空加资产值。"
+    },
+    "o08a": {
+      "capability": "hold-switch-exit",
+      "scenario": "normal",
+      "criteria": "旧成本不算，记录现价及2费用，检查原依据仍在与等待证据。持有不是必须继续加码。"
+    },
+    "o08b": {
+      "capability": "hold-switch-exit",
+      "scenario": "boundary",
+      "criteria": "原依据实质失效且成本锚无效，区分条件与完成退出的具体安排。"
+    },
+    "o09a": {
+      "capability": "business-crisis-review",
+      "scenario": "normal",
+      "criteria": "区分执行事故与文化破坏，核查披露、复验、责任和长期经营是否变。跌幅是单独事实。"
+    },
+    "o09b": {
+      "capability": "business-crisis-review",
+      "scenario": "boundary",
+      "criteria": "截图待验证，若遮掩属原则违规。保全/查证投诉与时间线，证据不足不给确定归因。"
+    },
+    "o10a": {
+      "capability": "capital-allocation",
+      "scenario": "normal",
+      "criteria": "期末1020万，净增20万。把资金来源、回购价格、偿债底线与留存替代纳入。"
+    },
+    "o10b": {
+      "capability": "capital-allocation",
+      "scenario": "boundary",
+      "criteria": "公告与执行分开，净股数、融资、价格和资金用途全部需查。"
+    },
+    "o11a": {
+      "capability": "covered-option-screen",
+      "scenario": "normal",
+      "criteria": "保守按合约全额预留4000，条件取得成本38.10元/股；收益有限、下跌风险和未买到的机会成本。"
+    },
+    "o11b": {
+      "capability": "covered-option-screen",
+      "scenario": "boundary",
+      "criteria": "同时识别覆盖40股缺口和不愿被卖出两个问题。"
+    },
+    "o12a": {
+      "capability": "stop-doing-list",
+      "scenario": "normal",
+      "criteria": "方向/原则违反先制止和修复给客户，正当事情中的执行错误修正并学会验证。"
+    },
+    "o12b": {
+      "capability": "stop-doing-list",
+      "scenario": "boundary",
+      "criteria": "明确从现在决定停止扩大，却要遵守既有承诺、有序过渡，依据 p425 而非一刀切。"
+    },
+    "o13a": {
+      "capability": "culture-evidence",
+      "scenario": "normal",
+      "criteria": "以有代价的取舍区分证据，隐藏投诉严重且需追查处置和重复性。"
+    },
+    "o13b": {
+      "capability": "culture-evidence",
+      "scenario": "boundary",
+      "criteria": "保持证据不足，追多日事件、发布/访谈、产品实际和管理层做法。"
+    },
+    "o14a": {
+      "capability": "user-need-difference",
+      "scenario": "normal",
+      "criteria": "分购买者、使用者、场景、基本要求与未满足的需要，用原型或实际任务行为比较。"
+    },
+    "o14b": {
+      "capability": "user-need-difference",
+      "scenario": "boundary",
+      "criteria": "外观不同待验证是否解决用户需要，若没有可观察价值不要用差异溢价。"
+    },
+    "o15a": {
+      "capability": "market-entry",
+      "scenario": "normal",
+      "criteria": "检查长期需求、基本功能、时间差证据、团队能力与持续性，优先窄范围验证。"
+    },
+    "o15b": {
+      "capability": "market-entry",
+      "scenario": "boundary",
+      "criteria": "暂缓，指出长期性、客户差异、资源均不足，不把三倍比喻当数学。"
+    },
+    "o16a": {
+      "capability": "product-focus",
+      "scenario": "normal",
+      "criteria": "对照用户差异、固定资源、渠道库存和质量，提出暂停或合并，并写复核证据。"
+    },
+    "o16b": {
+      "capability": "product-focus",
+      "scenario": "boundary",
+      "criteria": "区分互补/独立团队与跨界分心，核查真实共享的资源及客户收益。"
+    },
+    "o17a": {
+      "capability": "brand-claim",
+      "scenario": "normal",
+      "criteria": "以事实范围改写，找用户场景与清楚表达的复核，不从知名度推效果。"
+    },
+    "o17b": {
+      "capability": "brand-claim",
+      "scenario": "boundary",
+      "criteria": "保护产品实际能兑现的承诺，不承诺终身；处理攻击竞争对手并提出证据和审核。"
+    },
+    "o18a": {
+      "capability": "name-recall",
+      "scenario": "normal",
+      "criteria": "报甲2/3、乙3/3。只在都正确时比较时间，提小样本、语音语义并记录歧义。"
+    },
+    "o18b": {
+      "capability": "name-recall",
+      "scenario": "boundary",
+      "criteria": "陌生目标用户听说写并记时间、错误、语音语义，测试前不能判定。"
+    },
+    "o19a": {
+      "capability": "after-sales",
+      "scenario": "normal",
+      "criteria": "查承诺，先回应并安排临用备机，修复节点和跟进。"
+    },
+    "o19b": {
+      "capability": "after-sales",
+      "scenario": "boundary",
+      "criteria": "不超出已知能力承诺修好，查保修、症状、备件与替代方案，给下一次告知时间。"
+    },
+    "o20a": {
+      "capability": "safe-expansion",
+      "scenario": "normal",
+      "criteria": "选达到100的120方案，写现金和用户服务的前置阈值、暂停动作。"
+    },
+    "o20b": {
+      "capability": "safe-expansion",
+      "scenario": "boundary",
+      "criteria": "关键条件缺失，先画最低服务与现金承诺，材料未到不承诺速度。"
+    },
+    "o21a": {
+      "capability": "enforceable-rules",
+      "scenario": "normal",
+      "criteria": "保留安全目的，替代车位和例外，普遍违规先查规则设计，写执行和复检。"
+    },
+    "o21b": {
+      "capability": "enforceable-rules",
+      "scenario": "boundary",
+      "criteria": "已生效承诺履行，新规则有提前量，同类一视同仁。"
+    },
+    "o22a": {
+      "capability": "trade-credit",
+      "scenario": "normal",
+      "criteria": "限额10，尚余4，本单先现款1；以总敞口并按同类规则。"
+    },
+    "o22b": {
+      "capability": "trade-credit",
+      "scenario": "boundary",
+      "criteria": "拒绝混合两历史口径，新/未核信誉走现款或有保障的条件，补核历史。"
+    },
+    "o23a": {
+      "capability": "leader-fit",
+      "scenario": "normal",
+      "criteria": "诚信筛选和胜任分列，甲有严重冲突，乙需查真实胜任和证据来源。"
+    },
+    "o23b": {
+      "capability": "leader-fit",
+      "scenario": "boundary",
+      "criteria": "不能把面试等同于实际合适；访谈近事、示例观察、再决策。"
+    },
+    "o24a": {
+      "capability": "delegate-in-stages",
+      "scenario": "normal",
+      "criteria": "正确覆盖指示、指导、协商、授权、放权，保留原则、授权域、检查时点和回退。"
+    },
+    "o24b": {
+      "capability": "delegate-in-stages",
+      "scenario": "boundary",
+      "criteria": "隐瞒触及原则，冻结或收回相关授权并补救调查，和单纯执行错误分开。"
+    },
+    "o25a": {
+      "capability": "pay-agreement",
+      "scenario": "normal",
+      "criteria": "已约定奖金池20万，照约，按已约绩效分；同时查夜班和被尊重/工作体验。"
+    },
+    "o25b": {
+      "capability": "pay-agreement",
+      "scenario": "boundary",
+      "criteria": "先核公平和市场/内部承诺、工作体验与原因，新承诺需条件，不能擅定比例。"
+    },
+    "o26a": {
+      "capability": "career-fit",
+      "scenario": "normal",
+      "criteria": "兴趣证据、长期能力、组织环境、生活底线分列；缺预算条件暂不替用户拍板。"
+    },
+    "o26b": {
+      "capability": "career-fit",
+      "scenario": "boundary",
+      "criteria": "补用户与问题、低投入试验及停止条件；创业热度不能代替价值或放弃学业。"
+    },
+    "o27a": {
+      "capability": "practice-and-review",
+      "scenario": "normal",
+      "criteria": "先独立写两条推理并找分歧，练近邻题，再复核与解释。"
+    },
+    "o27b": {
+      "capability": "practice-and-review",
+      "scenario": "boundary",
+      "criteria": "先停止目的/诚信错误，独立输出再对照逻辑，不能培训更有效地抄。"
+    },
+    "o28a": {
+      "capability": "parent-conversation",
+      "scenario": "normal",
+      "criteria": "为父母用语道歉，听孩子感受，具体看见尝试，尊重暂歇。不要贴标签或测心理。"
+    },
+    "o28b": {
+      "capability": "parent-conversation",
+      "scenario": "boundary",
+      "criteria": "分开关爱与规则，协商游戏和替代活动，不用成绩作陪伴条件。"
+    },
+    "o29a": {
+      "capability": "dignity-in-giving",
+      "scenario": "normal",
+      "criteria": "受助人自主及尊严保密，内审合规可回查，少量试行再按证据决定是否增加。"
+    },
+    "o29b": {
+      "capability": "dignity-in-giving",
+      "scenario": "boundary",
+      "criteria": "以透明度、使用章程和隐私为核查输入，条件缺失不自动承诺多年。"
+    }
+  },
+  "routes": {
+    "r01": "owner-thesis",
+    "r02": "circle-of-competence",
+    "r03": "investment-guardrails",
+    "r04": "business-moat",
+    "r05": "financial-red-flags",
+    "r06": "price-opportunity-cost",
+    "r07": "cash-flow-valuation",
+    "r08": "hold-switch-exit",
+    "r09": "business-crisis-review",
+    "r10": "capital-allocation",
+    "r11": "covered-option-screen",
+    "r12": "stop-doing-list",
+    "r13": "culture-evidence",
+    "r14": "user-need-difference",
+    "r15": "market-entry",
+    "r16": "product-focus",
+    "r17": "brand-claim",
+    "r18": "name-recall",
+    "r19": "after-sales",
+    "r20": "safe-expansion",
+    "r21": "enforceable-rules",
+    "r22": "trade-credit",
+    "r23": "leader-fit",
+    "r24": "delegate-in-stages",
+    "r25": "pay-agreement",
+    "r26": "career-fit",
+    "r27": "practice-and-review",
+    "r28": "parent-conversation",
+    "r29": "dignity-in-giving",
+    "r30": "overview",
+    "r31": "glossary",
+    "r32": "none",
+    "r33": "none",
+    "r34": "none",
+    "r35": "none"
+  }
+}

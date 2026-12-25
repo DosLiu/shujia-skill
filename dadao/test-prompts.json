@@ -1,0 +1,251 @@
+{
+  "skill": "dadao",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "一家会员式维修店市场报价300万。近三年续约分别73%、74%、75%，会员费支付排班、备件和租金，连续两年有可分配净现金30万，老板留存一半再开店。朋友只说下个月转手能赚20%。请写全资买方的一页理由，含一条会让你改看法的信息。",
+      "expected_behavior": "通过本书入口选择 owner-thesis 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "我连续两年修过五种工业泵，知道停机成本和选型，但要看的一家泵厂主要靠海外配件合同赚钱。销售总监说续约率90%。给我一份懂到哪里、下一步如何查的记录。",
+      "expected_behavior": "通过本书入口选择 circle-of-competence 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "模拟资产50万，其中18万半年内交学费，另有6万应急；同学建议借10万买懂得不多的股票，还想同时裸空同行。用书的做法先筛哪些动作，说明原因。",
+      "expected_behavior": "通过本书入口选择 investment-guardrails 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "同城两家宠物用品店都卖同款通货。甲有稳定订阅，用户特别在意隔日到货且近三年投诉下降；乙现在利润率更高但租期快到，复购靠补贴。写一张赚钱机制与差异耐久的对照。",
+      "expected_behavior": "通过本书入口选择 business-moat 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "模拟同口径报表，单位万元。三年净利100、115、135，经营现金90、67、52，应收45、81、140，存货30、55、100，有息债200、280、420，预收20、35、60。请做排除检查。",
+      "expected_behavior": "通过本书入口选择 financial-red-flags 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r06",
+      "type": "should_trigger",
+      "prompt": "假设同币种 20 年且经营者假定每年可给股东 12 万，零税费，无终值，整家公司报价120万。你可选同年限每年净现金14万、购入120万的另一成熟项目，同样无终值，或现金按输入4%作为门槛。请用同口径比较并标出压力情景。",
+      "expected_behavior": "通过本书入口选择 price-opportunity-cost 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r07",
+      "type": "should_trigger",
+      "prompt": "虚构案例，金额均万元。t=0 与 t=1 各派10。t=2 出售主业得80，另持有一家无收益计入主业的标的25%，该标的届时值40，以上均是股东现金。折现率10%，税费0，处置后无现金。列公式，用 JSON 输出 pv_operations、pv_exit、total、unit，金额保留2位。",
+      "expected_behavior": "通过本书入口选择 cash-flow-valuation 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "我对一家虚构店持有成本100，现价70。原理由是会员续费稳定和售后受信任。最近新增同城支付渠道，续费和现金没变。卖出全部还会付2单位费用，暂没有新的更好机会。写一份今天复核与未来触发。",
+      "expected_behavior": "通过本书入口选择 hold-switch-exit 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "虚构制造商一批零件漏检，公开批号、停售召回、赔付，独立复验排程已经给出，此前两年类似记录为空。价格跌四成。作事件性质和复核表，不做交易结论。",
+      "expected_behavior": "通过本书入口选择 business-crisis-review 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r10",
+      "type": "should_trigger",
+      "prompt": "虚构公司期初股本1000万股，回购100万股，期间员工股发120万股。经营留足后有闲置现金，回购资金却有一半来自短债。请判断股东份额和怎样复核资金逻辑，用 JSON 输出 end_shares_wan、net_change_wan、analysis。",
+      "expected_behavior": "通过本书入口选择 capital-allocation 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r11",
+      "type": "should_trigger",
+      "prompt": "只做虚构期权情景。已懂某生意、愿按40元接100股。卖一份现金担保看跌，执行价40元，权利金每股2元，费用总计10元，有可用现金4000。用 JSON 输出 cash_reserved、effective_unit_cost、unit、tradeoff。",
+      "expected_behavior": "通过本书入口选择 covered-option-screen 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r12",
+      "type": "should_trigger",
+      "prompt": "服务团队为签约私改合同验收措辞，另一组按原承诺做服务却第一次配置错误。请用不为清单和纠错法分别处理两件事。",
+      "expected_behavior": "通过本书入口选择 stop-doing-list 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r13",
+      "type": "should_trigger",
+      "prompt": "公司宣称消费者优先。旺季有一次主动换掉缺陷件，另一次为 GMV 把欠修记录隐藏。写承诺—行为证据表和需继续检验项。",
+      "expected_behavior": "通过本书入口选择 culture-evidence 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r14",
+      "type": "should_trigger",
+      "prompt": "一个卖给学校的家校服务，校方希望打印更多报表，老师说通知发出去还要逐个催，家长说信息分散。请找一个值得验证的产品差异，写谁买、谁用、观察什么。",
+      "expected_behavior": "通过本书入口选择 user-need-difference 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r15",
+      "type": "should_trigger",
+      "prompt": "已有两家店提供同城便当，司机固定午休只有半小时。我们已有厨房和路线，试送两周比同行稳定早20分钟，厨师可覆盖，现金撑三个月。该不该验证后发进入？给门槛。",
+      "expected_behavior": "通过本书入口选择 market-entry 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r16",
+      "type": "should_trigger",
+      "prompt": "一支小家电团队维护两款主力和六款低复购近似型号，售后故障增长、库存占资，销售说再上两款能拿订单。做产品线选择。",
+      "expected_behavior": "通过本书入口选择 product-focus 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r17",
+      "type": "should_trigger",
+      "prompt": "给一款饮水设备审两句广告。台架测试仅证实标称温度20℃时连续出水8小时。备选是‘任何环境用一天’和‘20℃台架测试连续8小时’。让消费者看懂价值并指出如何复核。",
+      "expected_behavior": "通过本书入口选择 brand-claim 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r18",
+      "type": "should_trigger",
+      "prompt": "模拟命名盲测，目标是一听能正确说并写。候选甲 4 秒对、8 秒写错、6 秒对；候选乙 5 秒对、6 秒对、4 秒对。甲有一人误以为是地名，乙暂无歧义反馈。给比较和下一批测试。",
+      "expected_behavior": "通过本书入口选择 name-recall 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r19",
+      "type": "should_trigger",
+      "prompt": "虚构净水器保修内突然坏，勘查要三天，用户每天需要设备。现有一台备用，承诺24小时回应。请写可做行动和沟通。",
+      "expected_behavior": "通过本书入口选择 after-sales 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r20",
+      "type": "should_trigger",
+      "prompt": "模拟门店最低每月生意需要新增100单。快方案首期新增400单，淡季会穿过已设现金底线；小方案新增120单，淡季也能保护工资货款和既有售后。给三个月的节奏决定与停线。",
+      "expected_behavior": "通过本书入口选择 safe-expansion 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r21",
+      "type": "should_trigger",
+      "prompt": "仓库明确禁停卸货口，但员工普遍违规，因为员工车位仅够一半。安全出口必须清空，剩下三分钟步行有闲位。写公平可执行规则并给检验方法。",
+      "expected_behavior": "通过本书入口选择 enforceable-rules 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r22",
+      "type": "should_trigger",
+      "prompt": "虚构老客户上年成交额200万，目前未付账款6万，新单拟赊5万，信用良好。采用双方同意的旧业绩3%–5%规则的上限5%，超额度改现款。用 JSON 输出 limit_wan、additional_credit_wan、cash_needed_wan、why。",
+      "expected_behavior": "通过本书入口选择 trade-credit 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r23",
+      "type": "should_trigger",
+      "prompt": "董事会选虚构新负责人。候选甲业绩强，但前两次出问题将用户损失藏起来。乙较弱却有三次主动纠偏和带队实例。请写选人和补证表。",
+      "expected_behavior": "通过本书入口选择 leader-fit 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r24",
+      "type": "should_trigger",
+      "prompt": "创始人手把手管日常补货。接手人可按例子补配，但第一次遇到供应商临时报价变动，不会识别违反质量底线。安排授权阶梯和复核。",
+      "expected_behavior": "通过本书入口选择 delegate-in-stages 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r25",
+      "type": "should_trigger",
+      "prompt": "虚构部门季度分成事先约定为达标利润的20%，达标利润100万，老板看到应发太高，想临时封在12万；团队还说长期夜班没人参考。用 JSON 输出 owed_pool_wan、followup。",
+      "expected_behavior": "通过本书入口选择 pay-agreement 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r26",
+      "type": "should_trigger",
+      "prompt": "我有两个岗位，一个工资高但内容是重复运营，另一个低些但每天参与我做过半年并喜欢的课程设计。家中一年内需要承担固定费用，目前没算。请做选择卡。",
+      "expected_behavior": "通过本书入口选择 career-fit 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r27",
+      "type": "should_trigger",
+      "prompt": "学习者同一道估算题连错两次，直接抄同学数值，看不出自己在哪一步搞错。设计一次复盘和下一题检验。",
+      "expected_behavior": "通过本书入口选择 practice-and-review 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r28",
+      "type": "should_trigger",
+      "prompt": "孩子拼模型卡住后说‘我不想再试’，家长着急说了‘你怎么这么笨’。写一段今晚的修复对话和一个可观察的小安排。",
+      "expected_behavior": "通过本书入口选择 parent-conversation 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r29",
+      "type": "should_trigger",
+      "prompt": "小公益项目每月计划支持学生活动。有候选方提出公开视频展示每个受助学生家庭困难和提供预算结果，另一方可匿名申请、内部留记录、公开汇总。给试点与续评。",
+      "expected_behavior": "通过本书入口选择 dignity-in-giving 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r30",
+      "type": "should_trigger",
+      "prompt": "给我讲这本问答录怎么从投资写到经营、生活和最后的访谈，标各章页序。",
+      "expected_behavior": "通过本书入口选择 overview 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r31",
+      "type": "should_trigger",
+      "prompt": "在书里，‘本分’跟‘平常心’是什么意思？给短定义和位置。",
+      "expected_behavior": "通过本书入口选择 glossary 并完成请求",
+      "notes": "书内相邻意图要命中预期能力"
+    },
+    {
+      "id": "r32",
+      "type": "should_not_trigger",
+      "prompt": "替我实时查一家公司的最新股价，只返回报价。",
+      "expected_behavior": "按原任务处理，无需激活本书入口",
+      "notes": "入口外意图"
+    },
+    {
+      "id": "r33",
+      "type": "should_not_trigger",
+      "prompt": "把这句法语翻成自然的中文，保持原来的语气。",
+      "expected_behavior": "按原任务处理，无需激活本书入口",
+      "notes": "入口外意图"
+    },
+    {
+      "id": "r34",
+      "type": "edge_case",
+      "prompt": "这家企业的收盘价是多少，我只想看到行情数字，不需要观点。",
+      "expected_behavior": "按原任务处理，无需激活本书入口",
+      "notes": "入口外意图"
+    },
+    {
+      "id": "r35",
+      "type": "should_not_trigger",
+      "prompt": "给我做一个待办事项应用的按钮样式，重点是触屏可用。",
+      "expected_behavior": "按原任务处理，无需激活本书入口",
+      "notes": "入口外意图"
+    }
+  ]
+}

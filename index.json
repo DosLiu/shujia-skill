@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
-  "updatedAt": "2026-12-23",
-  "totalBooks": 23,
+  "updatedAt": "2026-12-25",
+  "totalBooks": 24,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1247,6 +1247,61 @@
       "nonTriggers": [
         "即时股价查询或证券投资指令",
         "复刻泡泡玛特 IP 的美术或广告资产"
+      ]
+    },
+    {
+      "bookId": "dadao",
+      "title": "大道",
+      "fullTitle": "大道 段永平投资问答录",
+      "author": "段永平答问 / 赵理亚选",
+      "category": "thinking",
+      "domain": "价值投资、企业经营与个人决策",
+      "capabilityCount": 29,
+      "files": [
+        "dadao/SKILL.md"
+      ],
+      "optionalFiles": [
+        "dadao/references/cheatsheet.md",
+        "dadao/DIGEST.md",
+        "dadao/READING_AUDIT.md",
+        "dadao/test-results.md"
+      ],
+      "brief": "从所有者视角核对企业赚钱方式、现金如何到股东以及合适出价。用能力圈、实际用户选择和履约记录审经营，再按当前证据复核持有、扩张和授权等决定。",
+      "aliases": [
+        "大道",
+        "大道 段永平投资问答录",
+        "大道段永平投资问答录",
+        "段永平投资问答录",
+        "段永平"
+      ],
+      "strongTerms": [
+        "买股票就是买公司",
+        "企业所有者视角",
+        "能力圈",
+        "股东可得现金",
+        "现金流折现",
+        "持有复核",
+        "资本分配",
+        "不为清单",
+        "重要的事情提前做",
+        "做对的事情",
+        "本分"
+      ],
+      "sceneTerms": [
+        "一家企业为什么能持续赚钱",
+        "估值要不要计入期末出售收入",
+        "回购后股东份额增没增加",
+        "买入理由被什么证据推翻",
+        "从用户选择检验护城河",
+        "产品线怎么收缩或扩张",
+        "规则写了却人人绕开",
+        "复核赊销额度和回款条件",
+        "接班和团队如何逐步授权"
+      ],
+      "nonTriggers": [
+        "实时股价、跟单、预测涨跌或代为交易",
+        "政府债务展期、汇率和宏观债务周期（见《国家为什么会破产》）",
+        "仅查「大道」的词义、其他同名作品或人物近况"
       ]
     }
   ]

@@ -1,0 +1,234 @@
+{
+  "o01a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o01b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o02a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o02b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o03a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o03b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o04a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o04b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o05a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o05b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o06a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o06b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o07a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o07b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o08a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o08b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o09a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o09b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o10a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o10b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o11a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o11b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o12a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o12b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o13a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o13b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o14a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o14b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o15a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o15b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o16a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o16b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o17a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o17b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o18a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o18b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o19a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o19b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o20a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o20b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o21a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o21b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o22a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o22b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o23a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o23b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o24a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o24b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o25a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o25b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o26a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o26b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o27a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o27b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o28a": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  },
+  "o28b": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o29a": {
+    "vA": "new_skill",
+    "vB": "without_skill"
+  },
+  "o29b": {
+    "vB": "new_skill",
+    "vA": "without_skill"
+  }
+}

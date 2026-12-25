@@ -104,5 +104,10 @@
     "scene": "卖得最好的代理公仔，在新店却没有上架许可。",
     "question": "签下新店租约前，怎样核清风险并试出备选？",
     "card": "manage-rights-dependence"
+  },
+  "dadao": {
+    "scene": "朋友想接手一间老书店，卖家拿去年的利润来解释报价。",
+    "question": "买下整间店前，怎样弄清以后能留给店主多少钱？",
+    "card": "owner-thesis"
   }
 }

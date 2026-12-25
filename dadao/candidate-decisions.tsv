@@ -1,0 +1,223 @@
+id	group	decision	location	destination	reason
+F01	frameworks	verified	一、投资大道 p31–45、54–55、86–87、139–141	owner-thesis	来源、同域演练和任务增益均通过
+F02	frameworks	verified	一、投资大道 p35–36、70–71、92–107；三、公司点评 p439–445、481–487；五、演讲与访谈 p678	circle-of-competence	来源、同域演练和任务增益均通过
+F03	frameworks	verified	一、投资大道 p43–44、70–76、84、112–118；五、演讲与访谈 p663–664	investment-guardrails	来源、同域演练和任务增益均通过
+F04	frameworks	verified	二、商业模式和企业文化 p162–178、184–187、203–208；三、公司点评 p325–333、362–370、485–487；五、演讲与访谈 p668–669	business-moat	来源、同域演练和任务增益均通过
+F05	frameworks	verified	一、投资大道 p122–127、132–137；三、公司点评 p440、492–493、515–517	financial-red-flags	来源、同域演练和任务增益均通过
+F06	frameworks	verified	一、投资大道 p33–34、119–131、149–151；三、公司点评 p357–359、378–380	price-opportunity-cost	来源、同域演练和任务增益均通过
+F07	frameworks	verified	一、投资大道 p33–38、124；三、公司点评 p459–466	cash-flow-valuation	来源、同域演练和任务增益均通过
+F08	frameworks	verified	一、投资大道 p84–90、147–158；三、公司点评 p450–451、491–493；五、演讲与访谈 p639、646	hold-switch-exit	来源、同域演练和任务增益均通过
+F09	frameworks	verified	一、投资大道 p77–78、117；二、商业模式和企业文化 p244、255–258；三、公司点评 p365–366、469–472、492–493	business-crisis-review	来源、同域演练和任务增益均通过
+F10	frameworks	verified	一、投资大道 p37、86–87、128–129、131；三、公司点评 p353–356、374–375、455–456	capital-allocation	来源、同域演练和任务增益均通过
+F11	frameworks	verified	一、投资大道 p85、159–161；三、公司点评 p359、361、474、487、520	covered-option-screen	来源、同域演练和任务增益均通过
+F12	frameworks	verified	一、投资大道 p65–68、117；二、商业模式和企业文化 p243–246、268–270、279；三、公司点评 p394–420、424–425；四、人生箴言 p523–526；五、演讲与访谈 p621–622、646、659	stop-doing-list	来源、同域演练和任务增益均通过
+F13	frameworks	verified	二、商业模式和企业文化 p236–251、271–277、305–307；三、公司点评 p406–417、467–474、488–493	culture-evidence	来源、同域演练和任务增益均通过
+F14	frameworks	verified	二、商业模式和企业文化 p179–195、285–296；三、公司点评 p334–347、399–403；五、演讲与访谈 p653–654	user-need-difference	来源、同域演练和任务增益均通过
+F15	frameworks	verified	二、商业模式和企业文化 p182–183、199–201、235；三、公司点评 p377；五、演讲与访谈 p645、653–654、666	market-entry	来源、同域演练和任务增益均通过
+F16	frameworks	verified	二、商业模式和企业文化 p196–198、209–215；三、公司点评 p343–345、399、424–425、493	product-focus	来源、同域演练和任务增益均通过
+F17	frameworks	verified	二、商业模式和企业文化 p216–234；三、公司点评 p384、387–393、421–423	brand-claim	来源、同域演练和任务增益均通过
+F18	frameworks	verified	二、商业模式和企业文化 p295–296；三、公司点评 p346、517	after-sales	来源、同域演练和任务增益均通过
+F19	frameworks	verified	二、商业模式和企业文化 p281–284；三、公司点评 p344、427–432；五、演讲与访谈 p624、657–661	safe-expansion	来源、同域演练和任务增益均通过
+F20	frameworks	verified	二、商业模式和企业文化 p316–320；三、公司点评 p395–396、421–433；五、演讲与访谈 p657	enforceable-rules	来源、同域演练和任务增益均通过
+F21	frameworks	verified	二、商业模式和企业文化 p302–315；三、公司点评 p351–352、389、396–397、416；五、演讲与访谈 p657–658	leader-fit	来源、同域演练和任务增益均通过
+F22	frameworks	verified	二、商业模式和企业文化 p317、321–324；三、公司点评 p385；五、演讲与访谈 p658	pay-agreement	来源、同域演练和任务增益均通过
+F23	frameworks	verified	四、人生箴言 p525–532、598–610；五、演讲与访谈 p621–639、643–650、673–677	career-fit	来源、同域演练和任务增益均通过
+F24	frameworks	verified	一、投资大道 p67、78、117；二、商业模式和企业文化 p302；四、人生箴言 p559–565、596；五、演讲与访谈 p630–631、641–644、670	practice-and-review	来源、同域演练和任务增益均通过
+F25	frameworks	verified	四、人生箴言 p569–584、588–596；五、演讲与访谈 p645、647	parent-conversation	来源、同域演练和任务增益均通过
+F26	frameworks	verified	四、人生箴言 p611–618；五、演讲与访谈 p631–633、674	dignity-in-giving	来源、同域演练和任务增益均通过
+F27	frameworks	reference	一、投资大道 p132–137；二、商业模式和企业文化 p255–258；三、公司点评 p351–380、439–521；五、演讲与访谈 p674–675	references/overview.md	证据或输出与现有方法邻近，保留背景任务和原文
+F28	frameworks	verified	三、公司点评 p429–432	trade-credit	来源、同域演练和任务增益均通过
+F29	frameworks	verified	二、商业模式和企业文化 p234；三、公司点评 p384、387、389–393	name-recall	来源、同域演练和任务增益均通过
+F30	frameworks	rejected	三、公司点评 p395–396、421–423；五、演讲与访谈 p657	enforceable-rules	归并至同一输出契约的能力，作为证据、步骤或边界
+F31	frameworks	verified	二、商业模式和企业文化 p302–309、312；三、公司点评 p385、396–397	delegate-in-stages	来源、同域演练和任务增益均通过
+F32	frameworks	rejected	四、人生箴言 p545–550、555–557、605–606；五、演讲与访谈 p637、656、673	career-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+F33	frameworks	rejected	二、商业模式和企业文化 p188–192、212；四、人生箴言 p598–609；五、演讲与访谈 p624、637、643–650、663–664	career-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+F34	frameworks	rejected	二、商业模式和企业文化 p184、193–195；三、公司点评 p337、340–342	product-focus	归并至同一输出契约的能力，作为证据、步骤或边界
+F35	frameworks	rejected	二、商业模式和企业文化 p190、195；三、公司点评 p344、349、399、411、414、420	user-need-difference	归并至同一输出契约的能力，作为证据、步骤或边界
+F36	frameworks	reference	二、商业模式和企业文化 p211–215；三、公司点评 p436、474、488–493、515	references/overview.md	证据或输出与现有方法邻近，保留背景任务和原文
+F37	frameworks	rejected	二、商业模式和企业文化 p184；三、公司点评 p439–447、506–517	business-moat	归并至同一输出契约的能力，作为证据、步骤或边界
+F38	frameworks	rejected	二、商业模式和企业文化 p264–265、272–274；三、公司点评 p427–432	safe-expansion	归并至同一输出契约的能力，作为证据、步骤或边界
+F39	frameworks	rejected	一、投资大道 p35、82–90、130–131、139；二、商业模式和企业文化 p281；五、演讲与访谈 p668–669	price-opportunity-cost	归并至同一输出契约的能力，作为证据、步骤或边界
+F40	frameworks	rejected	二、商业模式和企业文化 p292–294；三、公司点评 p334、439–445；五、演讲与访谈 p674–675	user-need-difference	归并至同一输出契约的能力，作为证据、步骤或边界
+F41	frameworks	reference	四、人生箴言 p537–543、613–614	references/overview.md	证据或输出与现有方法邻近，保留背景任务和原文
+F42	frameworks	rejected	一、投资大道 p37、54；四、人生箴言 p595–596	owner-thesis	归并至同一输出契约的能力，作为证据、步骤或边界
+F43	frameworks	rejected	一、投资大道 p79–81、147、150–151；二、商业模式和企业文化 p279–280；五、演讲与访谈 p639、646、656	investment-guardrails	归并至同一输出契约的能力，作为证据、步骤或边界
+F44	frameworks	rejected	二、商业模式和企业文化 p169–170、184–187、208；三、公司点评 p344	product-focus	归并至同一输出契约的能力，作为证据、步骤或边界
+F45	frameworks	reference	二、商业模式和企业文化 p213–215；三、公司点评 p436–438	references/overview.md	证据或输出与现有方法邻近，保留背景任务和原文
+P01	principles	rejected	p031–038、p064、p086–087	owner-thesis	归并至同一输出契约的能力，作为证据、步骤或边界
+P02	principles	rejected	p045、p054、p073、p086–087、p097、p139	owner-thesis	归并至同一输出契约的能力，作为证据、步骤或边界
+P03	principles	rejected	p035、p070–071、p092–107、p439–445、p481–487、p678	circle-of-competence	归并至同一输出契约的能力，作为证据、步骤或边界
+P04	principles	rejected	p043–044、p073–075、p111、p663–664	investment-guardrails	归并至同一输出契约的能力，作为证据、步骤或边界
+P05	principles	rejected	p073、p092、p112–114	investment-guardrails	归并至同一输出契约的能力，作为证据、步骤或边界
+P06	principles	rejected	p092、p115–117、p160、p663–664	investment-guardrails	归并至同一输出契约的能力，作为证据、步骤或边界
+P07	principles	rejected	p035、p061–062、p082–090、p096–097、p156–158、p258	hold-switch-exit	归并至同一输出契约的能力，作为证据、步骤或边界
+P08	principles	rejected	p147–155、p450–451、p518、p646	hold-switch-exit	归并至同一输出契约的能力，作为证据、步骤或边界
+P09	principles	rejected	p122–126、p132–137、p440、p447–448、p466	financial-red-flags	归并至同一输出契约的能力，作为证据、步骤或边界
+P10	principles	rejected	p440、p460–461	financial-red-flags	归并至同一输出契约的能力，作为证据、步骤或边界
+P11	principles	rejected	p117、p134–137、p440	financial-red-flags	归并至同一输出契约的能力，作为证据、步骤或边界
+P12	principles	rejected	p033–034、p119–121、p130–131、p149–151、p357–359、p378–380	price-opportunity-cost	归并至同一输出契约的能力，作为证据、步骤或边界
+P13	principles	rejected	p127、p357–359、p378–380、p456	price-opportunity-cost	归并至同一输出契约的能力，作为证据、步骤或边界
+P14	principles	rejected	p378–380	price-opportunity-cost	归并至同一输出契约的能力，作为证据、步骤或边界
+P15	principles	rejected	p462–466、p033–034	cash-flow-valuation	归并至同一输出契约的能力，作为证据、步骤或边界
+P16	principles	rejected	p083、p124、p459–461、p464–465	cash-flow-valuation	归并至同一输出契约的能力，作为证据、步骤或边界
+P17	principles	rejected	p128–131、p353–356、p374–375、p450、p455	capital-allocation	归并至同一输出契约的能力，作为证据、步骤或边界
+P18	principles	rejected	p037、p128–129、p353–356、p374–375、p450	capital-allocation	归并至同一输出契约的能力，作为证据、步骤或边界
+P19	principles	rejected	p085、p159–161、p359、p487、p520	covered-option-screen	归并至同一输出契约的能力，作为证据、步骤或边界
+P20	principles	rejected	p159–161、p359	covered-option-screen	归并至同一输出契约的能力，作为证据、步骤或边界
+P21	principles	rejected	p035、p126、p162–178、p184–187、p325–333、p362–370、p668–669	business-moat	归并至同一输出契约的能力，作为证据、步骤或边界
+P22	principles	rejected	p179–185、p203、p285–296、p399–403、p653–654	user-need-difference	归并至同一输出契约的能力，作为证据、步骤或边界
+P23	principles	rejected	p188–192、p286–294、p398–403、p653–654	user-need-difference	归并至同一输出契约的能力，作为证据、步骤或边界
+P24	principles	rejected	p196–198、p209–215、p343–345、p399、p424–425	product-focus	归并至同一输出契约的能力，作为证据、步骤或边界
+P25	principles	rejected	p199–201、p235、p645、p653–654、p666	market-entry	归并至同一输出契约的能力，作为证据、步骤或边界
+P26	principles	rejected	p224、p227–228、p395–396、p421–423、p657	enforceable-rules	归并至同一输出契约的能力，作为证据、步骤或边界
+P27	principles	rejected	p395–396、p429–430	trade-credit	归并至同一输出契约的能力，作为证据、步骤或边界
+P28	principles	rejected	p117、p134–135、p281–282、p427–428、p431–432	safe-expansion	归并至同一输出契约的能力，作为证据、步骤或边界
+P29	principles	rejected	p281–284、p344、p427–432、p645、p657–661	safe-expansion	归并至同一输出契约的能力，作为证据、步骤或边界
+P30	principles	rejected	p295–296、p346、p517	after-sales	归并至同一输出契约的能力，作为证据、步骤或边界
+P31	principles	rejected	p234、p387、p389–390、p393	name-recall	归并至同一输出契约的能力，作为证据、步骤或边界
+P32	principles	rejected	p216–225、p229–234、p382–384、p393	brand-claim	归并至同一输出契约的能力，作为证据、步骤或边界
+P33	principles	rejected	p236–253、p271–277、p406–414、p467–474、p492–493	culture-evidence	归并至同一输出契约的能力，作为证据、步骤或边界
+P34	principles	rejected	p244、p255–258、p365–366、p419–420、p469–474、p492–493	business-crisis-review	归并至同一输出契约的能力，作为证据、步骤或边界
+P35	principles	rejected	p316–320、p395–396、p408–410、p421–433	enforceable-rules	归并至同一输出契约的能力，作为证据、步骤或边界
+P36	principles	rejected	p302–315、p351–352、p389、p396–397、p416、p658	leader-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+P37	principles	rejected	p302–309、p312、p351–352	delegate-in-stages	归并至同一输出契约的能力，作为证据、步骤或边界
+P38	principles	rejected	p317、p320–324、p385、p658	pay-agreement	归并至同一输出契约的能力，作为证据、步骤或边界
+P39	principles	rejected	p065–068、p108–118、p243–246、p268–270、p394–396、p419–420、p524–527、p621–622、p627、p635、p646	stop-doing-list	归并至同一输出契约的能力，作为证据、步骤或边界
+P40	principles	rejected	p196–198、p209–211、p395、p419–426、p435–436	stop-doing-list	归并至同一输出契约的能力，作为证据、步骤或边界
+P41	principles	rejected	p064–068、p078、p108–118、p302、p559–565、p630、p637、p641–644、p678	practice-and-review	归并至同一输出契约的能力，作为证据、步骤或边界
+P42	principles	rejected	p224、p264–270、p408–409、p420、p431–432、p660–661	safe-expansion	归并至同一输出契约的能力，作为证据、步骤或边界
+P43	principles	rejected	p524–532、p549–553、p598–606、p621–639、p673–678	career-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+P44	principles	rejected	p604、p607–610、p633–635、p637、p643–650、p673–677	career-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+P45	principles	rejected	p569–572、p574–584、p587–588	parent-conversation	归并至同一输出契约的能力，作为证据、步骤或边界
+P46	principles	rejected	p569–574、p580–584、p588–596、p645	parent-conversation	归并至同一输出契约的能力，作为证据、步骤或边界
+P47	principles	rejected	p612–618、p631–633	dignity-in-giving	归并至同一输出契约的能力，作为证据、步骤或边界
+P48	principles	rejected	p614–618、p631–633、p674	dignity-in-giving	归并至同一输出契约的能力，作为证据、步骤或边界
+P49	principles	rejected	p236–249、p264–277、p404–417	culture-evidence	归并至同一输出契约的能力，作为证据、步骤或边界
+P50	principles	rejected	p235、p377、p389–390、p666	market-entry	归并至同一输出契约的能力，作为证据、步骤或边界
+P51	principles	rejected	p077、p084–090、p139–140、p152–158、p450–451、p471–474、p491–493	hold-switch-exit	归并至同一输出契约的能力，作为证据、步骤或边界
+P52	principles	rejected	p122–127、p134–135	financial-red-flags	归并至同一输出契约的能力，作为证据、步骤或边界
+P53	principles	rejected	p248–251、p374–375、p455、p473–474	capital-allocation	归并至同一输出契约的能力，作为证据、步骤或边界
+P54	principles	rejected	p043–044、p149、p151	price-opportunity-cost	归并至同一输出契约的能力，作为证据、步骤或边界
+P55	principles	rejected	p340–342	product-focus	归并至同一输出契约的能力，作为证据、步骤或边界
+P56	principles	rejected	p182、p195、p367、p399–403、p411–414、p420	user-need-difference	归并至同一输出契约的能力，作为证据、步骤或边界
+P57	principles	rejected	p184–187、p299–301、p343–345、p414–415	product-focus	归并至同一输出契约的能力，作为证据、步骤或边界
+P58	principles	rejected	p184、p439–446、p506–517	business-moat	归并至同一输出契约的能力，作为证据、步骤或边界
+P59	principles	rejected	p431–433	safe-expansion	归并至同一输出契约的能力，作为证据、步骤或边界
+P60	principles	rejected	p083、p124–126、p132–137、p440、p459–465、p506–517	cash-flow-valuation	归并至同一输出契约的能力，作为证据、步骤或边界
+P61	principles	reference	p229–234	references/overview.md	仅保留为场景参考或解释，通用执行参数不足
+P62	principles	rejected	p455–456	capital-allocation	归并至同一输出契约的能力，作为证据、步骤或边界
+P63	principles	rejected	p353–355	capital-allocation	归并至同一输出契约的能力，作为证据、步骤或边界
+P64	principles	rejected	p545–550、p552–558	career-fit	归并至同一输出契约的能力，作为证据、步骤或边界
+P65	principles	rejected	p139–141	business-moat	归并至同一输出契约的能力，作为证据、步骤或边界
+P66	principles	reference	p095–098、p132–137、p247–258、p357–358、p440、p466、p485–493、p674–675	references/overview.md	仅保留为场景参考或解释，通用执行参数不足
+P67	principles	reference	p436–438	references/overview.md	仅保留为场景参考或解释，通用执行参数不足
+P68	principles	rejected	p317–319、p321–324	enforceable-rules	归并至同一输出契约的能力，作为证据、步骤或边界
+P69	principles	rejected	p043–044、p070–076、p096–097、p146、p487	investment-guardrails	归并至同一输出契约的能力，作为证据、步骤或边界
+C01	cases	reference	p043、p044	references/overview.md	历史、转述或设例，为执行方法的例证
+C02	cases	reference	p054、p055	references/overview.md	历史、转述或设例，为执行方法的例证
+C03	cases	reference	p062、p134、p135、p136、p137	references/overview.md	历史、转述或设例，为执行方法的例证
+C04	cases	reference	p085、p159、p160	references/overview.md	历史、转述或设例，为执行方法的例证
+C05	cases	reference	p094、p095	references/overview.md	历史、转述或设例，为执行方法的例证
+C06	cases	reference	p095	references/overview.md	历史、转述或设例，为执行方法的例证
+C07	cases	reference	p112、p113	references/overview.md	历史、转述或设例，为执行方法的例证
+C08	cases	reference	p116	references/overview.md	历史、转述或设例，为执行方法的例证
+C09	cases	reference	p132、p133	references/overview.md	历史、转述或设例，为执行方法的例证
+C10	cases	reference	p199、p200、p201、p653、p654	references/overview.md	历史、转述或设例，为执行方法的例证
+C11	cases	reference	p203	references/overview.md	历史、转述或设例，为执行方法的例证
+C12	cases	reference	p209、p210	references/overview.md	历史、转述或设例，为执行方法的例证
+C13	cases	reference	p255、p256	references/overview.md	历史、转述或设例，为执行方法的例证
+C14	cases	reference	p257、p258	references/overview.md	历史、转述或设例，为执行方法的例证
+C15	cases	reference	p264、p265	references/overview.md	历史、转述或设例，为执行方法的例证
+C16	cases	reference	p294、p295	references/overview.md	历史、转述或设例，为执行方法的例证
+C17	cases	reference	p295、p296、p346	references/overview.md	历史、转述或设例，为执行方法的例证
+C18	cases	reference	p316、p317	references/overview.md	历史、转述或设例，为执行方法的例证
+C19	cases	reference	p317、p318、p319	references/overview.md	历史、转述或设例，为执行方法的例证
+C20	cases	reference	p317、p321、p323	references/overview.md	历史、转述或设例，为执行方法的例证
+C21	cases	reference	p325、p326、p328、p351、p352、p357、p358、p359	references/overview.md	历史、转述或设例，为执行方法的例证
+C22	cases	reference	p353、p354、p355、p356、p455	references/overview.md	历史、转述或设例，为执行方法的例证
+C23	cases	reference	p365、p366、p371	references/overview.md	历史、转述或设例，为执行方法的例证
+C24	cases	reference	p379、p380	references/overview.md	历史、转述或设例，为执行方法的例证
+C25	cases	reference	p343、p344、p345	references/overview.md	历史、转述或设例，为执行方法的例证
+C26	cases	reference	p384、p386、p387	references/overview.md	历史、转述或设例，为执行方法的例证
+C27	cases	reference	p389、p390	references/overview.md	历史、转述或设例，为执行方法的例证
+C28	cases	reference	p391、p392、p393	references/overview.md	历史、转述或设例，为执行方法的例证
+C29	cases	reference	p385	references/overview.md	历史、转述或设例，为执行方法的例证
+C30	cases	reference	p309、p385、p389、p396、p397	references/overview.md	历史、转述或设例，为执行方法的例证
+C31	cases	reference	p395、p424、p425、p426	references/overview.md	历史、转述或设例，为执行方法的例证
+C32	cases	reference	p398、p399	references/overview.md	历史、转述或设例，为执行方法的例证
+C33	cases	reference	p419、p420	references/overview.md	历史、转述或设例，为执行方法的例证
+C34	cases	reference	p395、p396、p421、p422、p423、p657	references/overview.md	历史、转述或设例，为执行方法的例证
+C35	cases	reference	p429、p430	references/overview.md	历史、转述或设例，为执行方法的例证
+C36	cases	reference	p431、p432	references/overview.md	历史、转述或设例，为执行方法的例证
+C37	cases	reference	p439、p440、p444、p445、p447、p448、p449、p450、p451	references/overview.md	历史、转述或设例，为执行方法的例证
+C38	cases	reference	p459、p460、p461、p464、p466、p473、p474	references/overview.md	历史、转述或设例，为执行方法的例证
+C39	cases	reference	p462、p463、p464、p465、p466	references/overview.md	历史、转述或设例，为执行方法的例证
+C40	cases	reference	p258、p467、p469、p470、p471、p472、p473、p475	references/overview.md	历史、转述或设例，为执行方法的例证
+C41	cases	reference	p481、p482、p483、p484、p674、p675	references/overview.md	历史、转述或设例，为执行方法的例证
+C42	cases	reference	p485、p486、p487	references/overview.md	历史、转述或设例，为执行方法的例证
+C43	cases	reference	p488、p489、p490、p491、p492、p493	references/overview.md	历史、转述或设例，为执行方法的例证
+C44	cases	reference	p494、p495	references/overview.md	历史、转述或设例，为执行方法的例证
+C45	cases	reference	p525、p603、p604、p624	references/overview.md	历史、转述或设例，为执行方法的例证
+C46	cases	reference	p546	references/overview.md	历史、转述或设例，为执行方法的例证
+C47	cases	reference	p574、p575、p588、p589、p645	references/overview.md	历史、转述或设例，为执行方法的例证
+C48	cases	reference	p595、p596	references/overview.md	历史、转述或设例，为执行方法的例证
+C49	cases	reference	p612、p613、p614、p618	references/overview.md	历史、转述或设例，为执行方法的例证
+C50	cases	reference	p623、p624	references/overview.md	历史、转述或设例，为执行方法的例证
+C51	cases	reference	p630、p631	references/overview.md	历史、转述或设例，为执行方法的例证
+C52	cases	reference	p631、p632、p633	references/overview.md	历史、转述或设例，为执行方法的例证
+C53	cases	reference	p660、p661	references/overview.md	历史、转述或设例，为执行方法的例证
+C54	cases	reference	p668、p669	references/overview.md	历史、转述或设例，为执行方法的例证
+CE01	counter-examples	reference	p076、p077、p151	references/overview.md	失效机制，为方法提供警示
+CE02	counter-examples	reference	p093、p094、p097、p098	references/overview.md	失效机制，为方法提供警示
+CE03	counter-examples	reference	p094、p095	references/overview.md	失效机制，为方法提供警示
+CE04	counter-examples	reference	p112、p113、p114	references/overview.md	失效机制，为方法提供警示
+CE05	counter-examples	reference	p115、p116、p663、p664	references/overview.md	失效机制，为方法提供警示
+CE06	counter-examples	reference	p125、p126、p127、p517	references/overview.md	失效机制，为方法提供警示
+CE07	counter-examples	reference	p085、p159、p160、p161、p487	references/overview.md	失效机制，为方法提供警示
+CE08	counter-examples	reference	p168、p170、p207、p208	references/overview.md	失效机制，为方法提供警示
+CE09	counter-examples	reference	p186、p187、p193、p194、p289	references/overview.md	失效机制，为方法提供警示
+CE10	counter-examples	reference	p198、p201、p210、p645、p653、p654	references/overview.md	失效机制，为方法提供警示
+CE11	counter-examples	reference	p224、p229、p295、p296	references/overview.md	失效机制，为方法提供警示
+CE12	counter-examples	reference	p257、p258、p469、p471	references/overview.md	失效机制，为方法提供警示
+CE13	counter-examples	reference	p286、p294、p295	references/overview.md	失效机制，为方法提供警示
+CE14	counter-examples	reference	p302、p305、p309	references/overview.md	失效机制，为方法提供警示
+CE15	counter-examples	reference	p317、p319、p321	references/overview.md	失效机制，为方法提供警示
+CE16	counter-examples	reference	p129、p353、p355、p455	references/overview.md	失效机制，为方法提供警示
+CE17	counter-examples	reference	p281、p429、p430、p657	references/overview.md	失效机制，为方法提供警示
+CE18	counter-examples	reference	p460、p461、p462、p466	references/overview.md	失效机制，为方法提供警示
+CE19	counter-examples	reference	p247、p248、p471、p472、p473	references/overview.md	失效机制，为方法提供警示
+CE20	counter-examples	reference	p096、p492、p493、p642	references/overview.md	失效机制，为方法提供警示
+CE21	counter-examples	reference	p525、p603、p604、p621	references/overview.md	失效机制，为方法提供警示
+CE22	counter-examples	reference	p573、p579、p583	references/overview.md	失效机制，为方法提供警示
+CE23	counter-examples	reference	p613、p618、p631	references/overview.md	失效机制，为方法提供警示
+CE24	counter-examples	reference	p560、p630、p641、p644	references/overview.md	失效机制，为方法提供警示
+CE25	counter-examples	reference	p608、p637、p643、p645、p653	references/overview.md	失效机制，为方法提供警示
+CE26	counter-examples	reference	p147、p639、p646、p660、p661	references/overview.md	失效机制，为方法提供警示
+G01	glossary	reference	一、投资大道 p33、37	references/glossary.md	术语作检索与口径支撑
+G02	glossary	reference	一、投资大道 p33、83、119–120、125	references/glossary.md	术语作检索与口径支撑
+G03	glossary	reference	一、投资大道 p128，三、公司点评 p353、462–466	references/glossary.md	术语作检索与口径支撑
+G04	glossary	reference	一、投资大道 p35、93、106，五、演讲与访谈 p678	references/glossary.md	术语作检索与口径支撑
+G05	glossary	reference	一、投资大道 p35、70–71、107、119	references/glossary.md	术语作检索与口径支撑
+G06	glossary	reference	一、投资大道 p43–44、84，五、演讲与访谈 p664	references/glossary.md	术语作检索与口径支撑
+G07	glossary	reference	二、商业模式和企业文化 p164、168、170	references/glossary.md	术语作检索与口径支撑
+G08	glossary	reference	二、商业模式和企业文化 p168、170	references/glossary.md	术语作检索与口径支撑
+G09	glossary	reference	一、投资大道 p122，三、公司点评 p357、440、461	references/glossary.md	术语作检索与口径支撑
+G10	glossary	reference	一、投资大道 p117、134–135，二、商业模式和企业文化 p282	references/glossary.md	术语作检索与口径支撑
+G11	glossary	reference	一、投资大道 p124，三、公司点评 p461、465	references/glossary.md	术语作检索与口径支撑
+G12	glossary	reference	一、投资大道 p147、149、152，四、人生箴言 p525	references/glossary.md	术语作检索与口径支撑
+G13	glossary	reference	二、商业模式和企业文化 p164、236–238、306	references/glossary.md	术语作检索与口径支撑
+G14	glossary	reference	二、商业模式和企业文化 p264，三、公司点评 p394	references/glossary.md	术语作检索与口径支撑
+G15	glossary	reference	二、商业模式和企业文化 p279–280	references/glossary.md	术语作检索与口径支撑
+G16	glossary	reference	二、商业模式和企业文化 p269–270，三、公司点评 p395	references/glossary.md	术语作检索与口径支撑
+G17	glossary	reference	一、投资大道 p108、117，二、商业模式和企业文化 p277	references/glossary.md	术语作检索与口径支撑
+G18	glossary	reference	二、商业模式和企业文化 p275–276，三、公司点评 p415	references/glossary.md	术语作检索与口径支撑
+G19	glossary	reference	二、商业模式和企业文化 p286–287、292–294、296	references/glossary.md	术语作检索与口径支撑
+G20	glossary	reference	二、商业模式和企业文化 p217、220，三、公司点评 p387、389	references/glossary.md	术语作检索与口径支撑
+G21	glossary	reference	二、商业模式和企业文化 p281–282	references/glossary.md	术语作检索与口径支撑
+G22	glossary	reference	二、商业模式和企业文化 p305、309	references/glossary.md	术语作检索与口径支撑
+G23	glossary	reference	二、商业模式和企业文化 p306，三、公司点评 p351–352、416	references/glossary.md	术语作检索与口径支撑
+G24	glossary	reference	四、人生箴言 p549–550、603–604	references/glossary.md	术语作检索与口径支撑
+NR01	复核	needs_review	p359	needs-review.md	备兑口述数字的净毛价口径不足
+NR02	复核	needs_review	p448、453	needs-review.md	原附件渲染和文字层均留白
+NR03	复核	needs_review	p72–76、364–366、585–590、613	needs-review.md	统计、健康、政策或外部可推广性未经原书证明
+NR04	复核	needs_review	p146、257–258、371、482–487	needs-review.md	仓位、样本和例外不能形成通用规则
