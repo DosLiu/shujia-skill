@@ -1,8 +1,8 @@
 <!-- 由 tools/bookshelf/build.py 生成。正文改 story.md，逐书提问改 questions.json。 -->
 
-<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的二十五个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="assets/readme/mobile.svg"><img src="assets/shujia-cover.svg" alt="书架 · shujia-skill ｜ 带个问题来，借个办法走。" width="100%" align="middle"></picture><br><a href="#第-21-把椅子"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-01-small.svg"><img src="assets/readme/tab-01.svg" alt="试读一页" width="25%" align="middle"></picture></a><a href="#把书架交给-ai-助手"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-02-small.svg"><img src="assets/readme/tab-02.svg" alt="快速上手" width="25%" align="middle"></picture></a><a href="#一间书店的二十六个问题"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-03-small.svg"><img src="assets/readme/tab-03.svg" alt="按题找书" width="25%" align="middle"></picture></a><a href="#翻到卡片背面"><picture><source media="(max-width: 600px)" srcset="assets/readme/tab-04-small.svg"><img src="assets/readme/tab-04.svg" alt="查阅出处" width="25%" align="middle"></picture></a></p>
 
-**书架**把 **25 本书**里的方法蒸馏成 **530 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
+**书架**把 **26 本书**里的方法蒸馏成 **555 张能力卡**。一本书，一个 Skill。自己用，或交给 AI 助手。
 
 ## <img src="assets/readme/chapter-01.svg" width="46" alt="" align="middle">第 21 把椅子
 
@@ -40,7 +40,7 @@
 
 ## <img src="assets/readme/chapter-02.svg" width="46" alt="" align="middle">把书架交给 AI 助手
 
-自己读，直接翻到[书目](#一间书店的二十五个问题)。想让助手试试上面这道题，先用 Git 取回方法、索引和评测，跳过原书 PDF。
+自己读，直接翻到[书目](#一间书店的二十六个问题)。想让助手试试上面这道题，先用 Git 取回方法、索引和评测，跳过原书 PDF。
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/DosLiu/shujia-skill.git
@@ -71,7 +71,7 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 
 </details>
 
-## <img src="assets/readme/chapter-03.svg" width="46" alt="" align="middle">一间书店的二十五个问题
+## <img src="assets/readme/chapter-03.svg" width="46" alt="" align="middle">一间书店的二十六个问题
 
 点**书名**看整本书的用法，点**问题**直接翻到那张卡。
 
@@ -102,6 +102,7 @@ git sparse-checkout set --no-cone '/*' '!*.pdf'
 | [<img src="assets/readme/cloth-09.svg" width="25" align="middle" alt="">源代码](yuandaima/SKILL.md)　<sub>13&nbsp;张</sub> | 书店给自提书架换了标签机。[样张在电脑上能打，到柜台前还要过哪几关？](yuandaima/references/capabilities/simulate-and-verify.md) |
 | [<img src="assets/readme/cloth-10.svg" width="25" align="middle" alt="">哈萨比斯：谷歌AI之脑](hasabisigugeAIzhinao/SKILL.md)　<sub>14&nbsp;张</sub> | [怎样把长期难题排成可检验的里程碑？](hasabisigugeAIzhinao/references/capabilities/plan-research-milestones.md) |
 | [<img src="assets/readme/cloth-11.svg" width="25" align="middle" alt="">马斯克原理](makesiyuanli/SKILL.md)　<sub>20&nbsp;张</sub> | [怎样用总效用比较候选项目？](makesiyuanli/references/capabilities/compare-benefit.md) |
+| [<img src="assets/readme/cloth-12.svg" width="25" align="middle" alt="">深度工作](shendugongzuo/SKILL.md)　<sub>25&nbsp;张</sub> | [怎样判断任务的深度与响应方式？](shendugongzuo/references/capabilities/assess-role-and-response.md) |
 
 《潜意识》和《潜意识之门》的练习限于自愿的日常反思。《我的奋斗》仅供历史批判研读、史料校勘与宣传识读。
 

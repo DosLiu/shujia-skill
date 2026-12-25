@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 350" width="1140" height="350">
-<title>书架 · 25 本书　·　530 张能力卡</title>
+<title>书架 · 26 本书　·　555 张能力卡</title>
 <rect width="1140" height="350" fill="#f8f5ec"/>
 <g fill="#262722" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif">
 <path d="M60 41h18v24l-9-6-9 6z" fill="#ac3820"/>
 <text x="91" y="59" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2.8">SHUJIA-SKILL</text>
-<text x="1080" y="59" font-size="15" text-anchor="end">DosLiu　/　25 本书　·　530 张能力卡</text>
+<text x="1080" y="59" font-size="15" text-anchor="end">DosLiu　/　26 本书　·　555 张能力卡</text>
 <path d="M60 79h1020" stroke="#262722"/>
 <text x="60" y="234" font-size="106" letter-spacing="12" font-weight="bold">书架</text>
 <text x="60" y="292" font-size="21" letter-spacing="1" fill="#ac3820">带个问题来，借个办法走。</text>
-<g transform="translate(419 103)"><defs><linearGradient id="cloth-11">
+<g transform="translate(419 103)"><defs><linearGradient id="cloth-12">
 <stop stop-color="#000" stop-opacity=".18"/>
 <stop offset=".14" stop-color="#000" stop-opacity="0"/>
 <stop offset=".5" stop-color="#fff" stop-opacity=".075"/>
@@ -17,147 +17,147 @@
 </linearGradient></defs>
 <g transform="translate(22.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
-<title>《第一性原理》 · 12 张能力卡</title>
-<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="#426455"/>
-<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="url(#cloth-11)"/>
+<title>《博弈论与经济行为》 · 20 张能力卡</title>
+<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="#213d50"/>
+<rect x="-22.5" y="-188" width="45" height="188" rx="2" fill="url(#cloth-12)"/>
 <path d="M-22.5 -181h45 M-22.5 -9h45" stroke="#fff3cf" opacity=".75"/>
-<text y="-160.0" font-size="17.0">第</text><text y="-141.0" font-size="17.0">一</text><text y="-122.0" font-size="17.0">性</text><text y="-103.0" font-size="17.0">原</text><text y="-84.0" font-size="17.0">理</text>
+<text y="-160.0" font-size="15.3">博</text><text y="-143.4" font-size="15.3">弈</text><text y="-126.8" font-size="15.3">论</text><text y="-110.1" font-size="15.3">与</text><text y="-93.5" font-size="15.3">经</text><text y="-76.9" font-size="15.3">济</text><text y="-60.2" font-size="15.3">行</text><text y="-43.6" font-size="15.3">为</text>
 
-<text y="-18" font-family="Georgia,serif" font-size="11">12</text>
+<text y="-18" font-family="Georgia,serif" font-size="11">13</text>
 <circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
 </g></g>
 <g transform="translate(64.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
-<title>《博弈论与经济行为》 · 20 张能力卡</title>
-<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="#213d50"/>
-<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="url(#cloth-11)"/>
-<path d="M-18.5 -164h37 M-18.5 -9h37" stroke="#fff3cf" opacity=".75"/>
-<text y="-143.0" font-size="13.3">博</text><text y="-128.5" font-size="13.3">弈</text><text y="-114.0" font-size="13.3">论</text><text y="-99.5" font-size="13.3">与</text><text y="-85.0" font-size="13.3">经</text><text y="-70.5" font-size="13.3">济</text><text y="-56.0" font-size="13.3">行</text><text y="-41.5" font-size="13.3">为</text>
-
-<text y="-18" font-family="Georgia,serif" font-size="11">13</text>
-</g></g>
-<g transform="translate(109.0 242) rotate(0)">
-<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《潜意识之门》 · 22 张能力卡</title>
-<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="#8c3732"/>
-<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="url(#cloth-11)"/>
-<path d="M-25.0 -213h50 M-25.0 -9h50" stroke="#fff3cf" opacity=".75"/>
-<text y="-192.0" font-size="17.0">潜</text><text y="-173.0" font-size="17.0">意</text><text y="-154.0" font-size="17.0">识</text><text y="-135.0" font-size="17.0">之</text><text y="-116.0" font-size="17.0">门</text>
+<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="#8c3732"/>
+<rect x="-18.5" y="-171" width="37" height="171" rx="2" fill="url(#cloth-12)"/>
+<path d="M-18.5 -164h37 M-18.5 -9h37" stroke="#fff3cf" opacity=".75"/>
+<text y="-143.0" font-size="17.0">潜</text><text y="-124.0" font-size="17.0">意</text><text y="-105.0" font-size="17.0">识</text><text y="-86.0" font-size="17.0">之</text><text y="-67.0" font-size="17.0">门</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">14</text>
 </g></g>
-<g transform="translate(156.0 242) rotate(0)">
+<g transform="translate(109.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《启示录》 · 41 张能力卡</title>
-<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="#184e44"/>
-<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="url(#cloth-11)"/>
-<path d="M-21.0 -215h42 M-21.0 -9h42" stroke="#fff3cf" opacity=".75"/>
-<text y="-194.0" font-size="17.0">启</text><text y="-175.0" font-size="17.0">示</text><text y="-156.0" font-size="17.0">录</text>
+<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="#184e44"/>
+<rect x="-25.0" y="-220" width="50" height="220" rx="2" fill="url(#cloth-12)"/>
+<path d="M-25.0 -213h50 M-25.0 -9h50" stroke="#fff3cf" opacity=".75"/>
+<text y="-192.0" font-size="17.0">启</text><text y="-173.0" font-size="17.0">示</text><text y="-154.0" font-size="17.0">录</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">15</text>
 </g></g>
-<g transform="translate(200.5 242) rotate(0)">
+<g transform="translate(156.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《增长黑客》 · 25 张能力卡</title>
-<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="#ab3d22"/>
-<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="url(#cloth-11)"/>
-<path d="M-22.5 -186h45 M-22.5 -9h45" stroke="#fff3cf" opacity=".75"/>
-<text y="-165.0" font-size="17.0">增</text><text y="-146.0" font-size="17.0">长</text><text y="-127.0" font-size="17.0">黑</text><text y="-108.0" font-size="17.0">客</text>
+<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="#ab3d22"/>
+<rect x="-21.0" y="-222" width="42" height="222" rx="2" fill="url(#cloth-12)"/>
+<path d="M-21.0 -215h42 M-21.0 -9h42" stroke="#fff3cf" opacity=".75"/>
+<text y="-194.0" font-size="17.0">增</text><text y="-175.0" font-size="17.0">长</text><text y="-156.0" font-size="17.0">黑</text><text y="-137.0" font-size="17.0">客</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">16</text>
-<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
 </g></g>
-<g transform="translate(245.0 242) rotate(0)">
+<g transform="translate(200.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
 <title>《流量池》 · 23 张能力卡</title>
-<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="#e5d4ad"/>
-<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="url(#cloth-11)"/>
-<path d="M-21.0 -196h42 M-21.0 -9h42" stroke="#2d2b23" opacity=".75"/>
-<text y="-175.0" font-size="17.0">流</text><text y="-156.0" font-size="17.0">量</text><text y="-137.0" font-size="17.0">池</text>
+<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="#e5d4ad"/>
+<rect x="-22.5" y="-193" width="45" height="193" rx="2" fill="url(#cloth-12)"/>
+<path d="M-22.5 -186h45 M-22.5 -9h45" stroke="#2d2b23" opacity=".75"/>
+<text y="-165.0" font-size="17.0">流</text><text y="-146.0" font-size="17.0">量</text><text y="-127.0" font-size="17.0">池</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">17</text>
+<circle cy="-22" r="10" stroke="#2d2b23" fill="none"/>
 </g></g>
-<g transform="translate(286.0 242) rotate(0)">
+<g transform="translate(245.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《黑天鹅》 · 12 张能力卡</title>
-<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="#303e4f"/>
-<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="url(#cloth-11)"/>
-<path d="M-19.0 -179h38 M-19.0 -9h38" stroke="#fff3cf" opacity=".75"/>
-<text y="-158.0" font-size="17.0">黑</text><text y="-139.0" font-size="17.0">天</text><text y="-120.0" font-size="17.0">鹅</text>
+<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="#303e4f"/>
+<rect x="-21.0" y="-203" width="42" height="203" rx="2" fill="url(#cloth-12)"/>
+<path d="M-21.0 -196h42 M-21.0 -9h42" stroke="#fff3cf" opacity=".75"/>
+<text y="-175.0" font-size="17.0">黑</text><text y="-156.0" font-size="17.0">天</text><text y="-137.0" font-size="17.0">鹅</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">18</text>
 </g></g>
-<g transform="translate(328.0 242) rotate(0)">
+<g transform="translate(286.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
 <title>《国家为什么会破产》 · 23 张能力卡</title>
-<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="#e0aa55"/>
-<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="url(#cloth-11)"/>
-<path d="M-17.0 -167h34 M-17.0 -9h34" stroke="#2d2b23" opacity=".75"/>
-<text y="-146.0" font-size="13.7">国</text><text y="-131.1" font-size="13.7">家</text><text y="-116.2" font-size="13.7">为</text><text y="-101.4" font-size="13.7">什</text><text y="-86.5" font-size="13.7">么</text><text y="-71.6" font-size="13.7">会</text><text y="-56.8" font-size="13.7">破</text><text y="-41.9" font-size="13.7">产</text>
+<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="#e0aa55"/>
+<rect x="-19.0" y="-186" width="38" height="186" rx="2" fill="url(#cloth-12)"/>
+<path d="M-19.0 -179h38 M-19.0 -9h38" stroke="#2d2b23" opacity=".75"/>
+<text y="-158.0" font-size="15.1">国</text><text y="-141.6" font-size="15.1">家</text><text y="-125.2" font-size="15.1">为</text><text y="-108.9" font-size="15.1">什</text><text y="-92.5" font-size="15.1">么</text><text y="-76.1" font-size="15.1">会</text><text y="-59.8" font-size="15.1">破</text><text y="-43.4" font-size="15.1">产</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">19</text>
 </g></g>
-<g transform="translate(370.5 242) rotate(0)">
+<g transform="translate(328.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《真需求》 · 26 张能力卡</title>
-<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="#8a2d23"/>
-<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="url(#cloth-11)"/>
-<path d="M-24.5 -198h49 M-24.5 -9h49" stroke="#fff3cf" opacity=".75"/>
-<text y="-177.0" font-size="17.0">真</text><text y="-158.0" font-size="17.0">需</text><text y="-139.0" font-size="17.0">求</text>
+<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="#8a2d23"/>
+<rect x="-17.0" y="-174" width="34" height="174" rx="2" fill="url(#cloth-12)"/>
+<path d="M-17.0 -167h34 M-17.0 -9h34" stroke="#fff3cf" opacity=".75"/>
+<text y="-146.0" font-size="17.0">真</text><text y="-127.0" font-size="17.0">需</text><text y="-108.0" font-size="17.0">求</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">20</text>
-<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
 </g></g>
-<g transform="translate(416.5 242) rotate(0)">
+<g transform="translate(370.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
 <title>《因为独特》 · 16 张能力卡</title>
-<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="#c8c8ac"/>
-<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="url(#cloth-11)"/>
-<path d="M-20.5 -181h41 M-20.5 -9h41" stroke="#2d2b23" opacity=".75"/>
-<text y="-160.0" font-size="17.0">因</text><text y="-141.0" font-size="17.0">为</text><text y="-122.0" font-size="17.0">独</text><text y="-103.0" font-size="17.0">特</text>
+<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="#c8c8ac"/>
+<rect x="-24.5" y="-205" width="49" height="205" rx="2" fill="url(#cloth-12)"/>
+<path d="M-24.5 -198h49 M-24.5 -9h49" stroke="#2d2b23" opacity=".75"/>
+<text y="-177.0" font-size="17.0">因</text><text y="-158.0" font-size="17.0">为</text><text y="-139.0" font-size="17.0">独</text><text y="-120.0" font-size="17.0">特</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">21</text>
+<circle cy="-22" r="10" stroke="#2d2b23" fill="none"/>
 </g></g>
-<g transform="translate(457.5 242) rotate(0)">
+<g transform="translate(416.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《大道》 · 29 张能力卡</title>
-<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="#1e4b4b"/>
-<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="url(#cloth-11)"/>
-<path d="M-19.5 -188h39 M-19.5 -9h39" stroke="#fff3cf" opacity=".75"/>
-<text y="-167.0" font-size="17.0">大</text><text y="-148.0" font-size="17.0">道</text>
+<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="#1e4b4b"/>
+<rect x="-20.5" y="-188" width="41" height="188" rx="2" fill="url(#cloth-12)"/>
+<path d="M-20.5 -181h41 M-20.5 -9h41" stroke="#fff3cf" opacity=".75"/>
+<text y="-160.0" font-size="17.0">大</text><text y="-141.0" font-size="17.0">道</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">22</text>
 </g></g>
-<g transform="translate(500.0 242) rotate(0)">
+<g transform="translate(457.5 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《源代码》 · 13 张能力卡</title>
-<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="#303c46"/>
-<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="url(#cloth-11)"/>
-<path d="M-22.0 -206h44 M-22.0 -9h44" stroke="#fff3cf" opacity=".75"/>
-<text y="-185.0" font-size="17.0">源</text><text y="-166.0" font-size="17.0">代</text><text y="-147.0" font-size="17.0">码</text>
+<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="#303c46"/>
+<rect x="-19.5" y="-195" width="39" height="195" rx="2" fill="url(#cloth-12)"/>
+<path d="M-19.5 -188h39 M-19.5 -9h39" stroke="#fff3cf" opacity=".75"/>
+<text y="-167.0" font-size="17.0">源</text><text y="-148.0" font-size="17.0">代</text><text y="-129.0" font-size="17.0">码</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">23</text>
 </g></g>
-<g transform="translate(548.0 242) rotate(0)">
+<g transform="translate(500.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
 <title>《哈萨比斯：谷歌AI之脑》 · 14 张能力卡</title>
-<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="#ae4c2d"/>
-<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="url(#cloth-11)"/>
-<path d="M-25.0 -225h50 M-25.0 -9h50" stroke="#fff3cf" opacity=".75"/>
-<text y="-204.0" font-size="14.8">哈</text><text y="-187.9" font-size="14.8">萨</text><text y="-171.8" font-size="14.8">比</text><text y="-155.7" font-size="14.8">斯</text><text y="-139.6" font-size="14.8">：</text><text y="-123.5" font-size="14.8">谷</text><text y="-107.5" font-size="14.8">歌</text><text y="-91.4" font-size="14.8">A</text><text y="-75.3" font-size="14.8">I</text><text y="-59.2" font-size="14.8">之</text><text y="-43.1" font-size="14.8">脑</text>
+<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="#ae4c2d"/>
+<rect x="-22.0" y="-213" width="44" height="213" rx="2" fill="url(#cloth-12)"/>
+<path d="M-22.0 -206h44 M-22.0 -9h44" stroke="#fff3cf" opacity=".75"/>
+<text y="-185.0" font-size="13.2">哈</text><text y="-170.6" font-size="13.2">萨</text><text y="-156.3" font-size="13.2">比</text><text y="-141.9" font-size="13.2">斯</text><text y="-127.5" font-size="13.2">：</text><text y="-113.2" font-size="13.2">谷</text><text y="-98.8" font-size="13.2">歌</text><text y="-84.5" font-size="13.2">A</text><text y="-70.1" font-size="13.2">I</text><text y="-55.7" font-size="13.2">之</text><text y="-41.4" font-size="13.2">脑</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">24</text>
-<circle cy="-22" r="10" stroke="#fff3cf" fill="none"/>
 </g></g>
-<g transform="translate(638.5 238) rotate(-12)">
+<g transform="translate(548.0 242) rotate(0)">
 <g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#2d2b23" font-weight="bold" text-rendering="geometricPrecision">
 <title>《马斯克原理》 · 20 张能力卡</title>
-<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="#c1b497"/>
-<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="url(#cloth-11)"/>
-<path d="M-20.5 -194h41 M-20.5 -9h41" stroke="#2d2b23" opacity=".75"/>
-<text y="-173.0" font-size="17.0">马</text><text y="-154.0" font-size="17.0">斯</text><text y="-135.0" font-size="17.0">克</text><text y="-116.0" font-size="17.0">原</text><text y="-97.0" font-size="17.0">理</text>
+<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="#c1b497"/>
+<rect x="-25.0" y="-232" width="50" height="232" rx="2" fill="url(#cloth-12)"/>
+<path d="M-25.0 -225h50 M-25.0 -9h50" stroke="#2d2b23" opacity=".75"/>
+<text y="-204.0" font-size="17.0">马</text><text y="-185.0" font-size="17.0">斯</text><text y="-166.0" font-size="17.0">克</text><text y="-147.0" font-size="17.0">原</text><text y="-128.0" font-size="17.0">理</text>
 
 <text y="-18" font-family="Georgia,serif" font-size="11">25</text>
+<circle cy="-22" r="10" stroke="#2d2b23" fill="none"/>
+</g></g>
+<g transform="translate(638.5 238) rotate(-12)">
+<g class="spine" text-anchor="middle" font-family="Songti SC, Noto Serif CJK SC, Source Han Serif SC, SimSun, serif" fill="#fff3cf" font-weight="bold" text-rendering="geometricPrecision">
+<title>《深度工作》 · 25 张能力卡</title>
+<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="#426455"/>
+<rect x="-20.5" y="-201" width="41" height="201" rx="2" fill="url(#cloth-12)"/>
+<path d="M-20.5 -194h41 M-20.5 -9h41" stroke="#fff3cf" opacity=".75"/>
+<text y="-173.0" font-size="17.0">深</text><text y="-154.0" font-size="17.0">度</text><text y="-135.0" font-size="17.0">工</text><text y="-116.0" font-size="17.0">作</text>
+
+<text y="-18" font-family="Georgia,serif" font-size="11">26</text>
 </g></g></g>
 <path d="M60 348h1020" stroke="#262722" stroke-width="4"/>
 </g>
