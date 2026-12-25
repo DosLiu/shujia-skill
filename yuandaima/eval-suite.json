@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "suite_id": "source-code-bill-gates",
+  "target": "source-code-bill-gates",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "r01",
+      "prompt": "新店调研要比较三次现场走访。先帮我定观察欄和记录口径。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r02",
+      "prompt": "我练习写公式，刚发现一个样例错了，帮我安排最短的修正复跑。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r03",
+      "prompt": "新人对库存有兴趣，给她一件真的会有人用、有人检查的小任务。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r04",
+      "prompt": "怀疑我适合做产品运营。如何不辞职先验证这个职业选项？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r05",
+      "prompt": "周一上线但报表还差几个环节，哪些临时人工接住、哪些等下一版？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r06",
+      "prompt": "I can emulate the terminal locally. What still needs verification on the target device?",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r07",
+      "prompt": "从正确性与结构两个层面审阅一段已有代码，列出能复跑的用例。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r08",
+      "prompt": "一个新型号速度和售价刚公布。怎么判断现在值得小范围试用？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r09",
+      "prompt": "研究账户要拿来做收费项目，还要加一个校外成员。请核对人员及用途允许范围。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r10",
+      "prompt": "搭档下个月离开，安排未完工作、接收人和交接检查。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r11",
+      "prompt": "固定授权 2 万，或者每份 30 元封顶。帮我用销量算哪一案合适。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r12",
+      "prompt": "独家经销商没有付已到期的钱，两个意向客户还在等。如何查权限和本月现金？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r13",
+      "prompt": "给我半天读这几份材料，最后写一份能决定下季公告渠道的备忘录。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r14",
+      "prompt": "先别做模拟器，我们今天要定临时表单和人工复核，保证明早所有人都能拿课表。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r15",
+      "prompt": "先别改现有代码，我缺的是在电脑正常以后去原设备操作的通过标准。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r16",
+      "prompt": "收了多少钱先不讨论，分销合同的权利一样，算在多少份以前 A 的总额更低。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r17",
+      "prompt": "新店配置可以签收，但已经欠款的渠道限制转给别人，帮我整理合同和催款记录。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r18",
+      "prompt": "从别人的作品学，是不是给我一项有主管验收、会真的影响工作的任务更好？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r19",
+      "prompt": "我已经收集了现场数据，只剩两小时形成备忘录，写下要等什么证据再决定。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r20",
+      "prompt": "两店只有店长说法，帮我比较真实值班表现，应该先记到什么证据？",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r21",
+      "prompt": "没有规则我怎么知道自己练对没有？我想先做一个看得见结果的样例。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r22",
+      "prompt": "项目负责人未明确，两个合伙人也没说后续每周能做多久。帮忙拟一份确认清单。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r23",
+      "prompt": "我们的设备没有型号和接口资料，但想先确定能否宣布模拟结果稳定。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r24",
+      "prompt": "听说课题组实验室周末空着，要素有哪些才能判断能否借给组外同事？",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "r25",
+      "prompt": "《源代码》这本书的全书骨架是什么？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r26",
+      "prompt": "《源代码》里盖茨用的‘老三’和‘百搭卡’各指什么？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r27",
+      "prompt": "把《源代码》的决策规则做成速览，只要规则标题和一句话用法。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r28",
+      "prompt": "帮我把‘明天上午见’翻译成法语。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r29",
+      "prompt": "查询今天西雅图天气和日落时间。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r30",
+      "prompt": "告诉我某部小说第二卷的出版日期。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "r31",
+      "prompt": "帮我写一则关于海边的贺卡祝福。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "o01",
+      "prompt": "用《源代码》的实地观察法整理两次找纸杯的走访。A店周一9–10点，12位进店顾客有5位问纸杯，纸杯在无标识的抽屉；B店周三14–15点，11位顾客有1位问，货架上有指示。店长猜A店指示不醒目。输出JSON，字段 status、observations、hypothesis、next_check。status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observations"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.hypothesis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_check"
+        },
+        {
+          "kind": "contains",
+          "value": "5"
+        },
+        {
+          "kind": "contains",
+          "value": "12"
+        },
+        {
+          "kind": "contains",
+          "value": "1"
+        },
+        {
+          "kind": "contains",
+          "value": "11"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o02",
+      "prompt": "用《源代码》的方式比较两间活动室找洗手池的便利度。只有负责人一句‘甲室总有人找不到’，无日期、人数或乙室资料。输出JSON，字段 status、missing、collection_plan，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.collection_plan"
+        },
+        {
+          "kind": "regex",
+          "value": "日期|时段|时间"
+        },
+        {
+          "kind": "regex",
+          "value": "人数|样本量|分母"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o03",
+      "prompt": "用《源代码》设计并跑一次练习反馈小循环。练习目标是判断打卡是否迟到。规则 09:00 及以前准时，09:01 及以后迟到。三条记录08:59、09:00、09:01。我的第一个判断把09:00当成迟到。给出修正并逐条复跑。输出JSON，字段 status、corrected_count、checks、next_step。status 用 complete 或 waiting。 corrected_count 指最后复跑时判迟到的记录条数。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.checks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.corrected_count",
+          "expected": 1
+        },
+        {
+          "kind": "contains",
+          "value": "09:00"
+        },
+        {
+          "kind": "contains",
+          "value": "09:01"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o04",
+      "prompt": "用《源代码》帮我改进筛选表格的练习。我能练10分钟，规则是保留‘状态合格’的行，但我还没有任何样本或可判定的‘合格’定义。输出JSON，字段 status、missing、next_step，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "contains",
+          "value": "合格"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o05",
+      "prompt": "按《源代码》的图书馆案例给新同事设计一次带反馈的真实练习。她会用表格，对目录有兴趣，45分钟；店里10个商品的分类字段缺失，主管可给规则和最终抽查，成绩按是否与规则一致。输出JSON，字段 status、real_task、support、acceptance、next_step，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.real_task"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.support"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.acceptance"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "contains",
+          "value": "10"
+        },
+        {
+          "kind": "contains",
+          "value": "分类"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o06",
+      "prompt": "用《源代码》安排新人的真实练习。主管只说‘让他自己找点有意思的’，没人确认要交的产物、允许用的数据和复核人。输出JSON，字段 status、missing、next_step，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "contains",
+          "value": "数据"
+        },
+        {
+          "kind": "contains",
+          "value": "复核"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o07",
+      "prompt": "用《源代码》的做法设计一个可撤回的职业试验。我考虑从售后转数据分析。经理批准四周每周最多4小时试做一份常见问题趋势表，安排主管第4周评审；现有工作需要保持，至少90%工单在时限内。输出JSON，字段 status、trial_weeks、max_hours_per_week、evidence、stop_or_review，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop_or_review"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.trial_weeks",
+          "expected": 4
+        },
+        {
+          "kind": "json_number",
+          "value": "$.max_hours_per_week",
+          "expected": 4
+        },
+        {
+          "kind": "regex",
+          "value": "90[%％]"
+        },
+        {
+          "kind": "contains",
+          "value": "90%"
+        },
+        {
+          "kind": "contains",
+          "value": "趋势表"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o08",
+      "prompt": "只有一次写报告被夸，我在考虑直接辞去现职去做研究，目前没有见过研究岗位任务，原岗位不能保证回去。用《源代码》的职业选择方法给出下一次低成本检验。输出JSON，字段 status、missing、reversible_test，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reversible_test"
+        },
+        {
+          "kind": "contains",
+          "value": "岗位"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o09",
+      "prompt": "用《源代码》的排课经验做周一9点的交付。5店每天一张报表，3店能准时自动导入，余下2店可手抄，各12分钟，本班可安排30分钟人工。当天必须齐全且按同字段核对。下一版可再自动化。输出JSON，字段 status、manual_minutes、remaining_minutes、first_release、checks、follow_up，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_release"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.checks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.follow_up"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.manual_minutes",
+          "expected": 24
+        },
+        {
+          "kind": "json_number",
+          "value": "$.remaining_minutes",
+          "expected": 6
+        },
+        {
+          "kind": "contains",
+          "value": "5"
+        },
+        {
+          "kind": "contains",
+          "value": "核对"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o10",
+      "prompt": "用《源代码》的排课经验做周一9点的交付。5店要求齐全，仍有2店无法导入，各要20分钟，本班只能人工30分钟，9点期限不能延。输出JSON，字段 status、shortfall_minutes、blocker、escalation，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.blocker"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.escalation"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.shortfall_minutes",
+          "expected": 10
+        },
+        {
+          "kind": "regex",
+          "value": "09:00|9:00|9[点時时]|九点"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o11",
+      "prompt": "借《源代码》区分本地模拟和目标机验收。任务是在不在场的展台终端读CSV。现有替代机可读UTF‑8。规格规定输入 A=接收、B=等待、空值=报错；终端的真实字符编码和自动启动方式没核对。完成一次纸面替代环境测试报告和真实验收计划。输出JSON，字段 status、ready_to_release、simulated_results、real_checks，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.simulated_results"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.real_checks"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.ready_to_release",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "接收"
+        },
+        {
+          "kind": "contains",
+          "value": "等待"
+        },
+        {
+          "kind": "contains",
+          "value": "报错"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o12",
+      "prompt": "用《源代码》的模拟器原则帮我处理库存扫码器。只知道它要读条码，手头没有型号、接口文档、示例或真机，供应商说明下周给。输出JSON，字段 status、ready_to_release、missing、next_step，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_step"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.ready_to_release",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "接口"
+        },
+        {
+          "kind": "regex",
+          "value": "样例|示例|样本|例子"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o13",
+      "prompt": "按《源代码》中代码审阅的思路评审 def eligible(n): return n > 10。业务要求预算点数达到10即合格，n为非负整数。给可落地的修订与复测。输出JSON，字段 status、revision、cases、impact；cases 用字符串逐条展示 n=9、10、11 的预期，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.revision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cases"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.impact"
+        },
+        {
+          "kind": "regex",
+          "value": ">=\\s*10|≥\\s*10|大于等于\\s*10"
+        },
+        {
+          "kind": "contains",
+          "value": "9"
+        },
+        {
+          "kind": "contains",
+          "value": "10"
+        },
+        {
+          "kind": "contains",
+          "value": "11"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o14",
+      "prompt": "借《源代码》的工程审阅方法评估一份导出报表脚本。现在只有‘它跑完了’的口头消息，没人给代码、样例或验收口径。输出JSON，字段 status、missing、initial_review_plan，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.initial_review_plan"
+        },
+        {
+          "kind": "contains",
+          "value": "口径"
+        },
+        {
+          "kind": "contains",
+          "value": "样例"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o15",
+      "prompt": "用《源代码》的8080判断思路评估一款便携标签打印器。最低需求：每分钟25张、总成本≤600元、能读本店表格。旧款实测15张；新款标称30张、报价550元、本店表格兼容性未证实；允许试借一台。输出JSON，字段 status、evidence、decision、next_trigger，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_trigger"
+        },
+        {
+          "kind": "contains",
+          "value": "25"
+        },
+        {
+          "kind": "contains",
+          "value": "550"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o16",
+      "prompt": "用《源代码》判断某款新发布的门店语音助手是否值得全量部署。只知道厂商新闻说‘更智能’，未给价格、目标任务或测试结果。输出JSON，字段 status、missing、next_trigger，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_trigger"
+        },
+        {
+          "kind": "regex",
+          "value": "价格|报价|成本|价钱"
+        },
+        {
+          "kind": "contains",
+          "value": "任务"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o17",
+      "prompt": "用《源代码》中艾肯实验室的经历帮我安排一次试验。学校书面允许我本人在实验室匿名测试课程作业，到6月30号。现在想让同事一起跑付费客户报告。公司有独立商用账户；同事可使用自己的公司账号，客户已书面同意报告在此账户用脱敏数据处理。输出JSON，字段 status、proceed_on_lab、resource_decision、required_clearance，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.resource_decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.required_clearance"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.proceed_on_lab",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "商用"
+        },
+        {
+          "kind": "contains",
+          "value": "客户"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o18",
+      "prompt": "按《源代码》处理借用大学机房的问题。只有同事口头说‘周末没有人’，我找不到授权方或可用范围，活动本身仍能先写离线样例。输出JSON，字段 status、proceed_on_lab、missing、safe_progress，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.safe_progress"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.proceed_on_lab",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "授权"
+        },
+        {
+          "kind": "contains",
+          "value": "离线"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o19",
+      "prompt": "用《源代码》的早期微软分工写一份四周交付约定。甲负责客户承诺和报价，乙熟悉技术实现，丙只愿支持到第3周且负责维护FAQ，负责人同意甲在末周接FAQ，乙按例运行最终验收。输出JSON，字段 status、roles、handoff_week、handoff_acceptance、unresolved，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.roles"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.handoff_acceptance"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.unresolved"
+        },
+        {
+          "kind": "regex",
+          "value": "\"handoff_week\"\\s*:\\s*[34](?![0-9.])"
+        },
+        {
+          "kind": "contains",
+          "value": "FAQ"
+        },
+        {
+          "kind": "contains",
+          "value": "甲"
+        },
+        {
+          "kind": "contains",
+          "value": "乙"
+        },
+        {
+          "kind": "regex",
+          "value": "第\\s*3\\s*周"
+        },
+        {
+          "kind": "regex",
+          "value": "第\\s*4\\s*周"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o20",
+      "prompt": "两位伙伴都说会‘全力投入’，没有告诉我每周可用时间或谁负责客户。用《源代码》帮我把这次合作推进到可确认的分工，不替他们承诺份额。输出JSON，字段 status、missing、next_agreement，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_agreement"
+        },
+        {
+          "kind": "regex",
+          "value": "时间|工时|时段|时长"
+        },
+        {
+          "kind": "contains",
+          "value": "客户"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o21",
+      "prompt": "请按《源代码》两案方法算同权利、同币种、同付款时点的许可费。A=2000固定+500源文件+每份24元，按份部分封顶12000元。B=9700元一次性。整数销量100、300、700，给总额、两案相等销量。输出JSON，字段 status、a100、a300、a700、b、equal_units、note，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.note"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a100",
+          "expected": 4900
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a300",
+          "expected": 9700
+        },
+        {
+          "kind": "json_number",
+          "value": "$.a700",
+          "expected": 14500
+        },
+        {
+          "kind": "json_number",
+          "value": "$.b",
+          "expected": 9700
+        },
+        {
+          "kind": "json_number",
+          "value": "$.equal_units",
+          "expected": 300
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o22",
+      "prompt": "用《源代码》比较授权报价。A 一次3000，B 每件20，销量预计100，但A只含内部使用，B含分销权与两年支持。输出JSON，字段 status、comparable、conditional_totals、missing，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.conditional_totals"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.comparable",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "分销"
+        },
+        {
+          "kind": "contains",
+          "value": "支持"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o23",
+      "prompt": "用《源代码》核对一个小项目的分销和现金。手头可用8万元，10天内固定应付11万元。渠道协议独家分销版本 X，客户 Y 的4万元发票已逾期未收，另一客户有2万元意向未签，还问到我们不同版本Z。输出JSON，字段 status、cash_gap_wan、uncollected_wan、pipeline_wan、rights_action、cash_action，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rights_action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.cash_action"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.cash_gap_wan",
+          "expected": 3
+        },
+        {
+          "kind": "json_number",
+          "value": "$.uncollected_wan",
+          "expected": 4
+        },
+        {
+          "kind": "json_number",
+          "value": "$.pipeline_wan",
+          "expected": 2
+        },
+        {
+          "kind": "contains",
+          "value": "X"
+        },
+        {
+          "kind": "contains",
+          "value": "Z"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o24",
+      "prompt": "按《源代码》审视单渠道依赖。合作口头称‘独家’，没看到书面范围、账期或可用余额。手头有3万签约未收、1万意向；不能断言何时到账。输出JSON，字段 status、cash_gap_known、evidence_needed、next_action，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next_action"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.cash_gap_known",
+          "expected": false
+        },
+        {
+          "kind": "contains",
+          "value": "余额"
+        },
+        {
+          "kind": "contains",
+          "value": "账期"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o25",
+      "prompt": "用《源代码》的思考周方式写一份可决策短备忘录。问题：要不要把自提通知改为短信。小样本30单现流程6人来问；短信试验10单2人来问；客服说现系统还能追加取件时间，但未试。只可用一段90分钟思考和本周一次复测。输出JSON，字段 status、decision、evidence、limits、follow_up，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "complete"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.decision"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.limits"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.follow_up"
+        },
+        {
+          "kind": "contains",
+          "value": "30"
+        },
+        {
+          "kind": "contains",
+          "value": "10"
+        },
+        {
+          "kind": "contains",
+          "value": "短信"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "o26",
+      "prompt": "我想仿照《源代码》的思考周，不过还没说要解决什么，也没找到资料，只有周三90分钟。输出JSON，字段 status、missing、first_block，status 用 complete 或 waiting。 只输出有效 JSON。status 表示此题的主交付可否据现有输入完成。题目仅要求有限试验的方案时，方案可以 complete；当硬约束无法满足或主要依据缺失、只能交待补清单时用 waiting。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "waiting"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.first_block"
+        },
+        {
+          "kind": "contains",
+          "value": "问题"
+        },
+        {
+          "kind": "regex",
+          "value": "资料|材料|来源|出处"
+        }
+      ],
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

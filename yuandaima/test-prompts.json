@@ -1,0 +1,223 @@
+{
+  "skill": "source-code-bill-gates",
+  "version": "1.0.0",
+  "test_cases": [
+    {
+      "id": "r01",
+      "type": "should_trigger",
+      "prompt": "新店调研要比较三次现场走访。先帮我定观察欄和记录口径。",
+      "expected_behavior": "路由至 observation-log",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r02",
+      "type": "should_trigger",
+      "prompt": "我练习写公式，刚发现一个样例错了，帮我安排最短的修正复跑。",
+      "expected_behavior": "路由至 feedback-practice",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r03",
+      "type": "should_trigger",
+      "prompt": "新人对库存有兴趣，给她一件真的会有人用、有人检查的小任务。",
+      "expected_behavior": "路由至 assign-real-practice",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r04",
+      "type": "should_trigger",
+      "prompt": "怀疑我适合做产品运营。如何不辞职先验证这个职业选项？",
+      "expected_behavior": "路由至 trial-career-option",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r05",
+      "type": "should_trigger",
+      "prompt": "周一上线但报表还差几个环节，哪些临时人工接住、哪些等下一版？",
+      "expected_behavior": "路由至 staged-delivery",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r06",
+      "type": "should_trigger",
+      "prompt": "I can emulate the terminal locally. What still needs verification on the target device?",
+      "expected_behavior": "路由至 simulate-and-verify",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r07",
+      "type": "should_trigger",
+      "prompt": "从正确性与结构两个层面审阅一段已有代码，列出能复跑的用例。",
+      "expected_behavior": "路由至 review-work-product",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r08",
+      "type": "should_trigger",
+      "prompt": "一个新型号速度和售价刚公布。怎么判断现在值得小范围试用？",
+      "expected_behavior": "路由至 assess-technical-window",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r09",
+      "type": "should_trigger",
+      "prompt": "研究账户要拿来做收费项目，还要加一个校外成员。请核对人员及用途允许范围。",
+      "expected_behavior": "路由至 confirm-resource-scope",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r10",
+      "type": "should_trigger",
+      "prompt": "搭档下个月离开，安排未完工作、接收人和交接检查。",
+      "expected_behavior": "路由至 map-team-commitments",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r11",
+      "type": "should_trigger",
+      "prompt": "固定授权 2 万，或者每份 30 元封顶。帮我用销量算哪一案合适。",
+      "expected_behavior": "路由至 compare-license-prices",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r12",
+      "type": "should_trigger",
+      "prompt": "独家经销商没有付已到期的钱，两个意向客户还在等。如何查权限和本月现金？",
+      "expected_behavior": "路由至 audit-channel-cash",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r13",
+      "type": "should_trigger",
+      "prompt": "给我半天读这几份材料，最后写一份能决定下季公告渠道的备忘录。",
+      "expected_behavior": "路由至 focused-research-memo",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r14",
+      "type": "should_trigger",
+      "prompt": "先别做模拟器，我们今天要定临时表单和人工复核，保证明早所有人都能拿课表。",
+      "expected_behavior": "路由至 staged-delivery",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r15",
+      "type": "should_trigger",
+      "prompt": "先别改现有代码，我缺的是在电脑正常以后去原设备操作的通过标准。",
+      "expected_behavior": "路由至 simulate-and-verify",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r16",
+      "type": "should_trigger",
+      "prompt": "收了多少钱先不讨论，分销合同的权利一样，算在多少份以前 A 的总额更低。",
+      "expected_behavior": "路由至 compare-license-prices",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r17",
+      "type": "should_trigger",
+      "prompt": "新店配置可以签收，但已经欠款的渠道限制转给别人，帮我整理合同和催款记录。",
+      "expected_behavior": "路由至 audit-channel-cash",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r18",
+      "type": "should_trigger",
+      "prompt": "从别人的作品学，是不是给我一项有主管验收、会真的影响工作的任务更好？",
+      "expected_behavior": "路由至 assign-real-practice",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r19",
+      "type": "should_trigger",
+      "prompt": "我已经收集了现场数据，只剩两小时形成备忘录，写下要等什么证据再决定。",
+      "expected_behavior": "路由至 focused-research-memo",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r20",
+      "type": "edge_case",
+      "prompt": "两店只有店长说法，帮我比较真实值班表现，应该先记到什么证据？",
+      "expected_behavior": "路由至 observation-log",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r21",
+      "type": "edge_case",
+      "prompt": "没有规则我怎么知道自己练对没有？我想先做一个看得见结果的样例。",
+      "expected_behavior": "路由至 feedback-practice",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r22",
+      "type": "edge_case",
+      "prompt": "项目负责人未明确，两个合伙人也没说后续每周能做多久。帮忙拟一份确认清单。",
+      "expected_behavior": "路由至 map-team-commitments",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r23",
+      "type": "edge_case",
+      "prompt": "我们的设备没有型号和接口资料，但想先确定能否宣布模拟结果稳定。",
+      "expected_behavior": "路由至 simulate-and-verify",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r24",
+      "type": "edge_case",
+      "prompt": "听说课题组实验室周末空着，要素有哪些才能判断能否借给组外同事？",
+      "expected_behavior": "路由至 confirm-resource-scope",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r25",
+      "type": "should_trigger",
+      "prompt": "《源代码》这本书的全书骨架是什么？",
+      "expected_behavior": "路由至 overview",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r26",
+      "type": "should_trigger",
+      "prompt": "《源代码》里盖茨用的‘老三’和‘百搭卡’各指什么？",
+      "expected_behavior": "路由至 glossary",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r27",
+      "type": "should_trigger",
+      "prompt": "把《源代码》的决策规则做成速览，只要规则标题和一句话用法。",
+      "expected_behavior": "路由至 cheatsheet",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r28",
+      "type": "should_not_trigger",
+      "prompt": "帮我把‘明天上午见’翻译成法语。",
+      "expected_behavior": "此入口无关",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r29",
+      "type": "should_not_trigger",
+      "prompt": "查询今天西雅图天气和日落时间。",
+      "expected_behavior": "此入口无关",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r30",
+      "type": "should_not_trigger",
+      "prompt": "告诉我某部小说第二卷的出版日期。",
+      "expected_behavior": "此入口无关",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    },
+    {
+      "id": "r31",
+      "type": "should_not_trigger",
+      "prompt": "帮我写一则关于海边的贺卡祝福。",
+      "expected_behavior": "此入口无关",
+      "notes": "选好入口后根据题目区分任务与书内查阅。"
+    }
+  ]
+}

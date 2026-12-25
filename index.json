@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-25",
-  "totalBooks": 24,
+  "totalBooks": 25,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1302,6 +1302,65 @@
         "实时股价、跟单、预测涨跌或代为交易",
         "政府债务展期、汇率和宏观债务周期（见《国家为什么会破产》）",
         "仅查「大道」的词义、其他同名作品或人物近况"
+      ]
+    },
+    {
+      "bookId": "yuandaima",
+      "title": "源代码",
+      "fullTitle": "源代码：比尔·盖茨首部自传",
+      "author": "[美] 比尔·盖茨",
+      "category": "product",
+      "domain": "学习、工程交付与软件创业",
+      "capabilityCount": 13,
+      "files": [
+        "yuandaima/SKILL.md"
+      ],
+      "optionalFiles": [
+        "yuandaima/references/cheatsheet.md",
+        "yuandaima/DIGEST.md"
+      ],
+      "brief": "从真实任务与短反馈养成技能，用限时试做校准职业选择，再把技术门槛、真机验收、权限、报价和渠道现金落实到可检验的项目。",
+      "aliases": [
+        "源代码：比尔·盖茨首部自传",
+        "Source Code: My Beginnings",
+        "比尔·盖茨",
+        "比尔盖茨",
+        "Bill Gates"
+      ],
+      "strongTerms": [
+        "写入—运行—修改",
+        "小规模试做",
+        "真实练习",
+        "职业试做",
+        "五个9",
+        "模拟器验收",
+        "技术入场门槛",
+        "独占授权",
+        "按份封顶",
+        "渠道依赖",
+        "思考周",
+        "艾肯实验室",
+        "牛郎星 BASIC"
+      ],
+      "sceneTerms": [
+        "实地观察",
+        "练习反馈",
+        "带新人",
+        "项目延期",
+        "分阶段交付",
+        "模拟能跑",
+        "目标设备验收",
+        "授权范围",
+        "交接",
+        "软件报价",
+        "应收",
+        "决策备忘录"
+      ],
+      "nonTriggers": [
+        "泛指请求读取程序源代码",
+        "无关著作查询或原书逐字翻译",
+        "无关的系统实现与常规编程请求",
+        "临床诊断、合同法律裁定或具体投资决定"
       ]
     }
   ]

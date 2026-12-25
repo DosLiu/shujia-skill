@@ -109,5 +109,10 @@
     "scene": "朋友想接手一间老书店，卖家拿去年的利润来解释报价。",
     "question": "买下整间店前，怎样弄清以后能留给店主多少钱？",
     "card": "owner-thesis"
+  },
+  "yuandaima": {
+    "scene": "书店给自提书架换了标签机。",
+    "question": "样张在电脑上能打，到柜台前还要过哪几关？",
+    "card": "simulate-and-verify"
   }
 }
