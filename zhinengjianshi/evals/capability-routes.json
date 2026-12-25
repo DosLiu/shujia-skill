@@ -1,0 +1,158 @@
+[
+  {
+    "case_id": "handoff-normal",
+    "expected_route": "knowledge-handoff",
+    "selected_route": "knowledge-handoff",
+    "pass": true
+  },
+  {
+    "case_id": "steering-edge",
+    "expected_route": "feedback-steering",
+    "selected_route": "feedback-steering",
+    "pass": true
+  },
+  {
+    "case_id": "exploration-normal",
+    "expected_route": "targeted-exploration",
+    "selected_route": "targeted-exploration",
+    "pass": true
+  },
+  {
+    "case_id": "counterfactual-edge",
+    "expected_route": "counterfactual-review",
+    "selected_route": "counterfactual-review",
+    "pass": true
+  },
+  {
+    "case_id": "recognition-edge",
+    "expected_route": "recognition-evaluation",
+    "selected_route": "recognition-evaluation",
+    "pass": true
+  },
+  {
+    "case_id": "curriculum-edge",
+    "expected_route": "scaffold-learning",
+    "selected_route": "scaffold-learning",
+    "pass": true
+  },
+  {
+    "case_id": "demonstration-edge",
+    "expected_route": "learn-from-demonstration",
+    "selected_route": "learn-from-demonstration",
+    "pass": true
+  },
+  {
+    "case_id": "ai-edge",
+    "expected_route": "test-ai-capability",
+    "selected_route": "test-ai-capability",
+    "pass": true
+  },
+  {
+    "case_id": "counterfactual-normal",
+    "expected_route": "counterfactual-review",
+    "selected_route": "counterfactual-review",
+    "pass": true
+  },
+  {
+    "case_id": "feedback-normal",
+    "expected_route": "delayed-feedback",
+    "selected_route": "delayed-feedback",
+    "pass": true
+  },
+  {
+    "case_id": "curriculum-normal",
+    "expected_route": "scaffold-learning",
+    "selected_route": "scaffold-learning",
+    "pass": true
+  },
+  {
+    "case_id": "hierarchy-edge",
+    "expected_route": "goal-hierarchy",
+    "selected_route": "goal-hierarchy",
+    "pass": true
+  },
+  {
+    "case_id": "demonstration-normal",
+    "expected_route": "learn-from-demonstration",
+    "selected_route": "learn-from-demonstration",
+    "pass": true
+  },
+  {
+    "case_id": "steering-normal",
+    "expected_route": "feedback-steering",
+    "selected_route": "feedback-steering",
+    "pass": true
+  },
+  {
+    "case_id": "perspective-edge",
+    "expected_route": "perspective-check",
+    "selected_route": "perspective-check",
+    "pass": true
+  },
+  {
+    "case_id": "ai-normal",
+    "expected_route": "test-ai-capability",
+    "selected_route": "test-ai-capability",
+    "pass": true
+  },
+  {
+    "case_id": "perspective-normal",
+    "expected_route": "perspective-check",
+    "selected_route": "perspective-check",
+    "pass": true
+  },
+  {
+    "case_id": "hierarchy-normal",
+    "expected_route": "goal-hierarchy",
+    "selected_route": "goal-hierarchy",
+    "pass": true
+  },
+  {
+    "case_id": "exploration-edge",
+    "expected_route": "targeted-exploration",
+    "selected_route": "targeted-exploration",
+    "pass": true
+  },
+  {
+    "case_id": "cue-edge",
+    "expected_route": "cue-attribution",
+    "selected_route": "cue-attribution",
+    "pass": true
+  },
+  {
+    "case_id": "recognition-normal",
+    "expected_route": "recognition-evaluation",
+    "selected_route": "recognition-evaluation",
+    "pass": true
+  },
+  {
+    "case_id": "cue-normal",
+    "expected_route": "cue-attribution",
+    "selected_route": "cue-attribution",
+    "pass": true
+  },
+  {
+    "case_id": "simulation-edge",
+    "expected_route": "bounded-simulation",
+    "selected_route": "bounded-simulation",
+    "pass": true
+  },
+  {
+    "case_id": "handoff-edge",
+    "expected_route": "knowledge-handoff",
+    "selected_route": "knowledge-handoff",
+    "pass": true
+  },
+  {
+    "case_id": "simulation-normal",
+    "expected_route": "bounded-simulation",
+    "selected_route": "bounded-simulation",
+    "pass": true
+  },
+  {
+    "case_id": "feedback-edge",
+    "expected_route": "delayed-feedback",
+    "selected_route": "delayed-feedback",
+    "pass": true
+  }
+]

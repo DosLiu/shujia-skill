@@ -3,7 +3,7 @@
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
   "updatedAt": "2026-12-25",
-  "totalBooks": 26,
+  "totalBooks": 27,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1411,6 +1411,55 @@
         "与深度工作方法无关的简单事实查询、翻译或常规执行",
         "需要持久在线的岗位按明确的响应义务和覆盖安排判断",
         "某条公式的逐字复现与全文复刻"
+      ]
+    },
+    {
+      "bookId": "zhinengjianshi",
+      "title": "智能简史",
+      "fullTitle": "智能简史",
+      "author": "麦克斯·班尼特（Max Bennett）",
+      "category": "thinking",
+      "domain": "智能演化、认知与 AI 能力评估",
+      "capabilityCount": 13,
+      "files": [
+        "zhinengjianshi/SKILL.md"
+      ],
+      "optionalFiles": [
+        "zhinengjianshi/references/cheatsheet.md",
+        "zhinengjianshi/DIGEST.md",
+        "zhinengjianshi/READING_AUDIT.md",
+        "zhinengjianshi/test-results.md"
+      ],
+      "brief": "沿转向、强化、模拟、心智化与语言五次突破理解智能，把书中的机制用于反馈归因、有限推演、技能传递和 AI 能力验证。",
+      "aliases": [
+        "智能简史",
+        "A Brief History of Intelligence",
+        "麦克斯·班尼特",
+        "Max Bennett"
+      ],
+      "strongTerms": [
+        "五次智能突破",
+        "信用分配",
+        "时序差分学习",
+        "世界模型",
+        "有限推演",
+        "反事实学习",
+        "心智化",
+        "模仿学习",
+        "累积文化",
+        "AI 能力对照"
+      ],
+      "sceneTerms": [
+        "结果晚到时怎么拆开反馈",
+        "常规方案失效后怎样比较备选",
+        "对方看到的是哪个版本",
+        "把专家示范变成可复现步骤",
+        "用新例检验模型是否跟上状态变化"
+      ],
+      "nonTriggers": [
+        "仅需翻译、通用运算或常规写作",
+        "医学诊断或动物实验设计",
+        "仅根据一次正确回答断言模型的内部机制"
       ]
     }
   ]

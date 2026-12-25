@@ -114,5 +114,10 @@
     "scene": "书店给自提书架换了标签机。",
     "question": "样张在电脑上能打，到柜台前还要过哪几关？",
     "card": "simulate-and-verify"
+  },
+  "zhinengjianshi": {
+    "scene": "取书点改了，书店的问答助手却照着旧例回答。",
+    "question": "怎样用两条新问题查清它有没有跟上规则？",
+    "card": "test-ai-capability"
   }
 }

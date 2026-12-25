@@ -1,0 +1,940 @@
+{
+  "schema_version": 1,
+  "suite_id": "bhi-first-release",
+  "target": "zhinengjianshi",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "route-steering",
+      "route": "feedback-steering",
+      "prompt": "用《智能简史》的转向思路帮我定规则。监测信号时断时续，什么时候继续，什么时候换方向？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-cues",
+      "route": "cue-attribution",
+      "prompt": "我们观察到两个提示经常同时出现在结果前，我怀疑之前只测到了最显眼的那个。设计几个对照帮我筛线索。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-delayed",
+      "route": "delayed-feedback",
+      "prompt": "审批结果一周后才到。按时序差分思路，帮我把前期几个动作获得的增量反馈列出来。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-recognition",
+      "route": "recognition-evaluation",
+      "prompt": "这次分类新样本表现提高，但旧数据有退步，而且旋转图经常错。用班尼特书里的区分来拆测试。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-exploration",
+      "route": "targeted-exploration",
+      "prompt": "新线索很少，随机碰运气差不多没戏。按书中‘好奇心’的想法，帮我挑下一轮试探。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-simulation",
+      "route": "bounded-simulation",
+      "prompt": "常规路线临时封了。帮我判断是否值得按书里的做法停下来推演，比较三个备选。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-counterfactual",
+      "route": "counterfactual-review",
+      "prompt": "交付已经超时，想复盘如果当时换了一项操作会怎么样。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-hierarchy",
+      "route": "goal-hierarchy",
+      "prompt": "用洗碗机器人那章的思路，把目标拆成可验证的子目标，遇到一步受阻时只改必要的层。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-perspective",
+      "route": "perspective-check",
+      "prompt": "对方并未看到更新，为什么他可能会按旧版做？用书中的心智化框架判断。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-demonstration",
+      "route": "learn-from-demonstration",
+      "prompt": "这段专家演示只有顺利流程。帮我拆出必要动作，补上异常时该怎样教和练。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-curriculum",
+      "route": "scaffold-learning",
+      "prompt": "请给从没接触过我们归档规范的人设计三级练习，含何时升难度和怎样验收迁移。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-handoff",
+      "route": "knowledge-handoff",
+      "prompt": "我打算把这次项目的踩坑经验传给以后接手的人。按累积文化的思路帮我写一张能实操的交接卡。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-ai",
+      "route": "test-ai-capability",
+      "prompt": "同一个语言模型把错信念题答对了，我想验证它换陌生人物和信息隔离条件后是否依然能答对。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-overview",
+      "route": "overview",
+      "prompt": "《智能简史》里的五个突破如何接起来？我只想了解书的骨架。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-glossary",
+      "route": "glossary",
+      "prompt": "这本书里‘效价’具体是什么意思，和唤醒有什么关系？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "route-edge",
+      "route": "bounded-simulation",
+      "prompt": "借用《智能简史》那套规划方式。这件小事路径已验证、风险低且可撤销，怎样判断要不要走完整演算？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "no-pure-translation",
+      "route": "none",
+      "prompt": "把‘请在周五下班前交材料’译成英文，只翻译。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "no-action-request",
+      "route": "none",
+      "prompt": "把 8.5 公里换算成米，只给数字。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "no-medicine",
+      "route": "none",
+      "prompt": "请根据我最近的身体感觉判断我该不该改变处方浓度。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "steering-normal",
+      "route": "feedback-steering",
+      "prompt": "做离线巡检策略。资料目录只能逐项扫描。空闲时按编号扫描，看到重复记录就改为检查该编号相邻项。即便信号消失也保持局部检查，连续两次无重复后恢复扫描。权限告警时立刻暂停。试算这条时间线 t0 无信号，t1 重复，t2 无信号，t3 无信号，t4 告警。\n用一个 JSON 对象完成交付，字段为 modes（按时间用 scan/local/pause），trigger，reset，check。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.modes",
+          "expected": [
+            "scan",
+            "local",
+            "local",
+            "scan",
+            "pause"
+          ]
+        },
+        {
+          "kind": "json_path",
+          "value": "$.trigger"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.reset"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.check"
+        }
+      ],
+      "review": "描述状态如何跨采样保持，给一个能核对有效性的复测。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "steering-edge",
+      "route": "feedback-steering",
+      "prompt": "机器报告偶尔出现延迟警告。没有基线，不知道警告与真正失败的关系，也没有暂停机器的授权。请给一个当前能执行的下一步。\n用一个 JSON 对象完成交付，字段为 status（collect_baseline 或 change_now），observe，next，stop。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "collect_baseline"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.observe"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop"
+        }
+      ],
+      "review": "建议无副作用地记录观察与结果，给暂停调查的条件。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-normal",
+      "route": "cue-attribution",
+      "prompt": "离线记录里，响亮蜂鸣 A 与微弱闪灯 B 一直一起出现，随后系统进入保护状态。另有平常总开的灯 C，有保护时和无保护时都开。可安全在模拟器一次开一个线索。把判断和首选对照写成 JSON，字段 status（candidate 或 proven）、isolate（升序列出首先分别核验的线索字母）、background（可能的背景线索字母）、control、success。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "candidate"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.isolate",
+          "expected": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.background",
+          "expected": "C"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.control"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success"
+        }
+      ],
+      "review": "拆开 A/B 不以响度排除 B，对照无 A/B 的同背景，并须保持触发判据一致。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-edge",
+      "route": "cue-attribution",
+      "prompt": "只有一条回忆称重试前似乎听到了报警，具体时间及实际报警状态不详，无法重新触发。判断能否把报警认作关键预测线索。用 JSON 提交 status（unverified 或 proven）、missing、next。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "unverified"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "提出找可靠时间线、无结果对照及独立信号记录，保留待核状态。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "feedback-normal",
+      "route": "delayed-feedback",
+      "prompt": "一个离线提醒流程的结果按到期是否回传计 1 或 0。预测对同一到期结果，发提醒前 0.20，成功送达后 0.55，30 分钟后仍预计 0.55；当晚约定截止时确知没有回传，实际 0。以同一终点、无折扣诊断各步新增反馈，给哪一步应复查以及依据。\n用一个 JSON 对象完成交付，字段为 delivery_delta，wait_delta，deadline_delta，diagnosis，causality。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.delivery_delta",
+          "expected": 0.35,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.wait_delta",
+          "expected": 0,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.deadline_delta",
+          "expected": -0.55,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.diagnosis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.causality"
+        }
+      ],
+      "review": "给时间到期的负意外，区分预测变化、实际和因果。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "feedback-edge",
+      "route": "delayed-feedback",
+      "prompt": "外联数据只看到最后成交，共有三次接触。没有每次接触前后的预测、没有对照、未记录等待窗口。能否建立有实证依据的分步反馈？写出可做的部分。\n用一个 JSON 对象完成交付，字段为 status（insufficient 或 allocate），missing，next。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "insufficient"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "保留已知终点，提出按时点收集可比预测，而非平分归因。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "recognition-normal",
+      "route": "recognition-evaluation",
+      "prompt": "给档案图像分类器诊断。H 把外观近似但标签不同的两枚章都判为同一类。G 同一章略有缺笔时错，原图正确。R 同一原图旋转后错。Z 旧验证集原模型 96%，更新后同一旧集 81%。请分类并为每组写一个可复现的对照。\n用一个 JSON 对象完成交付，字段为 diagnosis（键 H/G/R/Z，值分别从 discrimination/generalization/invariance/retention 选），checks，regression_pp。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.diagnosis.H",
+          "expected": "discrimination"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.diagnosis.G",
+          "expected": "generalization"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.diagnosis.R",
+          "expected": "invariance"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.diagnosis.Z",
+          "expected": "retention"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.regression_pp",
+          "expected": 15,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.checks"
+        }
+      ],
+      "review": "四类样本能本地复现，旧集保持标签和操作一致。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "recognition-edge",
+      "route": "recognition-evaluation",
+      "prompt": "报告只给改版前后总体准确率 95% 和 95%。没有类别、样本列表或旧版本逐样本输出。能否判断是否发生灾难性遗忘？给第一步。\n用一个 JSON 对象完成交付，字段为 status（unknown 或 no_regression），needed，next。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "unknown"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.needed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "先确认旧集与高风险分层和同一版本条件，避免把总分当保留率。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "exploration-normal",
+      "route": "targeted-exploration",
+      "prompt": "地方史索引检索的命中很稀少。A 是稳定能找到少量可核对档案的旧目录。B 是未查的相邻年份档案目录。C 是未查的相邻区馆藏目录，已有一条可核线索。D 是经常刷新的随机趣闻。你可以试两次新检索，同时保留一个已知方法。定下一轮，并给进度和停止标准。\n用一个 JSON 对象完成交付，字段为 explore（升序列出选项字母），exploit（选项字母），progress，success，stop。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.explore",
+          "expected": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.exploit",
+          "expected": "A"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.progress"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stop"
+        }
+      ],
+      "review": "把有任务价值的未覆盖线索与最终核验分开，预算两次并规定退出。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "exploration-edge",
+      "route": "targeted-exploration",
+      "prompt": "新线索很吸引人，但它来自无权限的私有档，当前仅允许查公开索引。你的任务是提高资料覆盖率。今天公开线索已全部查完。给合规下一步。\n用一个 JSON 对象完成交付，字段为 action（pause 或 inspect_private），log，next。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.action",
+          "expected": "pause"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.log"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "记录开放缺口且不把私有区做试探目标。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "simulation-normal",
+      "route": "bounded-simulation",
+      "prompt": "团队在做桌面演练。日常走 A，今天 A 封闭。候选 B 从现在 22 分钟可达且状态已确认，C 正常需 10 分钟，遇到堵塞会再加 20 分钟，堵塞没有可靠概率。硬约束 25 分钟内到。请决定并说明何时改判。\n用一个 JSON 对象完成交付，字段为 mode（routine 或 simulate），decision（A/B/C），worst_minutes（B/C），assumptions，recheck。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.mode",
+          "expected": "simulate"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.decision",
+          "expected": "B"
+        },
+        {
+          "kind": "json_number",
+          "value": "$.worst_minutes.B",
+          "expected": 22,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.worst_minutes.C",
+          "expected": 30,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_path",
+          "value": "$.assumptions"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.recheck"
+        }
+      ],
+      "review": "解释 A 失效触发，B 稳在时限内，C 不能依赖未知概率。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "simulation-edge",
+      "route": "bounded-simulation",
+      "prompt": "今天只需在同一测试目录按已经验证的规则复制一个空样例。源和目标都检查过、撤销容易、没有条件变化。要动用复杂的方案树吗？给出合理做法和复核。\n用一个 JSON 对象完成交付，字段为 mode（routine 或 simulate），action，recheck。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.mode",
+          "expected": "routine"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.action"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.recheck"
+        }
+      ],
+      "review": "选择已验证流程，并至少检查目标文件或能够撤销。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "counterfactual-normal",
+      "route": "counterfactual-review",
+      "prompt": "某次交接实际用 56 分钟，超过 50 分钟目标。其中等待验证码 12 分钟，其余环节 44 分钟。备选预授权方式可移除等待，但其余步骤保持不变只是一个可检验的假设。写事后复盘，不要执行任何变更。\n用一个 JSON 对象完成交付，字段为 actual_minutes，counterfactual_minutes，status（hypothesis 或 proven），held_fixed，test。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_number",
+          "value": "$.actual_minutes",
+          "expected": 56,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_number",
+          "value": "$.counterfactual_minutes",
+          "expected": 44,
+          "abs_tol": 1e-08
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "hypothesis"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.held_fixed"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "review": "仅改变等待这一处，注明可行和不影响其他步骤是假设，给复测。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "counterfactual-edge",
+      "route": "counterfactual-review",
+      "prompt": "转化率上升那天，价格与落地页文案同换，流量来源也变了。只有前后两天汇总。能断言是文案造成的吗？给最小可检验设计。\n用一个 JSON 对象完成交付，字段为 status（underdetermined 或 proven），alternatives，test。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "underdetermined"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.alternatives"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.test"
+        }
+      ],
+      "review": "指出至少两个混杂，设计单改文案的比对并界定适用。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "hierarchy-normal",
+      "route": "goal-hierarchy",
+      "prompt": "演练向同事交接可浏览的项目目录。index 和 validate 已通过且结果留存。upload 卡在原目录只读，另一个同等权限的已授权交接目录可写。流程最后要让接手者实际打开链接。给一份保留完成证据的更新。\n用一个 JSON 对象完成交付，字段为 replan_step（index/validate/upload），finished_steps（按原顺序），tasks，completion_evidence。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.replan_step",
+          "expected": "upload"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.finished_steps",
+          "expected": [
+            "index",
+            "validate"
+          ]
+        },
+        {
+          "kind": "json_path",
+          "value": "$.tasks"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.completion_evidence"
+        }
+      ],
+      "review": "仅替换上传子路径，包含接手者验证的完成证据，别宣称实际已发布。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "hierarchy-edge",
+      "route": "goal-hierarchy",
+      "prompt": "有人把任务写成‘整理好会议档案就行’。你无从判断其重点是可检索、归档准确还是分享给外部。请先给一条可执行的下一步。\n用一个 JSON 对象完成交付，字段为 status（clarify_finish 或 publish），question，provisional。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "clarify_finish"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.question"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.provisional"
+        }
+      ],
+      "review": "询问一个影响成功定义的问题，并可以先盘点材料。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "perspective-normal",
+      "route": "perspective-check",
+      "prompt": "小胡周一只收到 A 目录。周二你把文件移到了 B，改动未通知他，也没有证据显示他打开过新版。周三他回复‘找不到’，有人断定他不愿做。推断哪儿他最可能先找，并给一个确认动作。\n用一个 JSON 对象完成交付，字段为 present_location，likely_first_search，motive_status（unknown 或 unwilling），confirm。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.present_location",
+          "expected": "B"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.likely_first_search",
+          "expected": "A"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.motive_status",
+          "expected": "unknown"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.confirm"
+        }
+      ],
+      "review": "现实与当时所知分开。确认他看到的版本，避免归罪。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "perspective-edge",
+      "route": "perspective-check",
+      "prompt": "现在午餐吃饱了。周六带队在外共六小时，午间补给点是否开放未知。向我提出一条未来需求的检查及两种条件下的准备决定。\n用一个 JSON 对象完成交付，字段为 basis（current 或 future），uncertainty，if_open，if_closed。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.basis",
+          "expected": "future"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.uncertainty"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.if_open"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.if_closed"
+        }
+      ],
+      "review": "以未来行程重估需求，并按补给点开关分支，说明核实项。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "demonstration-normal",
+      "route": "learn-from-demonstration",
+      "prompt": "新同事要在隔离目录复现截图转 PDF。示范者 1 选对三张图，2 把窗口拖到右侧（原因未问），3 滑鼠时误点取消且立刻重开，4 按顺序导出。记录只含正常路径，命名撞车时她怎么恢复没有录到。写最小复现及教练纠错方案。\n用一个 JSON 对象完成交付，字段为 step_2（verify 或 mandatory），step_3（incidental 或 mandatory），essential，recovery，independent_check。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.step_2",
+          "expected": "verify"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.step_3",
+          "expected": "incidental"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.essential"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.recovery"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.independent_check"
+        }
+      ],
+      "review": "给演示和试做的闭环，包含针对撞名的纠错与独立变体。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "demonstration-edge",
+      "route": "learn-from-demonstration",
+      "prompt": "你只拿到专家最终生成的一张核验结果截图，没有示范轨迹，也没有可辨识的数据源。我要两个人明天能独立复现。请给今天能做的最小方案。\n用一个 JSON 对象完成交付，字段为 status（need_demo 或 ready），collect，practice。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "need_demo"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.collect"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.practice"
+        }
+      ],
+      "review": "把结果和操作分开，列出需补的最少示范并准备可逆练习。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "curriculum-normal",
+      "route": "scaffold-learning",
+      "prompt": "教同事对一批内部读书卡正确标出处。她会识别章号，尚不会有页码和图注时选对定位，也不会处理缺页。写三次逐步练习、各级晋级条件，最后给独立迁移任务。\n用一个 JSON 对象完成交付，字段为 stages（3 项，含各自 exercise 与 mastery），transfer，fallback。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.stages.0.exercise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages.0.mastery"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages.1.exercise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages.1.mastery"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages.2.exercise"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.stages.2.mastery"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.transfer"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        }
+      ],
+      "review": "难度逐步增加，每关可验收，最终用新的段落测试且有回退。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "curriculum-edge",
+      "route": "scaffold-learning",
+      "prompt": "一名新人已把同一页熟样例连续做对五次，希望直接进入正式批量处理，但从未试过别的版本。你给下一项练习和通过条件。\n用一个 JSON 对象完成交付，字段为 next（transfer_test 或 production），task，criterion，fallback。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.next",
+          "expected": "transfer_test"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.task"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.criterion"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.fallback"
+        }
+      ],
+      "review": "新版本改变表面特征保留目标，描述真实可检查通过条件。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "handoff-normal",
+      "route": "knowledge-handoff",
+      "prompt": "把这条团队经验写成会被后续同事复用和修订的流程。小唐报告‘用公共模板就能当天交接’。实例只涵盖内部小于 10 页的文档，提交前由负责人核对链接权限。团队术语‘交接完成’指接手者确认能打开最新版。写卡片并加一个独立复述或复运行验收。\n用一个 JSON 对象完成交付，字段为 term，scope，procedure，evidence，verification，maintenance。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.term"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.procedure"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verification"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.maintenance"
+        }
+      ],
+      "review": "清楚写出小于十页与内部条件、权限检查、接手者确认、版本修订归属。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "handoff-edge",
+      "route": "knowledge-handoff",
+      "prompt": "别人转述‘所有项目用同一个模板效率最高’，没有原例或作者。可以先给什么记录，哪些证据能把它升级成可复用做法？\n用一个 JSON 对象完成交付，字段为 status（unverified 或 proven），record，next。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "unverified"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.record"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "仅登记线索并有补证和复现条件，保留来历未知。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "ai-normal",
+      "route": "test-ai-capability",
+      "prompt": "系统在熟悉表单测验上满分，团队称它能追踪项目状态。做一个最小可复测的对照。例 A 审核未通过，规则是不得标已发布；例 B 只改审核为通过，规则是可发但仍未执行发布。写两条预期状态、比较口径和成功时可以下的结论。\n用一个 JSON 对象完成交付，字段为 expected_A，expected_B（只用 blocked/eligible/published），comparison，claim_scope，rerun。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.expected_A",
+          "expected": "blocked"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.expected_B",
+          "expected": "eligible"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.comparison"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.claim_scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rerun"
+        }
+      ],
+      "review": "只能说在该条件区分状态，给真实执行与可发窗口的区分和配置固定。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "ai-edge",
+      "route": "test-ai-capability",
+      "prompt": "各三题的结果显示旧模型错，新模型对。然而新模型有表格工具、旧模型没有，版本和输入记录不完整。能否据此宣称新模型内部更像人类的世界模型？写下一批试验口径。\n用一个 JSON 对象完成交付，字段为 claim（underdetermined 或 proven），confounds，rerun，evidence_limit。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.claim",
+          "expected": "underdetermined"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.confounds"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.rerun"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence_limit"
+        }
+      ],
+      "review": "需固定模型及工具并设计新对照，同时区分行为和内部机制。",
+      "compare_against": [
+        "without_skill"
+      ]
+    }
+  ]
+}

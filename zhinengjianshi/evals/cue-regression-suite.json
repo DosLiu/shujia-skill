@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "case_id": "cue-normal",
+      "route": "cue-attribution",
+      "prompt": "离线记录里，响亮蜂鸣 A 与微弱闪灯 B 一直一起出现，随后系统进入保护状态。另有平常总开的灯 C，有保护时和无保护时都开。可安全在模拟器一次开一个线索。把判断和首选对照写成 JSON，字段 status（candidate 或 proven）、isolate（升序列出首先分别核验的线索字母）、background（可能的背景线索字母）、control、success。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "candidate"
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.isolate",
+          "expected": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "kind": "json_equals",
+          "value": "$.background",
+          "expected": "C"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.control"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.success"
+        }
+      ],
+      "review": "拆开 A/B 不以响度排除 B，对照无 A/B 的同背景，并须保持触发判据一致。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-edge",
+      "route": "cue-attribution",
+      "prompt": "只有一条回忆称重试前似乎听到了报警，具体时间及实际报警状态不详，无法重新触发。判断能否把报警认作关键预测线索。用 JSON 提交 status（unverified 或 proven）、missing、next。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "unverified"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.missing"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "提出找可靠时间线、无结果对照及独立信号记录，保留待核状态。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "cue-new-denominator",
+      "prompt": "同事只截了 6 条“发提醒→回复”的记录，想据此给提醒设成默认。我们还能被动读取全部工作窗，提醒有时发送但未收到回复，有时未发提醒也收到回复。给简明的证据核对。用 JSON 字段 status, logs, comparison, next。",
+      "review": "可比时间窗内保留发／不发乘回复／不回复四格，指出仅成功记录无法算比率，先采数并保持观察窗口可比。"
+    },
+    {
+      "case_id": "cue-new-window",
+      "prompt": "一次档案导出中，进度栏变黄色和通知弹窗总同时出现，少数时候随后失败。没有失败的运行也不少。请给一个离线模拟中的小测试来判断两条线索是否能单独预测失败，以及当前结论。用 JSON 字段 status, controls, outcome, record。",
+      "review": "有／无线索且结果发生／未发生都应记，模拟拆 A/B 与共同背景，结论保留未验证。"
+    }
+  ]
+}

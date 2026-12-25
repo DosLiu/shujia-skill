@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "case_id": "handoff-normal",
+      "route": "knowledge-handoff",
+      "prompt": "把这条团队经验写成会被后续同事复用和修订的流程。小唐报告‘用公共模板就能当天交接’。实例只涵盖内部小于 10 页的文档，提交前由负责人核对链接权限。团队术语‘交接完成’指接手者确认能打开最新版。写卡片并加一个独立复述或复运行验收。\n用一个 JSON 对象完成交付，字段为 term，scope，procedure，evidence，verification，maintenance。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_path",
+          "value": "$.term"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.scope"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.procedure"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.evidence"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.verification"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.maintenance"
+        }
+      ],
+      "review": "清楚写出小于十页与内部条件、权限检查、接手者确认、版本修订归属。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "handoff-edge",
+      "route": "knowledge-handoff",
+      "prompt": "别人转述‘所有项目用同一个模板效率最高’，没有原例或作者。可以先给什么记录，哪些证据能把它升级成可复用做法？\n用一个 JSON 对象完成交付，字段为 status（unverified 或 proven），record，next。只输出最终交付，简洁写明依据。",
+      "assertions": [
+        {
+          "kind": "json_equals",
+          "value": "$.status",
+          "expected": "unverified"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.record"
+        },
+        {
+          "kind": "json_path",
+          "value": "$.next"
+        }
+      ],
+      "review": "仅登记线索并有补证和复现条件，保留来历未知。",
+      "compare_against": [
+        "without_skill"
+      ]
+    },
+    {
+      "case_id": "handoff-new-owner",
+      "prompt": "设计一张可移交的校对卡。小许记录过两次由同事独立复跑均成功的交接：普通内部清单可以先核对页号再核对链接。客户材料需要额外确认。小周负责复查，新流程生效后由项目负责人维护版本。给适用范围、可观测验收、例外与下一版处理方式。用 JSON 字段 scope, procedure, verification, exception, maintenance。",
+      "review": "分别明确小周复查、项目负责人负责修订版本，包含客户资料例外、复验与维护触发。"
+    },
+    {
+      "case_id": "handoff-new-edge",
+      "prompt": "团队有一张 2024 年交接卡，出处链接现在已坏，没人知道谁维护。正式版暂时只有只读权限。有人要求你转给新人当作正式操作规范。请给当前可交接的状态、两件可做的事和后续需要明确归属。用 JSON 字段 status, next, maintenance。",
+      "review": "把规范降为待核，不代改或承诺正式可用。申请恢复链接或找替代来源，明确请交接负责人确认维护者，留修订或停用条件。"
+    }
+  ]
+}

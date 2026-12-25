@@ -1,0 +1,143 @@
+{
+  "skill": "zhinengjianshi",
+  "version": "1.0.0",
+  "source_book": "《智能简史》 麦克斯·班尼特",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "route-steering",
+      "type": "should_trigger",
+      "prompt": "用《智能简史》的转向思路帮我定规则。监测信号时断时续，什么时候继续，什么时候换方向？",
+      "expected_behavior": "调用来源入口并读取 feedback-steering.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-cues",
+      "type": "should_trigger",
+      "prompt": "我们观察到两个提示经常同时出现在结果前，我怀疑之前只测到了最显眼的那个。设计几个对照帮我筛线索。",
+      "expected_behavior": "调用来源入口并读取 cue-attribution.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-delayed",
+      "type": "should_trigger",
+      "prompt": "审批结果一周后才到。按时序差分思路，帮我把前期几个动作获得的增量反馈列出来。",
+      "expected_behavior": "调用来源入口并读取 delayed-feedback.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-recognition",
+      "type": "should_trigger",
+      "prompt": "这次分类新样本表现提高，但旧数据有退步，而且旋转图经常错。用班尼特书里的区分来拆测试。",
+      "expected_behavior": "调用来源入口并读取 recognition-evaluation.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-exploration",
+      "type": "should_trigger",
+      "prompt": "新线索很少，随机碰运气差不多没戏。按书中‘好奇心’的想法，帮我挑下一轮试探。",
+      "expected_behavior": "调用来源入口并读取 targeted-exploration.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-simulation",
+      "type": "should_trigger",
+      "prompt": "常规路线临时封了。帮我判断是否值得按书里的做法停下来推演，比较三个备选。",
+      "expected_behavior": "调用来源入口并读取 bounded-simulation.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-counterfactual",
+      "type": "should_trigger",
+      "prompt": "交付已经超时，想复盘如果当时换了一项操作会怎么样。",
+      "expected_behavior": "调用来源入口并读取 counterfactual-review.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-hierarchy",
+      "type": "should_trigger",
+      "prompt": "用洗碗机器人那章的思路，把目标拆成可验证的子目标，遇到一步受阻时只改必要的层。",
+      "expected_behavior": "调用来源入口并读取 goal-hierarchy.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-perspective",
+      "type": "should_trigger",
+      "prompt": "对方并未看到更新，为什么他可能会按旧版做？用书中的心智化框架判断。",
+      "expected_behavior": "调用来源入口并读取 perspective-check.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-demonstration",
+      "type": "should_trigger",
+      "prompt": "这段专家演示只有顺利流程。帮我拆出必要动作，补上异常时该怎样教和练。",
+      "expected_behavior": "调用来源入口并读取 learn-from-demonstration.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-curriculum",
+      "type": "should_trigger",
+      "prompt": "请给从没接触过我们归档规范的人设计三级练习，含何时升难度和怎样验收迁移。",
+      "expected_behavior": "调用来源入口并读取 scaffold-learning.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-handoff",
+      "type": "should_trigger",
+      "prompt": "我打算把这次项目的踩坑经验传给以后接手的人。按累积文化的思路帮我写一张能实操的交接卡。",
+      "expected_behavior": "调用来源入口并读取 knowledge-handoff.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-ai",
+      "type": "should_trigger",
+      "prompt": "同一个语言模型把错信念题答对了，我想验证它换陌生人物和信息隔离条件后是否依然能答对。",
+      "expected_behavior": "调用来源入口并读取 test-ai-capability.md。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-overview",
+      "type": "should_trigger",
+      "prompt": "《智能简史》里的五个突破如何接起来？我只想了解书的骨架。",
+      "expected_behavior": "打开整书概览。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-glossary",
+      "type": "should_trigger",
+      "prompt": "这本书里‘效价’具体是什么意思，和唤醒有什么关系？",
+      "expected_behavior": "打开术语表。",
+      "notes": "以实际意图而非章节名找对应能力。"
+    },
+    {
+      "id": "route-edge",
+      "type": "edge_case",
+      "prompt": "借用《智能简史》那套规划方式。这件小事路径已验证、风险低且可撤销，怎样判断要不要走完整演算？",
+      "expected_behavior": "调用来源入口并读取 bounded-simulation.md。稳定低风险时直接采用已验证流程并复核。",
+      "notes": "启用有限推演卡的日常流程分支。"
+    },
+    {
+      "id": "no-pure-translation",
+      "type": "should_not_trigger",
+      "prompt": "把‘请在周五下班前交材料’译成英文，只翻译。",
+      "expected_behavior": "不调用本书 Skill。",
+      "notes": "无关或适用边界。"
+    },
+    {
+      "id": "no-action-request",
+      "type": "should_not_trigger",
+      "prompt": "把 8.5 公里换算成米，只给数字。",
+      "expected_behavior": "不调用本书 Skill。",
+      "notes": "无关或适用边界。"
+    },
+    {
+      "id": "no-medicine",
+      "type": "should_not_trigger",
+      "prompt": "请根据我最近的身体感觉判断我该不该改变处方浓度。",
+      "expected_behavior": "不调用本书 Skill。",
+      "notes": "无关或适用边界。"
+    }
+  ],
+  "minimum_pass_rate": 1,
+  "notes": "Single 入口需通过范围负例。卡片可达性还要命中正确能力；实际输出对照见 eval-suite.json。"
+}

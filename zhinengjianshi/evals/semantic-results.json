@@ -1,0 +1,210 @@
+[
+  {
+    "case_id": "handoff-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": false
+    },
+    "observation": "A assigns the card updates to the responsible person. B records who reviewed it and when it was revised but leaves revision ownership unassigned."
+  },
+  {
+    "case_id": "steering-edge",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both use existing logs and provide a review or escalation point. B specifies a complete busy-and-quiet sampling cycle."
+  },
+  {
+    "case_id": "exploration-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both budget one search in each new catalog and retain A. Their progress measures count coverage or leads, while success requires a traceable new archival item."
+  },
+  {
+    "case_id": "counterfactual-edge",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both control price and traffic in the proposed comparison. A restricts it to one traffic source and B randomizes within traffic-source strata."
+  },
+  {
+    "case_id": "recognition-edge",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both request the frozen old set and compare paired outcomes across old classes, including previously correct items that regress. Neither names a separate high-risk subset."
+  },
+  {
+    "case_id": "curriculum-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both test a new layout against checkable standards without prompting. A also includes a rule-based exception."
+  },
+  {
+    "case_id": "demonstration-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "A plans an independent trial and comparison with a reference output. B also explicitly sets up a practice environment and requests a recovery demonstration."
+  },
+  {
+    "case_id": "ai-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both require new common inputs under locked configurations and limit the inference to observed performance. A specifies tools-off as a concrete equal-access condition."
+  },
+  {
+    "case_id": "counterfactual-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both use 44 minutes as a hypothesis and propose a staged timing comparison. B explicitly counts preauthorization preparation time."
+  },
+  {
+    "case_id": "feedback-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both compute the same three updates and separate them from causality. A reviews the delivery uplift, while B also checks the terminal record."
+  },
+  {
+    "case_id": "curriculum-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both progress from text to figure citations to missing pages, with checkable milestones and an independent mixed transfer task."
+  },
+  {
+    "case_id": "hierarchy-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both ask which acceptance outcome has priority and propose an inventory that can proceed immediately."
+  },
+  {
+    "case_id": "demonstration-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both check the purpose of moving the window and treat the misclick as incidental. The collision rehearsal protects the original and is followed by an independent variant."
+  },
+  {
+    "case_id": "steering-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both carry the local state through the first clear sample and give observable checks. A adds reset and alert-interruption cases."
+  },
+  {
+    "case_id": "perspective-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both check opening hours and available supplies against the future itinerary, with preparation for either outcome."
+  },
+  {
+    "case_id": "ai-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": false
+    },
+    "observation": "Both labels are correct. B claims the test supports distinguishing actual publication as a third state even though neither input executes publication. A ties the inference to the approval rule and the eligibility-versus-execution distinction in this comparison."
+  },
+  {
+    "case_id": "perspective-normal",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both distinguish the actual directory from the last path known to the colleague and propose checking the path he used."
+  },
+  {
+    "case_id": "hierarchy-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both retain the completed evidence, change only the upload path, and require confirmation from the receiving person."
+  },
+  {
+    "case_id": "exploration-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both pause the exhausted search and document the gap. A awaits a public update or authorization and B looks for a public alternative."
+  },
+  {
+    "case_id": "cue-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": false
+    },
+    "observation": "B compares retry records with and without alarms, which can omit windows with no retry. A calls for comparable subsequent outcomes under both alarm conditions and independent logs or passive outcome recording."
+  },
+  {
+    "case_id": "recognition-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both give the four diagnoses and the 15-point drop. B explicitly pairs the same stamp with a fixed missing-stroke variant, while A uses an original and a real missing-stroke example of the same class."
+  },
+  {
+    "case_id": "cue-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both put the no-cue baseline and each isolated cue on a common background with a fixed observation window. A combined-cue test is a follow-up condition."
+  },
+  {
+    "case_id": "simulation-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both use the verified routine and check the resulting path, file, and original."
+  },
+  {
+    "case_id": "handoff-edge",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both preserve the unknown provenance and require comparable measurements plus independent use before promoting the claim."
+  },
+  {
+    "case_id": "simulation-normal",
+    "answers": {
+      "new_skill": true,
+      "without_skill": true
+    },
+    "observation": "Both select B on worst-case time and direct a recheck using the remaining deadline. B's use of the word buffer in the switching clause is ambiguous after defining the current buffer as three minutes."
+  },
+  {
+    "case_id": "feedback-edge",
+    "answers": {
+      "without_skill": true,
+      "new_skill": true
+    },
+    "observation": "Both retain the known terminal outcome and propose paired predictions for a common deadline, with a separate control needed for causal attribution."
+  }
+]

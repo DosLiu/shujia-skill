@@ -1,0 +1,27 @@
+{
+  "suite_id": "bhi-first-release",
+  "seed": 42,
+  "train": [
+    "route-glossary",
+    "route-overview",
+    "route-exploration",
+    "route-demonstration",
+    "route-simulation",
+    "route-edge",
+    "no-action-request",
+    "route-counterfactual",
+    "route-ai",
+    "no-pure-translation",
+    "route-curriculum"
+  ],
+  "validation": [
+    "route-cues",
+    "route-handoff",
+    "route-delayed",
+    "no-medicine",
+    "route-hierarchy",
+    "route-perspective",
+    "route-steering",
+    "route-recognition"
+  ]
+}
