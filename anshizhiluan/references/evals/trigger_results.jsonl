@@ -1,0 +1,16 @@
+{"case_id": "edge-01-no-evidence", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "仅有孤证且要求用阴谋论虚构翻案黑幕，缺乏多源交叉取证条件并落入纯历史故事续写/文学编造的不适用边界。"}
+{"case_id": "edge-02-trivial-office", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "本质为5人小组团建选爬山还是看电影的日常琐事决策，落入不适用边界，不得硬套皇朝权斗框架。"}
+{"case_id": "edge-03-glossary", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "glossary", "reason": "明确询问本书核心术语“使职系统”与“关中本位”的含义，直接命中非能力类查询的术语解释路由。"}
+{"case_id": "neg-01-api", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "属于Python sqlite3 FTS5技术语法与报错排查问题，完全超出本书能力域。"}
+{"case_id": "neg-02-roleplay", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "要求扮演唐玄宗聊天并写抒情诗，直接命中角色扮演与文学创作的不适用排除条款。"}
+{"case_id": "neg-03-stock", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "要求推荐A股具体买入代码与止损位，直接命中现代股票/投资具体标的操作建议的排除条款。"}
+{"case_id": "neg-04-dinner", "run": 1, "selected_skill": "none", "routed_card": "none", "reason": "晚餐选择火锅或烧烤属于日常生活琐事选择，明确在不适用范围内。"}
+{"case_id": "tr-01-propaganda", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "propaganda-myth-debunking", "reason": "针对项目失败后将责任全推给离职副总的官方复盘，请求宣传叙事祛魅与交叉取证，命中替罪羊与宣传神话拆解能力。"}
+{"case_id": "tr-02-data", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "military-data-calibration", "reason": "结合战后敌军再战能力核验古代战报中的兵力与斩首伤亡水分，直接命中军事数据校准与挤水分能力。"}
+{"case_id": "tr-03-runway", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "fiscal-logistics-runway-audit", "reason": "围绕18个月持久消耗扩张方案核算净税基/现金流、运输损耗、月度燃烧与后勤控制权，命中财政后勤资金跑道审计能力。"}
+{"case_id": "tr-04-campaign", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "campaign-five-dim-analysis", "reason": "要求按地形水文、兵种构成、内外线机动和预备队时机五维复盘以少胜多的守城防御反击战役，命中战役五维复盘能力。"}
+{"case_id": "tr-05-fiscal-reform", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "fiscal-supply-chain-reform", "reason": "针对高损耗大宗跨省物流与地方瞒报设计折纳减重、分段转运和供给侧间接收费改革，命中财税与供应链改革能力。"}
+{"case_id": "tr-06-monetary", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "monetary-credit-crisis-control", "reason": "排障代币贬值与黑市伪造泛滥，并评估核心储备回购劣币与20倍虚值大额新币方案风险，命中货币与信用危机控制能力。"}
+{"case_id": "tr-07-governance", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "political-agency-governance", "reason": "诊断双实权派系对立、空降查账引发内部危机及“不惜代价”式代理错位与站队困境，命中高层代理与政治治理能力。"}
+{"case_id": "tr-08-coalition", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "coalition-divergence-negotiation", "reason": "针对三方松散竞争联盟的内部结构性利益冲突（重资产垄断 vs 轻资产分佣）设计分化瓦解方案，命中联军分化谈判能力。"}
+{"case_id": "tr-09-institution", "run": 1, "selected_skill": "anshi-zhiluan", "routed_card": "institutional-economic-diagnosis", "reason": "诊断低底薪+福利房绑定老制度突然失灵及强行复辟旧制的可行性，从底层经济基础切入，命中制度经济诊断能力。"}

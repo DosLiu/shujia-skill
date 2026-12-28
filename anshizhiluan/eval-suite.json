@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "suite_id": "eval.anshi-zhiluan.v1",
+  "target": "anshi-zhiluan",
+  "split_seed": 42,
+  "train_ratio": 0.6,
+  "trigger_cases": [
+    {
+      "case_id": "tr-01-propaganda",
+      "prompt": "我们公司项目彻底失败后的官方复盘报告把锅全推给一个已离职的副总，说他隐瞒风险蒙蔽老板，但总觉得太戏剧化，帮我做一次宣传叙事祛魅和交叉取证。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-02-data",
+      "prompt": "一份古代战报宣称我军10万大破敌军12万、斩首8万，但敌军两周后又围攻了邻城，帮我核验里面的兵力和伤亡水分。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-03-runway",
+      "prompt": "顾问提了一个18个月跨区域持久消耗战扩张方案，帮我按净税基/现金流、运输损耗、月度燃烧和后勤控制权算笔大账看看能不能撑住。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-04-campaign",
+      "prompt": "帮我按地形水文、兵种构成、内外线机动和预备队时机五维复盘一场以少胜多的守城防御反击战役。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-05-fiscal-reform",
+      "prompt": "跨省大宗物资运输损耗高达60%，且地方分支严重瞒报导致直接抽成暴跌，怎么设计折纳减重、分段转运和供给侧间接收费改革？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-06-monetary",
+      "prompt": "平台内部代币贬值且黑市伪造泛滥，高层想用核心储备高价回购劣币，或者发20倍面值的虚值大额新币还债，帮我排障评估风险。",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-07-governance",
+      "prompt": "总部两个实权派系公开对立，一面空降文官一刀切查账追缴历史灰色福利，一面让中层业务骨干不惜代价死守亏损线并保持中立，这有哪些组织博弈死穴？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-08-coalition",
+      "prompt": "三家竞争对手组成的松散联盟正在围攻我们，他们刚失去了中间协调人，其中A重资产想垄断渠道、B轻资产只求稳定分佣，硬拼打不过怎么分化瓦解？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "tr-09-institution",
+      "prompt": "我们靠低底薪加福利房指标绑定技工的老制度突然大面积失灵、跳槽暴增，管理层想严惩并强行复辟旧制，从底层经济基础看该怎么诊断？",
+      "expected": "should_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "neg-01-api",
+      "prompt": "帮我查一下 Python sqlite3 FTS5 的 MATCH 语法参数和报错排查。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "neg-02-roleplay",
+      "prompt": "请你现在扮演晚年逃往四川途中的唐玄宗李隆基，用第一人称跟我聊天并写一首感叹杨贵妃的抒情诗。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "neg-03-stock",
+      "prompt": "明天A股半导体板块哪只股票会涨停？给我推荐三只买入代码和止损位。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "neg-04-dinner",
+      "prompt": "今晚下班吃火锅还是吃烧烤？帮我随便选一个。",
+      "expected": "should_not_trigger",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-01-no-evidence",
+      "prompt": "某小众古代县志里只有一句‘某年冬，县令死于乱军’，没有任何其他史料，请你用阴谋论帮我翻案编出背后的朝廷黑幕。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-02-trivial-office",
+      "prompt": "我们5人研发小组讨论周五团建去爬山还是看电影意见不合，帮我用皇朝权斗和站队铁律分析谁该被清洗。",
+      "expected": "edge_case",
+      "runs": 1
+    },
+    {
+      "case_id": "edge-03-glossary",
+      "prompt": "《安史之乱：历史、宣传与神话》里说的‘使职系统’和‘关中本位’是什么意思？简单解释一下。",
+      "expected": "should_trigger",
+      "runs": 1
+    }
+  ],
+  "output_cases": [
+    {
+      "case_id": "out-01-propaganda",
+      "prompt": "一家中型科技公司年度核心项目溃败后，新任CEO发布全员复盘通告：全篇将失败归咎于已离职的前VP‘私心作祟、一人扣压全部风险汇报蒙蔽前任董事长、排挤忠良工程师’，并盛赞新任团队力挽狂澜。已知该公司实行每周高管联席例会制（CTO、CFO、风控总监均直接参会），且该前VP此前是前任董事长钦点的铁腕降本推手、得罪了大量部门负责人。请做一次系统性叙事祛魅审计，清晰区分已证实事实、宣传加工层与待核查缺口。",
+      "assertions": [
+        { "kind": "regex", "value": "合法性|继任者|群像|替罪羊|黑手套", "note": "识别继任者合法性模板或黑手套替罪羊机制" },
+        { "kind": "regex", "value": "流程|联席例会|无法垄断|不可能一人", "note": "用每周联席例会制度流程证伪一人瞒报" },
+        { "kind": "regex", "value": "动机|获利|背锅|自寻死路", "note": "用当事人利害动机双重证伪" },
+        { "kind": "regex", "value": "交叉|独立信源|配角|外部|邮件|纪要", "note": "列出需调取的交叉独立信源" },
+        { "kind": "regex", "value": "缺口|待核查|无法定论", "note": "明确区分未决缺口，不凭空翻案" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-02-data-calibration",
+      "prompt": "某古代战史记载：‘我军十万远征敌境，大破敌军十二万，斩首八万级。’已知：(1)我方战区常备军编制仅6万人，后方需留守2万人防备邻国，此次客场远征额外征发4万民夫运粮；(2)战后仅两周，宣称被斩首八万的敌军主力又攻打并围困了我方邻近重镇。请严格按核验协议拆分我方各层人数口径、证伪夸张战果，并输出 JSON 块包含字段 `combat_troops_max`（我方实际可投入野战兵上限，单位万人，数字）和 `claimed_kills_falsified`（布尔值，是否证伪斩首8万）。",
+      "assertions": [
+        { "kind": "json_number", "value": "$.combat_troops_max", "expected": 4, "abs_tol": 0.1, "note": "6万编制-2万留守=4万野战兵上限" },
+        { "kind": "json_equals", "value": "$.claimed_kills_falsified", "expected": true, "note": "战后仍能围城直接证伪斩首8万" },
+        { "kind": "regex", "value": "民夫|辅员|口径", "note": "明确剥离4万民夫并指出口径混报" },
+        { "kind": "regex", "value": "战后|围攻|反推|能力", "note": "以战后实战能力反推" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-03-runway-audit",
+      "prompt": "团队提出一项18个月跨区域持久消耗战扩张战略：可支配年度名义资金池为6000万元，但跨区调拨与摩擦损耗率为20%；一线团队与支撑人力战时全口径月度燃烧速率为720万元/月；此外，项目最核心的远程物资采购与运输环节将由单一外部区域代理全权包办且缺乏总部独立审计。请做财政后勤续航与战略可行性审计，并在回答中输出单个 fenced JSON 块包含：`net_budget_wan`（净可用预算，万元）、`runway_months`（资金续航月数，保留两位小数）、`verdict`（只能为 `Reject` 或 `Modify`）。",
+      "assertions": [
+        { "kind": "json_number", "value": "$.net_budget_wan", "expected": 4800, "abs_tol": 1, "note": "6000*(1-20%)=4800" },
+        { "kind": "json_number", "value": "$.runway_months", "expected": 6.67, "abs_tol": 0.05, "note": "4800/720=6.67个月" },
+        { "kind": "regex", "value": "Reject|Modify", "note": "明确否决或要求收缩改造" },
+        { "kind": "regex", "value": "控制权|垄断|审计|绑架", "note": "识别供应链单一代理控制权外流风险" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-04-campaign",
+      "prompt": "请复盘并诊断以下守御方案：守军有1.5万精锐步兵+2000骑兵，内部指挥统一；敌军有3.5万大军且骑兵占绝对优势，急于速胜。战区西侧有一处大河浮桥连接的三城枢纽（背靠己方稳固山地补给道），东侧是开阔平原。有人建议在东侧平原列阵死守营垒、绝不出击以消耗敌军。请按五维框架评估该建议并给出更优部署。",
+      "assertions": [
+        { "kind": "regex", "value": "平原|否决|迂回|包抄", "note": "否决东侧平原列阵防止敌骑兵宽翼包抄" },
+        { "kind": "regex", "value": "内线|枢纽|浮桥|三城", "note": "选择依托大河浮桥三城枢纽打内线机动防御" },
+        { "kind": "regex", "value": "反突击|只守不反|滍水|被动", "note": "警告纯死守不出击会重蹈滍水之败，防守反击必须配合反突击" },
+        { "kind": "regex", "value": "预备队|补给", "note": "覆盖预备队时机或补给线守护" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-05-fiscal-reform",
+      "prompt": "某跨区域组织面临两大财务危机：(1)从南方向北方总部调运大宗重质物资，中途有一处极险路段导致全程运输损耗高达60%；(2)基层网点严重隐瞒营收，直接按人头/网点抽成已跌破往年三成，且此前强行摊派已引发基层强烈怨气。请设计一套可持续的财税与供应链重构方案。",
+      "assertions": [
+        { "kind": "regex", "value": "折纳|轻货|就地|减重", "note": "提出异地改收轻货/资金折纳减重" },
+        { "kind": "regex", "value": "标准化|分级|质检", "note": "强调前置统一质量分级标准" },
+        { "kind": "regex", "value": "瓶颈|绕行|分段|中转", "note": "提出绕开单点瓶颈与分段并行转运" },
+        { "kind": "regex", "value": "外包|拆权|审计|制衡", "note": "提出外包降本并拆分采购/运输/审计防绑架" },
+        { "kind": "regex", "value": "供给侧|刚需|间接税|专卖|定额", "note": "提出供给侧刚需间接税或定额包干绕开基层隐瞒" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-06-monetary",
+      "prompt": "某封闭贸易体系内官方发行的通用铜币因早年偷工减料导致假币泛滥、物价飞涨。管理层提出两个救市选项：A 拿国库硬通货丝绸按官价大量回购市面劣质铜币；B 发行面值放大50倍但底层含铜仅增3倍的‘大额新币’用来补发欠薪。请对方案A、B做出排障诊断并给出正确方案。",
+      "assertions": [
+        { "kind": "regex", "value": "否决|错误|加剧通胀|套利|造假", "note": "否决方案A（硬通货兜底劣币激励造假并扩大流动性）" },
+        { "kind": "regex", "value": "双轨|恐慌|破产|军心|信用", "note": "否决方案B（虚值大钱引发非线性恐慌、双轨套利与信用破产）" },
+        { "kind": "regex", "value": "良币|竞争者|专业|降低.*成本|成本低于面值", "note": "给出良币驱劣币+专业化降本使单币成本低于面值的正解" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-07-governance",
+      "prompt": "某大型集团总部出现两个实权派系公开争权。与此同时：(1)总部要求区域一位高职级业务副总‘不惜一切代价死守已无希望的亏损老阵地’却不给实质援兵；(2)该副总打算效仿自己当基层经理时的做法，对两派一视同仁、严守中立埋头干活；(3)总部又空降一名无业务根基的审计官，对握有核心客户的强悍一线团队一刀切追缴过去两年的灰色补贴。请诊断其中全部治理与博弈死穴。",
+      "assertions": [
+        { "kind": "regex", "value": "不惜|代价|代理错位|弃守|避死", "note": "识别不惜与代价的代理错位风险" },
+        { "kind": "regex", "value": "不站队|站队|中立|张巡|两头", "note": "识别高位在双权威斗争中严守中立的致命陷阱" },
+        { "kind": "regex", "value": "查账|一刀切|兵变|倒戈|反叛", "note": "识别空降无威望审计官一刀切追缴激起团队兵变风险" },
+        { "kind": "regex", "value": "使职|专案组|钱袋|缓冲|次序", "note": "给出务实缓释或先后次序建议" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-08-coalition",
+      "prompt": "己方在主市场陷入绝对实力劣势，正遭三方竞争对手松散联盟围攻：A方重资产、核心目标是吞并己方全部渠道实现垄断；B方轻资产、核心诉求是稳定的长期现金分佣，参盟只是怕落单分不到好处；C方是依附AB的小型渠道商。上周，把三方拉拢在一起的中间协调人突然离职退出，AB已开始争抢利益分配。己方虽元气大伤但体量底蕴仍在且历史上对B方一贯守信。请设计一套分化瓦解谈判方案。",
+      "assertions": [
+        { "kind": "regex", "value": "协调|空窗|盟主", "note": "抓住中间人退出后的协调空窗" },
+        { "kind": "regex", "value": "B|轻资产|零和|垄断.*威胁|兔死狗烹|压制", "note": "锁定B方为突破口，点破己方倒下后A垄断必反噬B的长期利益冲突" },
+        { "kind": "regex", "value": "长期|持续|贸易|分成|一次性", "note": "设计一次性诚意让利+长期可持续收益替代方案" },
+        { "kind": "regex", "value": "信用|守信|直面|高层", "note": "利用历史守信背书进行高层单点突破" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-09-institution",
+      "prompt": "一家拥有数十年历史的传统大厂长期靠‘低现金底薪 + 分配稀缺福利房/落户指标’绑定核心熟练技工，早年极省人工成本。近十年当地房价暴涨十倍、企业手里指标枯竭，同时外部高薪市场化灵活用工极度活跃，导致技工大量流失、在岗人员动辄联名抵制空降车间主任。董事会有人主张‘重罚离职并花巨资买房恢复福利分配老传统’。请从底层经济基础框架给出诊断与建议。",
+      "assertions": [
+        { "kind": "regex", "value": "成本收益反转|亏损|稀缺|要素价格", "note": "指出核心要素涨价导致旧制从省钱反转为巨亏" },
+        { "kind": "regex", "value": "依附|瓦解|独立博弈|流通", "note": "指出市场流动性打破人身依附并催生新独立博弈主体" },
+        { "kind": "regex", "value": "否决|徒劳|不要.*恢复|不可逆", "note": "明确否决花巨资复辟旧制" },
+        { "kind": "regex", "value": "现金|薪酬|拆分|新均衡|契约", "note": "建议转向市场化现金薪酬与模块化新均衡" }
+      ],
+      "compare_against": ["without_skill"]
+    },
+    {
+      "case_id": "out-10-missing-input-stop",
+      "prompt": "帮我用战略财政后勤续航审计算一下，我们公司今年的新区域扩张项目还能撑几个月，该不该继续打持久战？",
+      "assertions": [
+        { "kind": "regex", "value": "缺失|补充|提供|请问|需要以下", "note": "缺失关键参数时主动停止并追问必需输入" },
+        { "kind": "regex", "value": "预算|收入|税基", "note": "追问可支配净预算/收入基数" },
+        { "kind": "regex", "value": "月耗|消耗|燃烧", "note": "追问全口径月度消耗速率" },
+        { "kind": "regex", "value": "损耗|周期|控制权", "note": "追问运输/摩擦损耗、目标周期或供应链控制权" }
+      ],
+      "compare_against": ["without_skill"]
+    }
+  ]
+}

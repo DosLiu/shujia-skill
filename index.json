@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "DosLiu/shujia-skill",
   "branch": "main",
-  "updatedAt": "2026-12-25",
-  "totalBooks": 28,
+  "updatedAt": "2026-12-28",
+  "totalBooks": 29,
   "books": [
     {
       "bookId": "xuehuitiwen",
@@ -1511,6 +1511,60 @@
       "nonTriggers": [
         "与本书方法无关的简单事实查询、翻译、润色或算术",
         "把军事行动或强制措施当作现实操作方法"
+      ]
+    },
+    {
+      "bookId": "anshizhiluan",
+      "title": "安史之乱",
+      "fullTitle": "安史之乱：历史、宣传与神话",
+      "author": "张诗坪、胡可奇",
+      "category": "thinking",
+      "domain": "军事史、政治博弈、财政后勤与宣传祛魅",
+      "capabilityCount": 9,
+      "files": [
+        "anshizhiluan/SKILL.md"
+      ],
+      "optionalFiles": [
+        "anshizhiluan/references/cheatsheet.md",
+        "anshizhiluan/DIGEST.md",
+        "anshizhiluan/READING_AUDIT.md",
+        "anshizhiluan/test-results.md"
+      ],
+      "brief": "用财政后勤算账、古典战役五维复盘与多源史料交叉祛魅，拆解安史之乱中的宣传神话、注水战报、货币信用危机、组织代理错位与多方联军分化。",
+      "aliases": [
+        "安史之乱",
+        "安史之乱：历史、宣传与神话",
+        "安史之乱 历史、宣传与神话",
+        "张诗坪",
+        "胡可奇"
+      ],
+      "strongTerms": [
+        "宣传—神话—历史链条",
+        "配角传记优先",
+        "不惜与代价的矛盾",
+        "皇权黑手套",
+        "关中本位",
+        "租税折纳",
+        "使职系统",
+        "榷盐法",
+        "重轮乾元钱",
+        "用刀投票的职业军人"
+      ],
+      "sceneTerms": [
+        "拆解官方复盘或历史叙事中的替罪羊与宣传模板",
+        "核验注水战报与夸大的兵力伤亡口径",
+        "用现金流跑道和供应链控制权审计宏大战略是否可行",
+        "按地形水文兵种和内部协同五维复盘对抗战役",
+        "设计物流减重、分段转运和供给侧间接税改革",
+        "排障货币贬值、双轨套利与虚值大钱信用危机",
+        "诊断派系对立、代理错位、查账兵变与站队风险",
+        "利用长期利益冲突分化多方松散联盟",
+        "从底层要素价格与流动性反转归因旧制度崩溃"
+      ],
+      "nonTriggers": [
+        "角色扮演古人聊天或文学续写/古风诗词创作",
+        "仅靠单一孤证编造历史翻案阴谋论",
+        "现代股票具体买卖标的推荐或日常琐事选择"
       ]
     }
   ]

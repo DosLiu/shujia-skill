@@ -1,0 +1,24 @@
+{
+  "suite_id": "eval.anshi-zhiluan.v1",
+  "seed": 42,
+  "train": [
+    "tr-08-coalition",
+    "neg-01-api",
+    "tr-06-monetary",
+    "tr-07-governance",
+    "edge-02-trivial-office",
+    "neg-02-roleplay",
+    "neg-04-dinner",
+    "tr-09-institution",
+    "tr-02-data",
+    "tr-03-runway"
+  ],
+  "validation": [
+    "edge-01-no-evidence",
+    "edge-03-glossary",
+    "tr-05-fiscal-reform",
+    "neg-03-stock",
+    "tr-01-propaganda",
+    "tr-04-campaign"
+  ]
+}

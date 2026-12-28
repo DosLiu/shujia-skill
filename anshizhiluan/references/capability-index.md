@@ -1,0 +1,13 @@
+# 能力索引（完整版）
+
+| capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
+|---|---|---|---|---|---|
+| cap.anshi-zhiluan.propaganda-myth-debunking | 战时宣传与历史叙事祛魅法 | critical | 拆解历史或公共事件中的宣传神话与替罪羊叙事；用多源史料交叉核验官方定调或正史忠奸评价；复盘争议历史/组织决策当事人的真实约束与动机 | 宣传祛魅、历史神话、替罪羊、黑手套、配角传记、交叉取证、propaganda debunking、scapegoat narrative、source forensics | capabilities/propaganda-myth-debunking.md |
+| cap.anshi-zhiluan.military-data-calibration | 夸大数据与战报水分五重量化核验协议 | critical | 核验古代战报或夸大汇报中的兵力与伤亡水分；拆分“号称人数”中的战兵、留守部队与随军民夫；用物理/热量上限与战后能力证伪离谱数据传说 | 战报水分、兵力核验、伤亡校准、民夫拆分、物理上限、data calibration、casualty verification、order of battle | capabilities/military-data-calibration.md |
+| cap.anshi-zhiluan.fiscal-logistics-runway-audit | 财政后勤续航与战略可行性算账审计 | critical | 用财政与后勤算账评估宏大战略或持久战是否可行；测算军队或项目的粮食/资金续航跑道与外线成本；诊断为何战略形势大好却被迫速战、停兵或妥协 | 财政算账、后勤续航、资金跑道、战略可行性、漕运缺口、fiscal audit、logistics runway、strategy feasibility | capabilities/fiscal-logistics-runway-audit.md |
+| cap.anshi-zhiluan.campaign-five-dim-analysis | 复杂对抗战役五维复盘与部署诊断法 | critical | 按古典军事史范式五维复盘一场古代战役胜负；评估防守反击、内线枢纽、单翼决胜或围点打援的部署条件；诊断兵力占优却惨败或同地形同战法结果迥异的原因 | 战役复盘、地形水文、防守反击、内线机动、预备队时机、campaign analysis、tactical deployment、military history | capabilities/campaign-five-dim-analysis.md |
+| cap.anshi-zhiluan.fiscal-supply-chain-reform | 危机财税转型与供应链物流降本设计法 | high | 设计危机时期的财税转型与可持续开源方案；优化长距离大宗物流的高损耗瓶颈与转运效率；在外包供应链的同时防止承包商或地方反向绑架控制权 | 租税折纳、供应链降本、分段转运、供给侧间接税、食盐专卖、外包拆权、supply chain reform、indirect tax | capabilities/fiscal-supply-chain-reform.md |
+| cap.anshi-zhiluan.monetary-credit-crisis-control | 货币信用风控与通胀危机排障法 | high | 诊断货币贬值、私铸/伪造泛滥或信用体系通胀崩盘原因；评估“以良币驱劣币”“储备回购兜底”与“大额虚值超发”的利弊风险；识别官价与黑市双轨制套利及发行方信用流失红线 | 货币危机、良币驱劣币、虚值大钱、双轨制套利、中央信用、通胀排障、monetary crisis、debasement、Gresham | capabilities/monetary-credit-crisis-control.md |
+| cap.anshi-zhiluan.political-agency-governance | 组织权责失衡、代理错位与高风险政治博弈诊断法 | high | 诊断高层战略与一线执行之间的“不惜与代价”代理错位；评估双权威/派系并立时的站队生存策略与功高退场风险；诊断危机期垂直专案组（使职）设置、紧缩查账兵变与前线/内政冲突 | 代理错位、不惜与代价、使职系统、双权威站队、功高退场、查账兵变、organizational politics、agency conflict、crisis governance | capabilities/political-agency-governance.md |
+| cap.anshi-zhiluan.coalition-divergence-negotiation | 多方松散联军利益拆解与分化谈判法 | high | 面对多方联合施压或敌对松散联盟时设计分化瓦解谈判方案；识别对手联盟中核心成员之间的长期结构性利益冲突；设计比硬拼掠夺更具吸引力的可信持续收益交易筹码 | 联军分化、多方谈判、利益裂痕、单骑退敌、联盟瓦解、coalition splitting、multi-party negotiation、interest divergence | capabilities/coalition-divergence-negotiation.md |
+| cap.anshi-zhiluan.institutional-economic-diagnosis | 制度兴衰的底层经济基础归因框架 | medium | 分析一套曾运行良好的旧制度为何突然崩坏且无法恢复；从要素价格与商业流通变迁解释组织割据或依附关系瓦解；判断制度危机应“严惩复辟旧制”还是“顺应经济基础重构均衡” | 制度兴衰、经济基础、成本收益反转、土地流通、府兵制崩溃、藩镇割据、institutional change、economic foundation | capabilities/institutional-economic-diagnosis.md |

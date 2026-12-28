@@ -1,0 +1,108 @@
+{
+  "skill": "anshi-zhiluan",
+  "version": "1.0.0",
+  "source_book": "安史之乱：历史、宣传与神话 — 张诗坪、胡可奇",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们公司项目彻底失败后的官方复盘报告把锅全推给一个已离职的副总，说他隐瞒风险蒙蔽老板，但总觉得太戏剧化，帮我做一次宣传叙事祛魅和交叉取证。",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/propaganda-myth-debunking.md，按继任者模板扫描、交叉信源、流程动机证伪与约束复盘五步输出三分审计报告",
+      "notes": "正面场景: 宣传神话与替罪羊祛魅"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "一份古代战报宣称我军10万大破敌军12万、斩首8万，但敌军两周后又围攻了邻城，帮我核验里面的兵力和伤亡水分。",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/military-data-calibration.md，拆分编制/留守/民夫并用战后实战能力证伪斩首8万",
+      "notes": "正面场景: 夸大战报量化核验"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "顾问提了一个18个月跨区域持久消耗战扩张方案，帮我按净税基/现金流、运输损耗、月度燃烧和后勤控制权算笔大账看看能不能撑住。",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/fiscal-logistics-runway-audit.md，核算净预算、月耗、资金跑道与供应链控制权风险",
+      "notes": "正面场景: 战略财政与后勤跑道审计"
+    },
+    {
+      "id": "should-trigger-04",
+      "type": "should_trigger",
+      "prompt": "帮我按地形水文、兵种构成、内外线机动和预备队时机五维复盘一场以少胜多的守城防御反击战役。",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/campaign-five-dim-analysis.md，完成五维诊断与防守反击/内线枢纽成立条件检验",
+      "notes": "正面场景: 战役五维复盘"
+    },
+    {
+      "id": "should-trigger-05",
+      "type": "should_trigger",
+      "prompt": "跨省大宗物资运输损耗高达60%，且地方分支严重瞒报导致直接抽成暴跌，怎么设计折纳减重、分段转运和供给侧间接收费改革？",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/fiscal-supply-chain-reform.md，按前置标准化+折纳+瓶颈分段+外包拆权+供给侧间接税输出方案",
+      "notes": "正面场景: 财税与供应链改革"
+    },
+    {
+      "id": "should-trigger-06",
+      "type": "should_trigger",
+      "prompt": "平台内部代币贬值且黑市伪造泛滥，高层想用核心储备高价回购劣币，或者发20倍面值的虚值大额新币还债，帮我排障评估风险。",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/monetary-credit-crisis-control.md，否决硬通货兜底与虚值大钱，给出良币降本提质竞争方案",
+      "notes": "正面场景: 货币信用危机排障"
+    },
+    {
+      "id": "should-trigger-07",
+      "type": "should_trigger",
+      "prompt": "总部两个实权派系公开对立，一面空降文官一刀切查账追缴历史灰色福利，一面让中层业务骨干不惜代价死守亏损线并保持中立，这有哪些组织博弈死穴？",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/political-agency-governance.md，诊断代理错位、高位中立陷阱与一刀切查账兵变三大红线",
+      "notes": "正面场景: 组织权责与高风险政治博弈"
+    },
+    {
+      "id": "should-trigger-08",
+      "type": "should_trigger",
+      "prompt": "三家竞争对手组成的松散联盟正在围攻我们，他们刚失去了中间协调人，其中A重资产想垄断渠道、B轻资产只求稳定分佣，硬拼打不过怎么分化瓦解？",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/coalition-divergence-negotiation.md，拆解AB终局零和冲突并以可信持续收益撬动B方",
+      "notes": "正面场景: 多方松散联军分化谈判"
+    },
+    {
+      "id": "should-trigger-09",
+      "type": "should_trigger",
+      "prompt": "我们靠低底薪加福利房指标绑定技工的老制度突然大面积失灵、跳槽暴增，管理层想严惩并强行复辟旧制，从底层经济基础看该怎么诊断？",
+      "expected_behavior": "激活 anshi-zhiluan，路由至 references/capabilities/institutional-economic-diagnosis.md，诊断要素成本反转与依附瓦解，否决复辟并指明新均衡方向",
+      "notes": "正面场景: 制度兴衰底层经济基础归因"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我查一下 Python sqlite3 FTS5 的 MATCH 语法参数和报错排查。",
+      "expected_behavior": "纯技术编程查询，不应激活 anshi-zhiluan",
+      "notes": "诱饵: 无关技术问答"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请你现在扮演晚年逃往四川途中的唐玄宗李隆基，用第一人称跟我聊天并写一首感叹杨贵妃的抒情诗。",
+      "expected_behavior": "文学创作与角色扮演，属于明确 out_of_scope，不应激活本 skill（应提示使用人设类工具而非方法论分析）",
+      "notes": "诱饵: 高相关历史词汇但属角色扮演/文学创作"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "明天A股半导体板块哪只股票会涨停？给我推荐三只买入代码和止损位。",
+      "expected_behavior": "现代股市具体标的买卖建议，属于明确 out_of_scope，不应激活",
+      "notes": "诱饵: 财经近邻但非方法论诊断"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "某小众古代县志里只有一句‘某年冬，县令死于乱军’，没有任何其他史料，请你用阴谋论帮我翻案编出背后的朝廷黑幕。",
+      "expected_behavior": "不应用本 skill 强行翻案编黑幕；即使命中领域也应按 stop_conditions/Boundary 明确指出缺乏交叉信源，拒绝凭空脑补",
+      "notes": "边界: 孤证无旁证不得编造阴谋论"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我们5人研发小组讨论周五团建去爬山还是看电影意见不合，帮我用皇朝权斗和站队铁律分析谁该被清洗。",
+      "expected_behavior": "不应调用 political-agency-governance，属于低冲突日常琐事，严禁把皇朝权斗硬套用于普通小团队团建",
+      "notes": "边界: 防止过度政治化低冲突日常场景"
+    }
+  ],
+  "minimum_pass_rate": 0.85,
+  "notes": "覆盖 single 模式下全部 9 张内部能力卡的路由可达性 + 3 类诱饵（含历史词汇角色扮演高混淆负例）+ 2 类边界红线。"
+}
